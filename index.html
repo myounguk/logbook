@@ -21,10 +21,47 @@
       color: #333;
       -webkit-font-smoothing: antialiased;
     }
+    
+    /* Auto App Install Banner */
+    #installBanner {
+      display: none;
+      background: linear-gradient(90deg, #ff9f1c, #ff6b6b);
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    #installBanner button {
+      background: #fff;
+      color: #d9480f;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    #iosGuideBanner {
+      display: none;
+      background: #e3f2fd;
+      color: #0d47a1;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      border-bottom: 1px solid #bbdefb;
+    }
+
     .header {
       background: linear-gradient(135deg, #0d3b66, #0077b6);
       color: #fff;
-      padding: 16px 20px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -34,25 +71,76 @@
       z-index: 100;
     }
     .header img {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #fff;
       padding: 2px;
     }
     .header h1 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       margin: 0;
       font-weight: 700;
       letter-spacing: -0.5px;
     }
+
     .container {
       max-width: 500px;
       margin: 0 auto;
       padding: 14px;
-      padding-bottom: 90px;
+      padding-bottom: 80px;
       width: 100%;
     }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: #ffffff;
+      border-top: 1px solid #dce4ec;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 999;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #718096;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      height: 100%;
+      border: none;
+      background: none;
+      transition: color 0.15s;
+    }
+    .nav-item.active {
+      color: #0077b6;
+    }
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      margin-bottom: 2px;
+      fill: currentColor;
+    }
+    .nav-badge {
+      background: #e63946;
+      color: #fff;
+      border-radius: 10px;
+      padding: 1px 6px;
+      font-size: 0.68rem;
+      margin-left: 3px;
+    }
+
     .card {
       background: #fff;
       border-radius: 14px;
@@ -89,7 +177,6 @@
       display: flex;
       flex-direction: column;
     }
-    /* Fixed label height to guarantee perfect horizontal alignment */
     .label-row {
       display: flex;
       justify-content: space-between;
@@ -161,7 +248,6 @@
     .alert-danger { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
     .alert-info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
 
-    /* Quick Action Buttons */
     .btn-quick-tag {
       background: #e6f7ff;
       border: 1.2px solid #91d5ff;
@@ -175,8 +261,6 @@
       align-items: center;
       gap: 3px;
     }
-    .btn-quick-tag:active { background: #bae7ff; }
-
     .fish-btn-row {
       display: flex;
       align-items: center;
@@ -198,8 +282,6 @@
       gap: 5px;
       box-shadow: 0 2px 4px rgba(0,119,182,0.1);
     }
-    .btn-fish-modal:active { background: #bae7ff; transform: scale(0.98); }
-
     .fish-tags-container {
       display: flex;
       flex-wrap: wrap;
@@ -314,15 +396,8 @@
       color: #555;
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: #0077b6;
-      color: #fff;
-    }
-    .modal-body {
-      padding: 14px;
-      overflow-y: auto;
-      flex: 1;
-    }
+    .tab-btn.active { background: #0077b6; color: #fff; }
+    .modal-body { padding: 14px; overflow-y: auto; flex: 1; }
     
     /* Fish Modal Elements */
     .fish-grid {
@@ -336,28 +411,17 @@
       padding: 10px;
       background: #fafbfc;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .fish-card.selected {
       border-color: #0077b6;
       background: #f0f9ff;
       box-shadow: 0 0 0 2px #0077b6;
     }
-    .fish-card-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
+    .fish-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
     .fish-emoji { font-size: 1.6rem; line-height: 1; }
     .fish-name { font-weight: 700; font-size: 0.88rem; color: #1e293b; }
     .fish-sub { font-size: 0.7rem; color: #64748b; margin-left: 36px; margin-bottom: 6px; }
-    .picto-options {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed #cbd5e1;
-      display: none;
-    }
+    .picto-options { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; display: none; }
     .fish-card.selected .picto-options { display: block; }
     .picto-group-title { font-size: 0.65rem; font-weight: 700; color: #475569; margin-bottom: 3px; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
@@ -371,7 +435,7 @@
     }
     .chip.active { background: #0077b6; color: #fff; font-weight: bold; }
 
-    /* Location Selector Elements */
+    /* Location Elements */
     .loc-group-title {
       font-size: 0.85rem;
       font-weight: 700;
@@ -382,11 +446,7 @@
       gap: 5px;
     }
     .loc-group-title:first-child { margin-top: 0; }
-    .loc-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .loc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .loc-btn {
       background: #f8fafc;
       border: 1.2px solid #cbd5e1;
@@ -396,26 +456,79 @@
       font-weight: 600;
       color: #334155;
       cursor: pointer;
-      display: inline-flex;
+    }
+    .loc-btn:active { background: #0077b6; color: #fff; border-color: #0077b6; }
+    .loc-btn .point-sub { font-size: 0.7rem; color: #64748b; margin-left: 2px; }
+
+    /* Saved Logs List Section */
+    #viewHistory { display: none; }
+    .history-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid #dce4ec;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .history-card-header {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      border-bottom: 1px solid #edf2f7;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    .history-card-date {
+      font-weight: 800;
+      color: #0d3b66;
+      font-size: 0.95rem;
+    }
+    .history-card-loc {
+      font-size: 0.82rem;
+      color: #0077b6;
+      font-weight: 700;
+    }
+    .history-dive-row {
+      font-size: 0.8rem;
+      color: #4a5568;
+      padding: 4px 0;
+      line-height: 1.4;
+      border-bottom: 1px dashed #f1f5f9;
+    }
+    .history-dive-row:last-child { border-bottom: none; }
+    .history-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-hist-action {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       gap: 4px;
-      transition: all 0.15s;
     }
-    .loc-btn:active {
-      background: #0077b6;
-      color: #fff;
-      border-color: #0077b6;
-      transform: scale(0.97);
-    }
-    .loc-btn .point-sub {
-      font-size: 0.7rem;
-      color: #64748b;
-      margin-left: 2px;
-    }
-    .loc-btn:active .point-sub { color: #e0f2fe; }
+    .btn-hist-load { background: #e0f2fe; color: #0284c7; }
+    .btn-hist-del { background: #fee2e2; color: #dc2626; }
   </style>
 </head>
 <body>
+
+  <!-- Auto App Install Banner for Android -->
+  <div id="installBanner">
+    <span>📲 홈 화면에 바로가기 앱으로 설치</span>
+    <button onclick="triggerInstall()">지금 설치</button>
+  </div>
+  <!-- iOS Safari Install Guide Banner -->
+  <div id="iosGuideBanner">
+    💡 하단 <b>[공유(↑)]</b> 버튼 ➔ <b>[홈 화면에 추가]</b>를 누르면 정식 앱으로 실행됩니다!
+  </div>
 
   <div class="header">
     <img src="icon.png" alt="Scubaholic Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3144/3144456.png'">
@@ -425,9 +538,10 @@
     </div>
   </div>
 
-  <div class="container">
+  <!-- VIEW 1: Form View (새 로그 작성) -->
+  <div class="container" id="viewForm">
 
-    <!-- Dive General Info (Perfect Alignment Guaranteed) -->
+    <!-- Dive General Info -->
     <div class="card">
       <div class="card-title">
         <span>📅 다이빙 기본 정보</span>
@@ -435,10 +549,7 @@
       </div>
       <div class="dual-inputs">
         <div class="form-group">
-          <div class="label-row">
-            <label>날짜</label>
-            <span></span>
-          </div>
+          <div class="label-row"><label>날짜</label><span></span></div>
           <input type="date" id="diveDate">
         </div>
         <div class="form-group">
@@ -453,9 +564,7 @@
 
     <!-- Dive 1 -->
     <div class="card" id="cardDive1">
-      <div class="card-title">
-        <span>🌊 1회차 다이빙</span>
-      </div>
+      <div class="card-title"><span>🌊 1회차 다이빙</span></div>
       <div class="dual-inputs">
         <div class="form-group">
           <div class="label-row"><label>수심 (m)</label></div>
@@ -487,9 +596,7 @@
 
     <!-- Dive 2 -->
     <div class="card" id="cardDive2">
-      <div class="card-title">
-        <span>🌊 2회차 다이빙</span>
-      </div>
+      <div class="card-title"><span>🌊 2회차 다이빙</span></div>
       <div class="dual-inputs">
         <div class="form-group">
           <div class="label-row"><label>1-2회 수면휴식 SI (분)</label></div>
@@ -531,9 +638,7 @@
 
     <!-- Dive 3 -->
     <div class="card" id="cardDive3">
-      <div class="card-title">
-        <span>🌊 3회차 다이빙</span>
-      </div>
+      <div class="card-title"><span>🌊 3회차 다이빙</span></div>
       <div class="dual-inputs">
         <div class="form-group">
           <div class="label-row"><label>2-3회 수면휴식 SI (분)</label></div>
@@ -577,13 +682,39 @@
     <button class="btn btn-kakao" onclick="shareKakao()">
       💬 카카오톡으로 로그북 제출하기
     </button>
-    <button class="btn btn-primary" onclick="saveToLocal()">
-      💾 스마트폰에 로그 저장
+    <button class="btn btn-primary" onclick="saveToHistory()">
+      💾 스마트폰에 로그 저장하기
     </button>
     <button class="btn btn-secondary" onclick="resetForm()">
       🔄 전체 비우기
     </button>
 
+  </div>
+
+  <!-- VIEW 2: Saved History View (내 저장된 로그 목록) -->
+  <div class="container" id="viewHistory">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 style="font-size:1.1rem; color:#0d3b66; margin:0;">📁 내 저장된 다이빙 로그</h2>
+      <button onclick="clearAllHistory()" style="background:#fee2e2; border:1px solid #fca5a5; color:#dc2626; border-radius:6px; padding:5px 10px; font-size:0.75rem; font-weight:bold; cursor:pointer;">
+        🗑️ 전체 삭제
+      </button>
+    </div>
+
+    <div id="historyListContainer">
+      <!-- Dynamic History Cards -->
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <div class="bottom-nav">
+    <button class="nav-item active" id="navWrite" onclick="switchView('write')">
+      <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+      <span>로그 작성</span>
+    </button>
+    <button class="nav-item" id="navHistory" onclick="switchView('history')">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      <span>내 로그 목록 <span class="nav-badge" id="badgeCount">0</span></span>
+    </button>
   </div>
 
   <!-- Location Quick Select Modal -->
@@ -594,7 +725,6 @@
         <button class="modal-close" onclick="closeLocModal()">✕</button>
       </div>
       <div class="modal-body" style="padding-bottom: 25px;">
-        
         <div class="loc-group-title">🇰🇷 국내 다이빙</div>
         <div class="loc-chips">
           <button class="loc-btn" onclick="selectLocation('제주 문섬')">🏝️ 제주 <span class="point-sub">문섬</span></button>
@@ -615,7 +745,7 @@
           <button class="loc-btn" onclick="selectLocation('세부 막탄')">🇵🇭 세부 <span class="point-sub">막탄</span></button>
           <button class="loc-btn" onclick="selectLocation('세부 모알보알')">🇵🇭 세부 <span class="point-sub">모알보알</span></button>
           <button class="loc-btn" onclick="selectLocation('보홀 발리카삭')">🐢 보홀 <span class="point-sub">발리카삭</span></button>
-          <button class="loc-btn" onclick="selectLocation('보홀 돌호')">🐢 보홀 <span class="point-sub">돌호비치</span></button>
+          <button class="loc-btn" onclick="selectLocation('보홀 돌호')">🐢 보홀 <span class="point-sub">돌호</span></button>
           <button class="loc-btn" onclick="selectLocation('보라카이 야팍')">🏖️ 보라카이 <span class="point-sub">야팍</span></button>
           <button class="loc-btn" onclick="selectLocation('아닐라오')">🐌 아닐라오 (마크로)</button>
         </div>
@@ -635,7 +765,6 @@
           <button class="loc-btn" onclick="selectLocation('가고시마 아마미')">🇯🇵 가고시마 <span class="point-sub">아마미오시마</span></button>
           <button class="loc-btn" onclick="selectLocation('사이판 그로토')">🏝️ 사이판 <span class="point-sub">그로토</span></button>
         </div>
-
       </div>
     </div>
   </div>
@@ -664,19 +793,58 @@
   </div>
 
   <script>
+    // --- 0. PWA Auto-Install Prompt Handling ---
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').style.display = 'flex';
+    });
+
+    function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            document.getElementById('installBanner').style.display = 'none';
+          }
+          deferredPrompt = null;
+        });
+      }
+    }
+
+    // Check iOS Safari
+    const isIos = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
+    const isInStandaloneMode = ('standalone' in window.navigator) && (window.navigator.standalone);
+    if (isIos && !isInStandaloneMode) {
+      document.getElementById('iosGuideBanner').style.display = 'block';
+    }
+
+    // --- View Navigation (Tabs) ---
+    function switchView(viewName) {
+      if (viewName === 'write') {
+        document.getElementById('viewForm').style.display = 'block';
+        document.getElementById('viewHistory').style.display = 'none';
+        document.getElementById('navWrite').classList.add('active');
+        document.getElementById('navHistory').classList.remove('active');
+      } else {
+        document.getElementById('viewForm').style.display = 'none';
+        document.getElementById('viewHistory').style.display = 'block';
+        document.getElementById('navWrite').classList.remove('active');
+        document.getElementById('navHistory').classList.add('active');
+        renderHistoryList();
+      }
+    }
+
     // --- Location Selector Helpers ---
-    function openLocModal() {
-      document.getElementById('locModal').style.display = 'flex';
-    }
-    function closeLocModal() {
-      document.getElementById('locModal').style.display = 'none';
-    }
+    function openLocModal() { document.getElementById('locModal').style.display = 'flex'; }
+    function closeLocModal() { document.getElementById('locModal').style.display = 'none'; }
     function selectLocation(locName) {
       document.getElementById('diveLocation').value = locName;
       closeLocModal();
     }
 
-    // --- 1. PADI Metric RDP Tables Engine (Exact official tables) ---
+    // --- 1. PADI Metric RDP Tables Engine ---
     const RDP_TABLE1 = {
       10: { ndl: 219, pgs: [10,19,26,33,40,47,55,62,70,79,88,98,109,121,134,148,165,185,209,219] },
       12: { ndl: 147, pgs: [9,17,23,29,35,41,47,53,60,67,74,81,89,98,108,118,130,143,147] },
@@ -839,10 +1007,7 @@
       renderFishGrid('tropical');
     }
 
-    function closeFishModal() {
-      document.getElementById('fishModal').style.display = 'none';
-    }
-
+    function closeFishModal() { document.getElementById('fishModal').style.display = 'none'; }
     function switchFishTab(tabKey) {
       document.querySelectorAll('.modal-tabs .tab-btn').forEach(btn => btn.classList.remove('active'));
       event.target.classList.add('active');
@@ -1083,11 +1248,178 @@
       }
     }
 
-    function hideAlert(diveNum) {
-      document.getElementById(`d${diveNum}_alert`).style.display = "none";
+    function hideAlert(diveNum) { document.getElementById(`d${diveNum}_alert`).style.display = "none"; }
+
+    // --- 4. History Database & Multi-Log Management ---
+    function getStoredLogs() {
+      const data = localStorage.getItem('scuba_logs_history');
+      return data ? JSON.parse(data) : [];
     }
 
-    // --- 4. KakaoTalk & Storage Handlers ---
+    function updateBadgeCount() {
+      const logs = getStoredLogs();
+      document.getElementById('badgeCount').innerText = logs.length;
+    }
+
+    function saveToHistory() {
+      const date = document.getElementById('diveDate').value || "오늘";
+      const loc = document.getElementById('diveLocation').value || "미지정 포인트";
+
+      // Validation
+      const d1_d = document.getElementById('d1_depth').value;
+      if (!d1_d) {
+        alert("최소 1회차 다이빙 수심은 입력하셔야 저장됩니다.");
+        return;
+      }
+
+      const logItem = {
+        id: "log_" + Date.now(),
+        savedAt: new Date().toLocaleDateString(),
+        date: date,
+        location: loc,
+        d1: { d: document.getElementById('d1_depth').value, t: document.getElementById('d1_time').value, pg: document.getElementById('d1_endpg').innerText, memo: document.getElementById('d1_memo').value, fish: diveFishRecords[1] },
+        d2: { si: document.getElementById('d2_si').value, d: document.getElementById('d2_depth').value, t: document.getElementById('d2_time').value, pg: document.getElementById('d2_endpg').innerText, memo: document.getElementById('d2_memo').value, fish: diveFishRecords[2] },
+        d3: { si: document.getElementById('d3_si').value, d: document.getElementById('d3_depth').value, t: document.getElementById('d3_time').value, pg: document.getElementById('d3_endpg').innerText, memo: document.getElementById('d3_memo').value, fish: diveFishRecords[3] }
+      };
+
+      const logs = getStoredLogs();
+      logs.unshift(logItem); // Add newest first
+      localStorage.setItem('scuba_logs_history', JSON.stringify(logs));
+      updateBadgeCount();
+
+      alert("💾 다이빙 로그가 성공적으로 저장되었습니다!\n하단의 [내 로그 목록] 탭에서 확인하실 수 있습니다.");
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById('historyListContainer');
+      const logs = getStoredLogs();
+      updateBadgeCount();
+
+      if (logs.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:40px 20px; color:#888;">
+            <div style="font-size:3rem; margin-bottom:10px;">🌊</div>
+            <div style="font-weight:bold; font-size:1rem; margin-bottom:6px;">저장된 로그가 없습니다.</div>
+            <div style="font-size:0.8rem;">다이빙을 기록한 뒤 [스마트폰에 로그 저장하기]를 눌러보세요!</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      logs.forEach((log, index) => {
+        let diveInfoHtml = '';
+        [1, 2, 3].forEach(i => {
+          const dData = log[`d${i}`];
+          if (dData && dData.d) {
+            let fishStr = '';
+            if (dData.fish && dData.fish.length > 0) {
+              fishStr = `<div style="font-size:0.75rem; color:#0369a1; margin-top:2px;">관찰: ` + dData.fish.map(f => `${f.emoji}${f.name}`).join(', ') + `</div>`;
+            }
+            diveInfoHtml += `
+              <div class="history-dive-row">
+                <b>[${i}회차]</b> ${dData.d}m / ${dData.t}분 (종료 PG: <b>${dData.pg}</b>) ${dData.memo ? `- ${dData.memo}` : ''}
+                ${fishStr}
+              </div>
+            `;
+          }
+        });
+
+        const card = document.createElement('div');
+        card.className = 'history-card';
+        card.innerHTML = `
+          <div class="history-card-header">
+            <div>
+              <span class="history-card-date">📅 ${log.date}</span>
+              <span class="history-card-loc"> • ${log.location}</span>
+            </div>
+            <button onclick="deleteSingleLog(${index})" style="background:none; border:none; color:#dc2626; font-size:0.8rem; cursor:pointer; font-weight:bold;">🗑️ 삭제</button>
+          </div>
+          <div class="history-card-body">
+            ${diveInfoHtml}
+          </div>
+          <div class="history-actions">
+            <button class="btn-hist-action btn-hist-load" onclick="loadLogToForm(${index})">
+              ✏️ 불러와서 작성/수정
+            </button>
+            <button class="btn-hist-action" style="background:#fef08a; color:#854d0e;" onclick="shareSingleLogKakao(${index})">
+              💬 카톡 공유
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function deleteSingleLog(index) {
+      if (confirm("이 다이빙 로그 기록을 삭제하시겠습니까?")) {
+        const logs = getStoredLogs();
+        logs.splice(index, 1);
+        localStorage.setItem('scuba_logs_history', JSON.stringify(logs));
+        renderHistoryList();
+      }
+    }
+
+    function clearAllHistory() {
+      const logs = getStoredLogs();
+      if (logs.length === 0) return;
+      if (confirm("정말로 저장된 모든 다이빙 로그를 전체 삭제하시겠습니까?\n(삭제 후에는 복구할 수 없습니다)")) {
+        localStorage.removeItem('scuba_logs_history');
+        renderHistoryList();
+      }
+    }
+
+    function loadLogToForm(index) {
+      const logs = getStoredLogs();
+      const l = logs[index];
+      if (!l) return;
+
+      document.getElementById('diveDate').value = l.date || '';
+      document.getElementById('diveLocation').value = l.location || '';
+
+      [1, 2, 3].forEach(i => {
+        const d = l[`d${i}`];
+        if (d) {
+          if (i > 1) document.getElementById(`d${i}_si`).value = d.si || '';
+          document.getElementById(`d${i}_depth`).value = d.d || '';
+          document.getElementById(`d${i}_time`).value = d.t || '';
+          document.getElementById(`d${i}_memo`).value = d.memo || '';
+          diveFishRecords[i] = d.fish || [];
+          renderFishBadges(i);
+        }
+      });
+
+      calculateAll();
+      switchView('write');
+      alert("로그를 작성 화면으로 불러왔습니다. 확인 및 수정 후 저장하거나 카카오톡으로 제출할 수 있습니다.");
+    }
+
+    function shareSingleLogKakao(index) {
+      const logs = getStoredLogs();
+      const l = logs[index];
+      if (!l) return;
+
+      let text = `🌊 [스쿠버홀릭 다이빙 로그]\n📅 일시: ${l.date}\n📍 장소: ${l.location}\n------------------\n`;
+      [1, 2, 3].forEach(i => {
+        const d = l[`d${i}`];
+        if (d && d.d) {
+          text += `[${i}회차] 수심 ${d.d}m / 시간 ${d.t}분 (PG: ${d.pg})\n`;
+          if (d.fish && d.fish.length > 0) {
+            text += `🐟 관찰: ` + d.fish.map(f => `${f.emoji}${f.name}(${f.size}/${f.behavior})`).join(', ') + `\n`;
+          }
+          if (d.memo) text += `📝 메모: ${d.memo}\n`;
+          text += `\n`;
+        }
+      });
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert("📋 선택한 로그가 복사되었습니다!\n카카오톡 채팅방에 붙여넣기(Ctrl+V) 하세요.");
+        });
+      }
+    }
+
+    // --- 5. Sharing Current Form & Reset ---
     function formatFishSummary(diveNum) {
       const list = diveFishRecords[diveNum] || [];
       if (list.length === 0) return "";
@@ -1118,28 +1450,14 @@
 
       if (navigator.clipboard) {
         navigator.clipboard.writeText(text).then(() => {
-          alert("📋 다이빙 로그북 내용이 복사되었습니다!\n카카오톡 강사님 채팅방에 붙여넣기(Ctrl+V) 하세요.");
+          alert("📋 작성된 로그가 복사되었습니다!\n카카오톡 강사님 채팅방에 붙여넣기(Ctrl+V) 하세요.");
         });
-      } else {
-        alert("복사 기능 미지원 환경입니다:\n\n" + text);
       }
-    }
-
-    function saveToLocal() {
-      const log = {
-        date: document.getElementById('diveDate').value,
-        location: document.getElementById('diveLocation').value,
-        d1: { d: document.getElementById('d1_depth').value, t: document.getElementById('d1_time').value, pg: document.getElementById('d1_endpg').innerText, memo: document.getElementById('d1_memo').value, fish: diveFishRecords[1] },
-        d2: { si: document.getElementById('d2_si').value, d: document.getElementById('d2_depth').value, t: document.getElementById('d2_time').value, pg: document.getElementById('d2_endpg').innerText, memo: document.getElementById('d2_memo').value, fish: diveFishRecords[2] },
-        d3: { si: document.getElementById('d3_si').value, d: document.getElementById('d3_depth').value, t: document.getElementById('d3_time').value, pg: document.getElementById('d3_endpg').innerText, memo: document.getElementById('d3_memo').value, fish: diveFishRecords[3] }
-      };
-      localStorage.setItem('scuba_latest_log', JSON.stringify(log));
-      alert("💾 로그북이 스마트폰에 성공적으로 저장되었습니다!");
     }
 
     function resetForm() {
       if (confirm("작성 중인 다이빙 기록을 모두 초기화할까요?")) {
-        document.querySelectorAll('input').forEach(i => i.value = '');
+        document.querySelectorAll('#viewForm input').forEach(i => i.value = '');
         diveFishRecords = { 1: [], 2: [], 3: [] };
         renderFishBadges(1);
         renderFishBadges(2);
@@ -1159,37 +1477,7 @@
 
     window.onload = function() {
       initDate();
-      const saved = localStorage.getItem('scuba_latest_log');
-      if (saved) {
-        try {
-          const l = JSON.parse(saved);
-          if (l.location) document.getElementById('diveLocation').value = l.location;
-          if (l.d1 && l.d1.d) {
-            document.getElementById('d1_depth').value = l.d1.d;
-            document.getElementById('d1_time').value = l.d1.t;
-            document.getElementById('d1_memo').value = l.d1.memo || '';
-            if (l.d1.fish) diveFishRecords[1] = l.d1.fish;
-            renderFishBadges(1);
-          }
-          if (l.d2 && l.d2.d) {
-            document.getElementById('d2_si').value = l.d2.si;
-            document.getElementById('d2_depth').value = l.d2.d;
-            document.getElementById('d2_time').value = l.d2.t;
-            document.getElementById('d2_memo').value = l.d2.memo || '';
-            if (l.d2.fish) diveFishRecords[2] = l.d2.fish;
-            renderFishBadges(2);
-          }
-          if (l.d3 && l.d3.d) {
-            document.getElementById('d3_si').value = l.d3.si;
-            document.getElementById('d3_depth').value = l.d3.d;
-            document.getElementById('d3_time').value = l.d3.t;
-            document.getElementById('d3_memo').value = l.d3.memo || '';
-            if (l.d3.fish) diveFishRecords[3] = l.d3.fish;
-            renderFishBadges(3);
-          }
-          calculateAll();
-        } catch (e) {}
-      }
+      updateBadgeCount();
     };
   </script>
 </body>
