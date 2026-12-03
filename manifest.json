@@ -1,1 +1,16 @@
-
+{
+  "name": "스쿠버홀릭 다이빙 로그북",
+  "short_name": "다이빙로그",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d3b66",
+  "theme_color": "#0d3b66",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
