@@ -80,28 +80,50 @@
       gap: 10px;
       width: 100%;
       margin-bottom: 10px;
+      align-items: flex-start;
     }
     .form-group {
       margin-bottom: 10px;
       width: 100%;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Fixed label height to guarantee perfect horizontal alignment */
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 22px;
+      margin-bottom: 4px;
     }
     label {
-      display: block;
       font-size: 0.78rem;
       font-weight: 600;
       color: #666;
-      margin-bottom: 4px;
+      margin: 0;
     }
     input, select, textarea {
       width: 100% !important;
       min-width: 0 !important;
-      padding: 10px;
+      height: 44px;
+      padding: 0 10px;
       font-size: 0.95rem;
       border: 1.5px solid #ccd9e2;
       border-radius: 8px;
       background: #fdfdfd;
       transition: all 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input[type="date"] {
+      display: flex;
+      align-items: center;
+      line-height: 42px;
+    }
+    textarea {
+      height: auto;
+      padding: 10px;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
@@ -139,7 +161,22 @@
     .alert-danger { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
     .alert-info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
 
-    /* Fish Section & Button */
+    /* Quick Action Buttons */
+    .btn-quick-tag {
+      background: #e6f7ff;
+      border: 1.2px solid #91d5ff;
+      color: #0050b3;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 2px 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .btn-quick-tag:active { background: #bae7ff; }
+
     .fish-btn-row {
       display: flex;
       align-items: center;
@@ -161,10 +198,8 @@
       gap: 5px;
       box-shadow: 0 2px 4px rgba(0,119,182,0.1);
     }
-    .btn-fish-modal:active {
-      background: #bae7ff;
-      transform: scale(0.98);
-    }
+    .btn-fish-modal:active { background: #bae7ff; transform: scale(0.98); }
+
     .fish-tags-container {
       display: flex;
       flex-wrap: wrap;
@@ -208,7 +243,7 @@
     .btn-kakao { background: #fee500; color: #191919; }
     .btn-secondary { background: #e2e8f0; color: #4a5568; }
 
-    /* Modal / Bottom Sheet for Fish Guide */
+    /* Modals / Bottom Sheets */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -236,7 +271,7 @@
       to { transform: translateY(0); }
     }
     .modal-header {
-      padding: 16px 20px;
+      padding: 15px 18px;
       background: #0d3b66;
       color: #fff;
       display: flex;
@@ -245,7 +280,7 @@
     }
     .modal-header h2 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -288,6 +323,8 @@
       overflow-y: auto;
       flex: 1;
     }
+    
+    /* Fish Modal Elements */
     .fish-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -300,7 +337,6 @@
       background: #fafbfc;
       cursor: pointer;
       transition: all 0.15s;
-      position: relative;
     }
     .fish-card.selected {
       border-color: #0077b6;
@@ -313,43 +349,18 @@
       gap: 8px;
       margin-bottom: 4px;
     }
-    .fish-emoji {
-      font-size: 1.6rem;
-      line-height: 1;
-    }
-    .fish-name {
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: #1e293b;
-    }
-    .fish-sub {
-      font-size: 0.7rem;
-      color: #64748b;
-      margin-left: 36px;
-      margin-bottom: 6px;
-    }
-    /* PictoLife Attribute Chips inside Selected Card */
+    .fish-emoji { font-size: 1.6rem; line-height: 1; }
+    .fish-name { font-weight: 700; font-size: 0.88rem; color: #1e293b; }
+    .fish-sub { font-size: 0.7rem; color: #64748b; margin-left: 36px; margin-bottom: 6px; }
     .picto-options {
       margin-top: 8px;
       padding-top: 8px;
       border-top: 1px dashed #cbd5e1;
       display: none;
     }
-    .fish-card.selected .picto-options {
-      display: block;
-    }
-    .picto-group-title {
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: #475569;
-      margin-bottom: 3px;
-    }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-bottom: 6px;
-    }
+    .fish-card.selected .picto-options { display: block; }
+    .picto-group-title { font-size: 0.65rem; font-weight: 700; color: #475569; margin-bottom: 3px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
     .chip {
       font-size: 0.68rem;
       padding: 2px 6px;
@@ -357,21 +368,51 @@
       background: #e2e8f0;
       color: #334155;
       cursor: pointer;
-      border: 1px solid transparent;
-      user-select: none;
     }
-    .chip.active {
+    .chip.active { background: #0077b6; color: #fff; font-weight: bold; }
+
+    /* Location Selector Elements */
+    .loc-group-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0d3b66;
+      margin: 12px 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .loc-group-title:first-child { margin-top: 0; }
+    .loc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .loc-btn {
+      background: #f8fafc;
+      border: 1.2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .loc-btn:active {
       background: #0077b6;
       color: #fff;
-      font-weight: bold;
+      border-color: #0077b6;
+      transform: scale(0.97);
     }
-    .modal-footer {
-      padding: 12px 16px;
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      gap: 10px;
+    .loc-btn .point-sub {
+      font-size: 0.7rem;
+      color: #64748b;
+      margin-left: 2px;
     }
+    .loc-btn:active .point-sub { color: #e0f2fe; }
   </style>
 </head>
 <body>
@@ -380,13 +421,13 @@
     <img src="icon.png" alt="Scubaholic Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3144/3144456.png'">
     <div>
       <h1>스쿠버홀릭 다이빙 로그북</h1>
-      <div style="font-size: 0.72rem; opacity: 0.9;">PADI Metric RDP & 픽토 어류 도감 탑재</div>
+      <div style="font-size: 0.72rem; opacity: 0.9;">PADI Metric RDP & 픽토 도감 탑재</div>
     </div>
   </div>
 
   <div class="container">
 
-    <!-- Dive General Info -->
+    <!-- Dive General Info (Perfect Alignment Guaranteed) -->
     <div class="card">
       <div class="card-title">
         <span>📅 다이빙 기본 정보</span>
@@ -394,12 +435,18 @@
       </div>
       <div class="dual-inputs">
         <div class="form-group">
-          <label>날짜</label>
+          <div class="label-row">
+            <label>날짜</label>
+            <span></span>
+          </div>
           <input type="date" id="diveDate">
         </div>
         <div class="form-group">
-          <label>지역 / 포인트</label>
-          <input type="text" id="diveLocation" placeholder="예: 제주 문섬 / 세부 막탄">
+          <div class="label-row">
+            <label>지역 / 포인트</label>
+            <button type="button" class="btn-quick-tag" onclick="openLocModal()">📍 빠른선택</button>
+          </div>
+          <input type="text" id="diveLocation" placeholder="직접 입력 또는 [빠른선택]">
         </div>
       </div>
     </div>
@@ -411,11 +458,11 @@
       </div>
       <div class="dual-inputs">
         <div class="form-group">
-          <label>수심 (m)</label>
+          <div class="label-row"><label>수심 (m)</label></div>
           <input type="number" id="d1_depth" step="0.1" placeholder="예: 22" oninput="calculateAll()">
         </div>
         <div class="form-group">
-          <label>실제 시간 ABT (분)</label>
+          <div class="label-row"><label>실제 시간 ABT (분)</label></div>
           <input type="number" id="d1_time" placeholder="예: 31" oninput="calculateAll()">
         </div>
       </div>
@@ -445,21 +492,21 @@
       </div>
       <div class="dual-inputs">
         <div class="form-group">
-          <label>1-2회 수면휴식 SI (분)</label>
+          <div class="label-row"><label>1-2회 수면휴식 SI (분)</label></div>
           <input type="number" id="d2_si" placeholder="예: 40" oninput="calculateAll()">
         </div>
         <div class="form-group">
-          <label>시작 압력그룹</label>
+          <div class="label-row"><label>시작 압력그룹</label></div>
           <input type="text" id="d2_startpg" readonly style="background:#e9ecef; font-weight:bold; text-align:center;">
         </div>
       </div>
       <div class="dual-inputs">
         <div class="form-group">
-          <label>수심 (m)</label>
+          <div class="label-row"><label>수심 (m)</label></div>
           <input type="number" id="d2_depth" step="0.1" placeholder="예: 18" oninput="calculateAll()">
         </div>
         <div class="form-group">
-          <label>실제 시간 ABT (분)</label>
+          <div class="label-row"><label>실제 시간 ABT (분)</label></div>
           <input type="number" id="d2_time" placeholder="예: 35" oninput="calculateAll()">
         </div>
       </div>
@@ -489,21 +536,21 @@
       </div>
       <div class="dual-inputs">
         <div class="form-group">
-          <label>2-3회 수면휴식 SI (분)</label>
+          <div class="label-row"><label>2-3회 수면휴식 SI (분)</label></div>
           <input type="number" id="d3_si" placeholder="예: 60" oninput="calculateAll()">
         </div>
         <div class="form-group">
-          <label>시작 압력그룹</label>
+          <div class="label-row"><label>시작 압력그룹</label></div>
           <input type="text" id="d3_startpg" readonly style="background:#e9ecef; font-weight:bold; text-align:center;">
         </div>
       </div>
       <div class="dual-inputs">
         <div class="form-group">
-          <label>수심 (m)</label>
+          <div class="label-row"><label>수심 (m)</label></div>
           <input type="number" id="d3_depth" step="0.1" placeholder="예: 14" oninput="calculateAll()">
         </div>
         <div class="form-group">
-          <label>실제 시간 ABT (분)</label>
+          <div class="label-row"><label>실제 시간 ABT (분)</label></div>
           <input type="number" id="d3_time" placeholder="예: 40" oninput="calculateAll()">
         </div>
       </div>
@@ -539,6 +586,60 @@
 
   </div>
 
+  <!-- Location Quick Select Modal -->
+  <div class="modal-overlay" id="locModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>📍 다이빙 포인트 빠른 선택</h2>
+        <button class="modal-close" onclick="closeLocModal()">✕</button>
+      </div>
+      <div class="modal-body" style="padding-bottom: 25px;">
+        
+        <div class="loc-group-title">🇰🇷 국내 다이빙</div>
+        <div class="loc-chips">
+          <button class="loc-btn" onclick="selectLocation('제주 문섬')">🏝️ 제주 <span class="point-sub">문섬</span></button>
+          <button class="loc-btn" onclick="selectLocation('제주 범섬')">🏝️ 제주 <span class="point-sub">범섬</span></button>
+          <button class="loc-btn" onclick="selectLocation('제주 섶섬')">🏝️ 제주 <span class="point-sub">섶섬</span></button>
+          <button class="loc-btn" onclick="selectLocation('동해 강릉')">🌊 동해 <span class="point-sub">강릉</span></button>
+          <button class="loc-btn" onclick="selectLocation('동해 양양')">🌊 동해 <span class="point-sub">양양</span></button>
+          <button class="loc-btn" onclick="selectLocation('동해 고성')">🌊 동해 <span class="point-sub">고성</span></button>
+          <button class="loc-btn" onclick="selectLocation('동해 울진')">🌊 동해 <span class="point-sub">울진</span></button>
+          <button class="loc-btn" onclick="selectLocation('남해 통영')">🌅 남해 <span class="point-sub">통영</span></button>
+          <button class="loc-btn" onclick="selectLocation('남해 거제')">🌅 남해 <span class="point-sub">거제</span></button>
+          <button class="loc-btn" onclick="selectLocation('울릉도')">⛰️ 울릉도</button>
+          <button class="loc-btn" onclick="selectLocation('독도')">⛰️ 독도</button>
+        </div>
+
+        <div class="loc-group-title">🇵🇭 필리핀 (Philippines)</div>
+        <div class="loc-chips">
+          <button class="loc-btn" onclick="selectLocation('세부 막탄')">🇵🇭 세부 <span class="point-sub">막탄</span></button>
+          <button class="loc-btn" onclick="selectLocation('세부 모알보알')">🇵🇭 세부 <span class="point-sub">모알보알</span></button>
+          <button class="loc-btn" onclick="selectLocation('보홀 발리카삭')">🐢 보홀 <span class="point-sub">발리카삭</span></button>
+          <button class="loc-btn" onclick="selectLocation('보홀 돌호')">🐢 보홀 <span class="point-sub">돌호비치</span></button>
+          <button class="loc-btn" onclick="selectLocation('보라카이 야팍')">🏖️ 보라카이 <span class="point-sub">야팍</span></button>
+          <button class="loc-btn" onclick="selectLocation('아닐라오')">🐌 아닐라오 (마크로)</button>
+        </div>
+
+        <div class="loc-group-title">🌴 팔라우 & 인도네시아</div>
+        <div class="loc-chips">
+          <button class="loc-btn" onclick="selectLocation('팔라우 블루코너')">🇵🇼 팔라우 <span class="point-sub">블루코너</span></button>
+          <button class="loc-btn" onclick="selectLocation('팔라우 저먼채널')">🇵🇼 팔라우 <span class="point-sub">저먼채널</span></button>
+          <button class="loc-btn" onclick="selectLocation('발리 툴람벤')">🇮🇩 발리 <span class="point-sub">툴람벤 난파선</span></button>
+          <button class="loc-btn" onclick="selectLocation('발리 누사페니다')">🇮🇩 발리 <span class="point-sub">누사페니다 만타</span></button>
+        </div>
+
+        <div class="loc-group-title">🇯🇵 일본 & 기타 해외</div>
+        <div class="loc-chips">
+          <button class="loc-btn" onclick="selectLocation('오키나와 케라마')">🇯🇵 오키나와 <span class="point-sub">케라마제도</span></button>
+          <button class="loc-btn" onclick="selectLocation('오키나와 만자')">🇯🇵 오키나와 <span class="point-sub">만자드림홀</span></button>
+          <button class="loc-btn" onclick="selectLocation('가고시마 아마미')">🇯🇵 가고시마 <span class="point-sub">아마미오시마</span></button>
+          <button class="loc-btn" onclick="selectLocation('사이판 그로토')">🏝️ 사이판 <span class="point-sub">그로토</span></button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <!-- PictoLife Fish Guide Modal Sheet -->
   <div class="modal-overlay" id="fishModal">
     <div class="modal-sheet">
@@ -553,11 +654,9 @@
         <button class="tab-btn" onclick="switchFishTab('danger')">⚠️ 위험 / 주의</button>
       </div>
       <div class="modal-body">
-        <div class="fish-grid" id="fishGrid">
-          <!-- Dynamic Fish Cards -->
-        </div>
+        <div class="fish-grid" id="fishGrid"></div>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer" style="padding: 12px 16px; background: #f8fafc; border-top: 1px solid #e2e8f0; display:flex; gap:10px;">
         <button class="btn btn-secondary" style="flex:1; margin:0;" onclick="closeFishModal()">닫기</button>
         <button class="btn btn-primary" style="flex:2; margin:0;" onclick="applyFishSelection()">선택 완료 적용</button>
       </div>
@@ -565,6 +664,18 @@
   </div>
 
   <script>
+    // --- Location Selector Helpers ---
+    function openLocModal() {
+      document.getElementById('locModal').style.display = 'flex';
+    }
+    function closeLocModal() {
+      document.getElementById('locModal').style.display = 'none';
+    }
+    function selectLocation(locName) {
+      document.getElementById('diveLocation').value = locName;
+      closeLocModal();
+    }
+
     // --- 1. PADI Metric RDP Tables Engine (Exact official tables) ---
     const RDP_TABLE1 = {
       10: { ndl: 219, pgs: [10,19,26,33,40,47,55,62,70,79,88,98,109,121,134,148,165,185,209,219] },
@@ -587,9 +698,7 @@
       for (let td of depths) { if (d <= td) return td; }
       return 42;
     }
-
     function getNDL(td) { return RDP_TABLE1[td].ndl; }
-
     function getPGFromDepthTime(td, t) {
       const pgs = RDP_TABLE1[td].pgs;
       for (let i = 0; i < pgs.length; i++) {
@@ -598,7 +707,6 @@
       return 'Z+';
     }
 
-    // Exact Table 2 Intervals
     function getSurfacePG(startPG, si) {
       if (!startPG || si < 0) return startPG;
       const t2Data = {
@@ -637,7 +745,6 @@
       return 'A';
     }
 
-    // Exact Table 3 RNT Matrix
     const RDP_TABLE3_RNT = {
       'A': {10:10, 12:9,  14:8,  16:7,  18:6,  20:5,  22:5,  25:4,  30:3,  35:3,  40:3,  42:3},
       'B': {10:20, 12:17, 14:15, 16:13, 18:11, 20:10, 22:9,  25:8,  30:6,  35:5,  40:5,  42:4},
@@ -666,13 +773,12 @@
       'Y': {10:413,12:303,14:239,16:195,18:161,20:135,22:116,25:95, 30:70, 35:53, 40:40, 42:34},
       'Z': {10:445,12:322,14:253,16:206,18:169,20:141,22:121,25:99, 30:73, 35:55, 40:41, 42:35}
     };
-
     function getRNT(pg, td) {
       if (!pg || !RDP_TABLE3_RNT[pg]) return 0;
       return RDP_TABLE3_RNT[pg][td] || 0;
     }
 
-    // --- 2. PictoLife Marine Life Database ---
+    // --- 2. Marine Life Database ---
     const FISH_DB = {
       tropical: [
         { id: "whale_shark", name: "고래상어", en: "Whale shark", emoji: "🐋", group: "대물" },
@@ -719,14 +825,12 @@
       ]
     };
 
-    // Store selected fish per dive
     let diveFishRecords = { 1: [], 2: [], 3: [] };
     let currentModalDive = 1;
-    let tempModalSelections = {}; // id -> { fish, size, behavior, habitat }
+    let tempModalSelections = {};
 
     function openFishModal(diveNum) {
       currentModalDive = diveNum;
-      // Copy existing
       tempModalSelections = {};
       diveFishRecords[diveNum].forEach(item => {
         tempModalSelections[item.id] = { ...item };
@@ -740,7 +844,7 @@
     }
 
     function switchFishTab(tabKey) {
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.modal-tabs .tab-btn').forEach(btn => btn.classList.remove('active'));
       event.target.classList.add('active');
       renderFishGrid(tabKey);
     }
@@ -752,7 +856,7 @@
 
       list.forEach(fish => {
         const isSel = !!tempModalSelections[fish.id];
-        const curData = tempModalSelections[fish.id] || { size: '보통', behavior: '단독', habitat: '암초/산호' };
+        const curData = tempModalSelections[fish.id] || { size: '중형', behavior: '단독' };
 
         const card = document.createElement('div');
         card.className = `fish-card ${isSel ? 'selected' : ''}`;
@@ -790,35 +894,20 @@
       if (tempModalSelections[id]) {
         delete tempModalSelections[id];
       } else {
-        tempModalSelections[id] = {
-          id: id,
-          name: name,
-          emoji: emoji,
-          size: '중형',
-          behavior: '단독'
-        };
+        tempModalSelections[id] = { id: id, name: name, emoji: emoji, size: '중형', behavior: '단독' };
       }
       const card = document.getElementById(`card_${id}`);
       if (card) {
-        if (tempModalSelections[id]) {
-          card.classList.add('selected');
-        } else {
-          card.classList.remove('selected');
-        }
+        if (tempModalSelections[id]) card.classList.add('selected');
+        else card.classList.remove('selected');
       }
     }
 
     function setPictoTag(id, category, value) {
       if (!tempModalSelections[id]) return;
       tempModalSelections[id][category] = value;
-      // re-render active chips
-      const card = document.getElementById(`card_${id}`);
-      if (card) {
-        const chips = card.querySelectorAll(`.picto-options .chip`);
-        // quick toggle visual
-        event.target.parentNode.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-        event.target.classList.add('active');
-      }
+      event.target.parentNode.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      event.target.classList.add('active');
     }
 
     function applyFishSelection() {
@@ -848,7 +937,7 @@
       renderFishBadges(diveNum);
     }
 
-    // --- 3. Calculation & Dive Profile Safety Validation ---
+    // --- 3. Dive Profile Calculations ---
     function calculateAll() {
       // Dive 1
       const d1_d = parseFloat(document.getElementById('d1_depth').value) || 0;
@@ -998,7 +1087,7 @@
       document.getElementById(`d${diveNum}_alert`).style.display = "none";
     }
 
-    // --- 4. KakaoTalk & LocalStorage Handlers ---
+    // --- 4. KakaoTalk & Storage Handlers ---
     function formatFishSummary(diveNum) {
       const list = diveFishRecords[diveNum] || [];
       if (list.length === 0) return "";
@@ -1045,7 +1134,7 @@
         d3: { si: document.getElementById('d3_si').value, d: document.getElementById('d3_depth').value, t: document.getElementById('d3_time').value, pg: document.getElementById('d3_endpg').innerText, memo: document.getElementById('d3_memo').value, fish: diveFishRecords[3] }
       };
       localStorage.setItem('scuba_latest_log', JSON.stringify(log));
-      alert("💾 로그북과 관찰 어류 목록이 스마트폰에 성공적으로 저장되었습니다!");
+      alert("💾 로그북이 스마트폰에 성공적으로 저장되었습니다!");
     }
 
     function resetForm() {
