@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>스쿠버홀릭 다이빙 로그북</title>
+    
+    <!-- 모바일 웹앱(PWA) 아이콘 및 홈 화면 추가 설정 -->
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="다이빙로그">
+    <meta name="theme-color" content="#0d3b66">
+
+    <style>
+        :root {
+            --primary: #0d3b66;
+            --secondary: #00a8e8;
+            --accent: #f4d35e;
+            --danger: #e63946;
+            --warning: #f77f00;
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --text: #2b2d42;
+            --border: #dce1e3;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 75px;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* 헤더 네비게이션 & 로고 */
+        header {
+            background: linear-gradient(135deg, var(--primary), #0077b6);
+            color: white;
+            padding: 12px 16px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: white;
+            padding: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            object-fit: contain;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 12px;
+        }
+
+        /* 카드 UI */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            overflow: hidden; /* 바깥으로 삐져나가는 것 원천 방지 */
+            width: 100%;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1.5px solid #edf2f4;
+        }
+
+        .card-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        /* 폼 그리드 (모바일 너비 초과 해결 핵심) */
+        .form-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* 50:50 칼분할 */
+            gap: 10px;
+            width: 100%;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0; /* 브라우저 기본 너비 강제 해제 */
+            width: 100%;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        input, select, textarea {
+            width: 100% !important; /* 부모 너비에 100% 밀착 */
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+            padding: 10px 10px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border 0.2s;
+            background-color: #fff;
+            -webkit-appearance: none;
+        }
+
+        /* 모바일 숫자 화살표 제거 (공간 절약) */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary);
+        }
+
+        input[readonly] {
+            background-color: #f8fafc;
+            color: #334155;
+            font-weight: 700;
+        }
+
+        /* SAC 나란히 입력 박스 */
+        .dual-inputs {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+        }
+        .dual-inputs input {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+
+        /* 계산 결과 박스 */
+        .calc-result-box {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 4px;
+            margin-top: 12px;
+            background: #f0f9ff;
+            padding: 8px 6px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #bae6fd;
+            width: 100%;
+        }
+
+        .calc-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .calc-label {
+            font-size: 0.68rem;
+            color: #0284c7;
+            font-weight: 600;
+        }
+
+        .calc-val {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--primary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .calc-val.highlight {
+            color: #d97706;
+        }
+
+        /* 경고 알림 박스 */
+        .alert-box {
+            display: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .alert-box.show {
+            display: block;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .alert-info {
+            background: #e0f2fe;
+            color: #075985;
+            border: 1px solid #bae6fd;
+        }
+
+        /* 버튼 */
+        .action-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:active {
+            background: #082845;
+        }
+
+        .btn-kakao {
+            background: #fee500;
+            color: #191919;
+            grid-column: span 2;
+        }
+
+        .btn-reset {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        /* 하단 탭바 */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+            z-index: 100;
+        }
+
+        .nav-item {
+            flex: 1;
+            padding: 10px 0;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: var(--secondary);
+        }
+
+        /* 모달 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 450px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .history-item {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>
+            <img src="icon.png" alt="로고" class="header-logo" onerror="this.style.display='none'">
+            스쿠버홀릭 다이빙 로그북
+        </h1>
+    </header>
+
+    <div class="container">
+        
+        <!-- 기본 정보 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">📅 다이빙 기본 정보</span>
+                <span class="badge" id="lblLogNo">새 로그</span>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>날짜</label>
+                    <input type="date" id="txtDate">
+                </div>
+                <div class="form-group">
+                    <label>지역 / 포인트</label>
+                    <input type="text" id="txtLocation" placeholder="예: 제주 문섬">
+                </div>
+            </div>
+        </div>
+
+        <!-- 1회차 다이빙 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">🌊 1회차 다이빙</span>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>수심 (m)</label>
+                    <input type="number" id="depth1" placeholder="예: 22" oninput="calculateAll()">
+                </div>
+                <div class="form-group">
+                    <label>실제 시간 ABT (분)</label>
+                    <input type="number" id="abt1" placeholder="예: 31" oninput="calculateAll()">
+                </div>
+            </div>
+            <div class="calc-result-box">
+                <div class="calc-item">
+                    <span class="calc-label">NDL</span>
+                    <span class="calc-val" id="ndl1">-</span>
+                </div>
+                <div class="calc-item">
+                    <span class="calc-label">RNT</span>
+                    <span class="calc-val">0</span>
+                </div>
+                <div class="calc-item">
+                    <span class="calc-label">TBT</span>
+                    <span class="calc-val" id="tbt1">-</span>
+                </div>
+                <div class="calc-item">
+                    <span class="calc-label">종료 PG</span>
+                    <span class="calc-val highlight" id="pg1">-</span>
+                </div>
+            </div>
+            <div id="alert1" class="alert-box"></div>
+        </div>
+
+        <!-- 2회차 다이빙 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">🌊 2회차 다이빙</span>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>수면 휴식 SI (분)</label>
+                    <input type="number" id="si2" placeholder="예: 40" oninput="calculateAll()">
+                </div>
+                <div class="form-group">
+                    <label>휴식 후 시작 PG</label>
+                    <input type="text" id="startPg2" readonly>
+                </div>
+                <div class="form-group">
+                    <label>수심 (m)</label>
+                    <input type="number" id="depth2" placeholder="예: 20" oninput="calculateAll()">
+                </div>
+                <div class="form-group">
+                    <label>실제 시간 ABT (분)</label>
+                    <input type="number" id="abt2" placeholder="예: 20" oninput="calculateAll()">
+                </div>
+            </div>
+            <div class="calc-result-box">
+                <div class="calc-item">
+                    <span class="calc-label">ANDL</span>
+                    <span class="calc-val" id="andl2">-</span>
+                </div>
+                <div class="calc-item">
+                    <span class="calc-label">RNT</span>
+                    <span class="calc-val" id="rnt2">-</span>
+                </div>
+                <div class="calc-item">
+                    <span class="calc-label">TBT</span>
+                    <span class="calc-val" id="tbt2">-</span>
+                </div>
+                <div class="calc-item">
+                    <span class="calc-label">종료 PG</span>
+                    <span class="calc-val highlight" id="pg2">-</span>
+                </div>
+            </div>
+            <div id="alert2" class="alert-box"></div>
+        </div>
+
+        <!-- 3회차 다이빙 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">🌊 3회차 다이빙</span>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>수면 휴식 SI (분)</label>
+                    <input type="number" id="si3" placeholder="예: 60" oninput="calculateAll()">
+                </div>
+                <div class="form-group">
+                    <label>휴식 후 시작 PG</label>
+                    <input type="text" id="startPg3" readonly>
+                </div>
+                <div class="form-group">
+                    <label>수심 (m)</label>
+                    <input type="number" id="depth3" oninput="calculateAll()">
+                </div>
+                <div class="form-group">
+                    <label>실제 시간 ABT (분)</label>
+                    <input type="number" id="abt3" oninput="calculateAll()">
+                </div>
+            </div>
+            <div class="calc-result-box">
+                <div class="calc-item">
+                    <span class="calc-label">ANDL</span>
+                    <span class="calc-val" id="andl3">-</span>
+                </div>
+                <div class="calc-item">
+                    <span class="calc-label">RNT</span>
+                    <span class="calc-val" id="rnt3">-</span>
+                </div>
+                <div class="calc-item">
+                    <span class="calc-label">TBT</span>
+                    <span class="calc-val" id="tbt3">-</span>
+                </div>
+                <div class="calc-item">
+                    <span class="calc-label">종료 PG</span>
+                    <span class="calc-val highlight" id="pg3">-</span>
+                </div>
+            </div>
+            <div id="alert3" class="alert-box"></div>
+        </div>
+
+        <!-- SAC 호흡률 & 메모 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">🫁 SAC(공기소모율) & 메모</span>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>탱크 용량 (L)</label>
+                    <input type="number" id="tankL" value="11" oninput="calcSAC()">
+                </div>
+                <div class="form-group">
+                    <label>시작 / 종료 압력 (bar)</label>
+                    <div class="dual-inputs">
+                        <input type="number" id="pStart" placeholder="200" oninput="calcSAC()">
+                        <input type="number" id="pEnd" placeholder="50" oninput="calcSAC()">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>공기소모량 (L)</label>
+                    <input type="text" id="airUsed" readonly>
+                </div>
+                <div class="form-group">
+                    <label>SAC Rate (L/min)</label>
+                    <input type="text" id="sacRate" readonly style="color:var(--primary);">
+                </div>
+                <div class="form-group full-width">
+                    <label>코멘트 / 다이빙 메모</label>
+                    <textarea id="txtComments" rows="3" placeholder="수온, 시야, 만난 해양 생물 등을 기록하세요..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- 버튼 -->
+        <div class="action-btns">
+            <button class="btn btn-primary" onclick="saveLog()">💾 로그 저장</button>
+            <button class="btn btn-reset" onclick="resetForm()">🔄 새로 작성</button>
+            <button class="btn btn-kakao" onclick="shareToKakao()">💬 강사님께 카톡으로 로그 공유</button>
+        </div>
+
+    </div>
+
+    <!-- 하단 고정 탭바 -->
+    <div class="footer-nav">
+        <div class="nav-item active" onclick="location.reload()">📝 로그 작성</div>
+        <div class="nav-item" onclick="openHistoryModal()">📂 내 로그 목록</div>
+    </div>
+
+    <!-- 저장 기록 모달 -->
+    <div class="modal" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>📂 저장된 다이빙 기록</span>
+                <span style="cursor:pointer;" onclick="closeHistoryModal()">✕</span>
+            </div>
+            <div id="historyList">기록이 없습니다.</div>
+        </div>
+    </div>
+
+    <!-- 계산 스크립트 -->
+    <script>
+        document.getElementById('txtDate').valueAsDate = new Date();
+
+        function getTableDepth(d) {
+            d = parseFloat(d) || 0;
+            if (d <= 10) return 10;
+            if (d <= 12) return 12;
+            if (d <= 14) return 14;
+            if (d <= 16) return 16;
+            if (d <= 18) return 18;
+            if (d <= 20) return 20;
+            if (d <= 22) return 22;
+            if (d <= 25) return 25;
+            if (d <= 30) return 30;
+            if (d <= 35) return 35;
+            if (d <= 40) return 40;
+            return 42;
+        }
+
+        function getNDL(tableD) {
+            const ndlMap = {10:219, 12:147, 14:98, 16:72, 18:56, 20:45, 22:37, 25:29, 30:20, 35:14, 40:9, 42:8};
+            return ndlMap[tableD] || 0;
+        }
+
+        function getPGFromDepthTime(tableD, t) {
+            t = parseInt(t) || 0;
+            if (t <= 0) return "";
+            
+            const pgs = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
+            let times = [];
+            let validPgs = pgs;
+
+            switch(tableD) {
+                case 10: times = [10, 20, 26, 30, 34, 37, 41, 45, 50, 54, 59, 64, 70, 75, 82, 88, 95, 104, 112, 122, 133, 145, 160, 178, 199, 219]; break;
+                case 12: times = [9, 17, 23, 26, 29, 32, 35, 38, 42, 45, 49, 53, 57, 62, 66, 71, 76, 82, 88, 94, 101, 108, 116, 125, 134, 147]; break;
+                case 14: times = [8, 15, 19, 22, 24, 27, 29, 32, 35, 37, 40, 43, 47, 50, 53, 57, 61, 64, 68, 73, 77, 82, 87, 92, 98]; break;
+                case 16: times = [7, 13, 17, 19, 21, 23, 25, 27, 29, 32, 34, 37, 39, 42, 45, 48, 50, 53, 56, 60, 63, 67, 70, 72]; break;
+                case 18: times = [6, 11, 15, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 39, 41, 43, 46, 48, 51, 53, 55, 56]; break;
+                case 20: times = [6, 10, 13, 15, 16, 18, 20, 21, 23, 25, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 45]; break;
+                case 22: times = [5, 9, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 29, 30, 32, 34, 36, 37]; break;
+                case 25: times = [4, 8, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 25, 26, 28, 29]; break;
+                case 30: 
+                    times = [3, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20];
+                    validPgs = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N"];
+                    break;
+                case 35: 
+                    times = [3, 5, 7, 8, 9, 10, 11, 12, 13, 14];
+                    validPgs = ["A","B","C","D","F","G","H","I","J","K"];
+                    break;
+                case 40: 
+                    times = [5, 6, 7, 8, 9];
+                    validPgs = ["B","C","E","F","G"];
+                    break;
+                case 42: 
+                    times = [4, 6, 7, 8];
+                    validPgs = ["B","D","E","F"];
+                    break;
+                default: return "";
+            }
+
+            for(let i=0; i < times.length; i++) {
+                if(t <= times[i]) return validPgs[i];
+            }
+            return "NDL초과";
+        }
+
+        function testSurfacePGB(startPG, siTime) {
+            startPG = (startPG || "").toUpperCase().trim();
+            siTime = parseInt(siTime) || 0;
+            if(!startPG || siTime < 0) return "";
+            if(startPG === "A") return "A";
+
+            const table2 = {
+                "B": { limits: [47], groups: ["B","A"] },
+                "C": { limits: [21, 69], groups: ["C","B","A"] },
+                "D": { limits: [9, 30, 78], groups: ["D","C","B","A"] },
+                "E": { limits: [8, 17, 37, 86], groups: ["E","D","C","B","A"] },
+                "F": { limits: [7, 15, 24, 45, 94], groups: ["F","E","D","C","B","A"] },
+                "G": { limits: [6, 13, 22, 31, 53, 101], groups: ["G","F","E","D","C","B","A"] },
+                "H": { limits: [6, 12, 20, 28, 37, 59, 108], groups: ["H","G","F","E","D","C","B","A"] },
+                "I": { limits: [5, 11, 18, 26, 34, 43, 65, 114], groups: ["I","H","G","F","E","D","C","B","A"] },
+                "J": { limits: [5, 11, 17, 24, 31, 40, 50, 72, 120], groups: ["J","I","H","G","F","E","D","C","B","A"] },
+                "K": { limits: [4, 10, 16, 22, 29, 37, 45, 55, 77, 125], groups: ["K","J","I","H","G","F","E","D","C","B","A"] },
+                "L": { limits: [4, 9, 15, 21, 27, 34, 42, 50, 60, 82, 130], groups: ["L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "M": { limits: [4, 9, 14, 19, 25, 32, 39, 47, 56, 65, 86, 135], groups: ["M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "N": { limits: [4, 9, 14, 19, 24, 30, 36, 44, 52, 59, 69, 91, 139], groups: ["N","M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "O": { limits: [3, 8, 12, 17, 22, 28, 34, 41, 48, 55, 64, 73, 95, 144], groups: ["O","N","M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "P": { limits: [3, 7, 12, 16, 21, 27, 32, 38, 45, 51, 59, 67, 76, 98, 147], groups: ["P","O","N","M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "Q": { limits: [3, 7, 11, 16, 20, 25, 30, 36, 42, 48, 55, 63, 71, 80, 102, 150], groups: ["Q","P","O","N","M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "R": { limits: [3, 7, 11, 15, 19, 24, 29, 34, 40, 46, 52, 59, 67, 75, 84, 106, 154], groups: ["R","Q","P","O","N","M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "S": { limits: [3, 6, 10, 14, 18, 23, 27, 32, 38, 43, 49, 56, 63, 70, 78, 87, 109, 158], groups: ["S","R","Q","P","O","N","M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "T": { limits: [2, 6, 9, 13, 17, 22, 27, 31, 36, 41, 47, 53, 59, 66, 74, 82, 91, 113, 162], groups: ["T","S","R","Q","P","O","N","M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "U": { limits: [2, 5, 9, 12, 16, 20, 25, 29, 34, 39, 44, 50, 56, 62, 70, 77, 85, 94, 116, 164], groups: ["U","T","S","R","Q","P","O","N","M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "V": { limits: [2, 5, 8, 12, 15, 19, 24, 28, 33, 37, 42, 47, 53, 59, 65, 72, 80, 88, 97, 119, 168], groups: ["V","U","T","S","R","Q","P","O","N","M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "W": { limits: [2, 4, 8, 11, 15, 19, 23, 27, 32, 36, 41, 46, 51, 57, 62, 69, 76, 83, 91, 100, 122, 171], groups: ["W","V","U","T","S","R","Q","P","O","N","M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "X": { limits: [2, 4, 7, 10, 14, 18, 22, 25, 30, 34, 39, 44, 48, 54, 59, 65, 71, 78, 85, 93, 103, 125, 174], groups: ["X","W","V","U","T","S","R","Q","P","O","N","M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "Y": { limits: [1, 4, 6, 10, 13, 17, 20, 24, 28, 32, 37, 41, 46, 51, 56, 62, 68, 74, 81, 88, 96, 105, 127, 176], groups: ["Y","X","W","V","U","T","S","R","Q","P","O","N","M","L","K","J","I","H","G","F","E","D","C","B","A"] },
+                "Z": { limits: [1, 3, 6, 9, 12, 16, 19, 23, 27, 31, 35, 40, 44, 49, 54, 59, 65, 71, 77, 84, 91, 99, 109, 131, 180], groups: ["Z","Y","X","W","V","U","T","S","R","Q","P","O","N","M","L","K","J","I","H","G","F","E","D","C","B","A"] }
+            };
+
+            const data = table2[startPG];
+            if(!data) return "A";
+
+            for(let i=0; i < data.limits.length; i++) {
+                if(siTime <= data.limits[i]) return data.groups[i];
+            }
+            return data.groups[data.groups.length - 1];
+        }
+
+        function getRNT(pg, depthVal) {
+            pg = (pg || "").toUpperCase().trim();
+            if(!pg || pg.length !== 1) return 0;
+            const pgIdx = pg.charCodeAt(0) - 65;
+            if(pgIdx < 0 || pgIdx > 25) return 0;
+
+            const tableD = getTableDepth(depthVal);
+            const rntTable = {
+                10: [10, 20, 26, 30, 34, 37, 41, 45, 50, 54, 59, 64, 70, 75, 82, 88, 95, 104, 112, 122, 133, 145, 160, 178, 199, 219],
+                12: [9, 17, 23, 26, 29, 32, 35, 38, 42, 45, 49, 53, 57, 62, 66, 71, 76, 82, 88, 94, 101, 108, 116, 125, 134, 147],
+                14: [8, 15, 19, 22, 24, 27, 29, 32, 35, 37, 40, 43, 47, 50, 53, 57, 61, 64, 68, 73, 77, 82, 87, 92, 98, 98],
+                16: [7, 13, 17, 19, 21, 23, 25, 27, 29, 32, 34, 37, 39, 42, 45, 48, 50, 53, 56, 60, 63, 67, 70, 72, 72, 72],
+                18: [6, 11, 15, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 39, 41, 43, 46, 48, 51, 53, 55, 56, 56, 56, 56],
+                20: [6, 10, 13, 15, 16, 18, 20, 21, 23, 25, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 45, 45, 45, 45, 45, 45],
+                22: [5, 9, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 29, 30, 32, 34, 36, 37, 37, 37, 37, 37, 37, 37, 37],
+                25: [4, 8, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 25, 26, 28, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29],
+                30: [3, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],
+                35: [3, 5, 7, 8, 8, 9, 10, 11, 12, 13, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14],
+                40: [5, 5, 6, 7, 7, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
+                42: [4, 4, 6, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+            };
+
+            const arr = rntTable[tableD];
+            return arr ? arr[pgIdx] : 0;
+        }
+
+        function calculateAll() {
+            // 1회차
+            const d1 = parseFloat(document.getElementById('depth1').value) || 0;
+            const abt1 = parseInt(document.getElementById('abt1').value) || 0;
+            let pg1 = "";
+
+            if (d1 > 0) {
+                const td1 = getTableDepth(d1);
+                const ndl1 = getNDL(td1);
+                document.getElementById('ndl1').innerText = ndl1;
+                document.getElementById('tbt1').innerText = abt1;
+
+                if (abt1 > 0) {
+                    pg1 = getPGFromDepthTime(td1, abt1);
+                    document.getElementById('pg1').innerText = pg1;
+                    checkSafetyRules(1, d1, abt1, ndl1, pg1, 0);
+                } else {
+                    document.getElementById('pg1').innerText = "-";
+                    clearAlert(1);
+                }
+            } else {
+                document.getElementById('ndl1').innerText = "-";
+                document.getElementById('tbt1').innerText = "-";
+                document.getElementById('pg1').innerText = "-";
+                clearAlert(1);
+            }
+
+            // 2회차
+            const si2 = parseInt(document.getElementById('si2').value);
+            const d2 = parseFloat(document.getElementById('depth2').value) || 0;
+            const abt2 = parseInt(document.getElementById('abt2').value) || 0;
+            let startPg2 = "";
+            let pg2 = "";
+
+            if (pg1 && !isNaN(si2) && si2 >= 0) {
+                startPg2 = testSurfacePGB(pg1, si2);
+                document.getElementById('startPg2').value = startPg2;
+            } else {
+                document.getElementById('startPg2').value = "";
+            }
+
+            if (d2 > 0) {
+                const td2 = getTableDepth(d2);
+                const ndl2 = getNDL(td2);
+                let rnt2 = 0;
+                if (startPg2) {
+                    rnt2 = getRNT(startPg2, d2);
+                }
+                const andl2 = ndl2 - rnt2;
+                const tbt2 = abt2 + rnt2;
+
+                document.getElementById('rnt2').innerText = rnt2;
+                document.getElementById('andl2').innerText = andl2;
+                document.getElementById('tbt2').innerText = abt2 > 0 ? tbt2 : "-";
+
+                if (abt2 > 0) {
+                    pg2 = getPGFromDepthTime(td2, tbt2);
+                    document.getElementById('pg2').innerText = pg2;
+                    checkSafetyRules(2, d2, tbt2, ndl2, pg2, d1, andl2, abt2);
+                } else {
+                    document.getElementById('pg2').innerText = "-";
+                    clearAlert(2);
+                }
+            } else {
+                document.getElementById('rnt2').innerText = "-";
+                document.getElementById('andl2').innerText = "-";
+                document.getElementById('tbt2').innerText = "-";
+                document.getElementById('pg2').innerText = "-";
+                clearAlert(2);
+            }
+
+            // 3회차
+            const si3 = parseInt(document.getElementById('si3').value);
+            const d3 = parseFloat(document.getElementById('depth3').value) || 0;
+            const abt3 = parseInt(document.getElementById('abt3').value) || 0;
+            let startPg3 = "";
+            let pg3 = "";
+
+            if (pg2 && !isNaN(si3) && si3 >= 0) {
+                startPg3 = testSurfacePGB(pg2, si3);
+                document.getElementById('startPg3').value = startPg3;
+            } else {
+                document.getElementById('startPg3').value = "";
+            }
+
+            if (d3 > 0) {
+                const td3 = getTableDepth(d3);
+                const ndl3 = getNDL(td3);
+                let rnt3 = 0;
+                if (startPg3) {
+                    rnt3 = getRNT(startPg3, d3);
+                }
+                const andl3 = ndl3 - rnt3;
+                const tbt3 = abt3 + rnt3;
+
+                document.getElementById('rnt3').innerText = rnt3;
+                document.getElementById('andl3').innerText = andl3;
+                document.getElementById('tbt3').innerText = abt3 > 0 ? tbt3 : "-";
+
+                if (abt3 > 0) {
+                    pg3 = getPGFromDepthTime(td3, tbt3);
+                    document.getElementById('pg3').innerText = pg3;
+                    checkSafetyRules(3, d3, tbt3, ndl3, pg3, d2, andl3, abt3);
+                } else {
+                    document.getElementById('pg3').innerText = "-";
+                    clearAlert(3);
+                }
+            } else {
+                document.getElementById('rnt3').innerText = "-";
+                document.getElementById('andl3').innerText = "-";
+                document.getElementById('tbt3').innerText = "-";
+                document.getElementById('pg3').innerText = "-";
+                clearAlert(3);
+            }
+
+            calcSAC();
+        }
+
+        function checkSafetyRules(diveNo, depth, tbt, ndl, pg, prevDepth, andl, abt) {
+            const alertEl = document.getElementById(`alert${diveNo}`);
+            let msgs = [];
+            let alertType = "info";
+
+            if (depth > 40) {
+                msgs.push("🚫 <strong>[규정 위반]</strong> 최대 수심 40m 초과!");
+                alertType = "danger";
+            }
+
+            if (prevDepth > 0 && depth >= prevDepth) {
+                msgs.push("⚠️ <strong>[역프로파일 경고]</strong> 이전 다이빙보다 깊거나 같습니다. (깊은 수심 → 얕은 수심 계획)");
+                if (alertType !== "danger") alertType = "warning";
+            }
+
+            if (tbt > ndl || pg === "NDL초과") {
+                alertType = "danger";
+                const overTime = tbt - ndl;
+                if (overTime <= 5) {
+                    msgs.push(`🚨 <strong>[비상 감압 필수]</strong> NDL ${overTime}분 초과! 5m에서 <strong>8분 감압정지</strong> (최소 6시간 다이빙 금지)`);
+                } else {
+                    msgs.push(`🚨 <strong>[위급 감압 정지]</strong> NDL 5분 초과! 5m에서 <strong>15분 이상 정지</strong> (최소 24시간 다이빙 금지)`);
+                }
+            } else if (andl !== undefined && abt > andl) {
+                alertType = "danger";
+                msgs.push(`🚨 <strong>[ANDL 초과]</strong> 허용 한계(${andl}분)를 넘겼습니다!`);
+            } else {
+                if (depth >= 30 || (ndl - tbt <= 3)) {
+                    msgs.push("⚓ <strong>[안전 정지 필수]</strong> 수심 30m 이상 또는 NDL 3분 이내 (5m에서 3분간 정지)");
+                }
+            }
+
+            if (msgs.length > 0) {
+                alertEl.className = `alert-box show alert-${alertType}`;
+                alertEl.innerHTML = msgs.join("<br>");
+            } else {
+                clearAlert(diveNo);
+            }
+        }
+
+        function clearAlert(diveNo) {
+            const alertEl = document.getElementById(`alert${diveNo}`);
+            alertEl.className = "alert-box";
+            alertEl.innerHTML = "";
+        }
+
+        function calcSAC() {
+            const tankL = parseFloat(document.getElementById('tankL').value) || 0;
+            const pStart = parseFloat(document.getElementById('pStart').value) || 0;
+            const pEnd = parseFloat(document.getElementById('pEnd').value) || 0;
+            const d1 = parseFloat(document.getElementById('depth1').value) || 0;
+            const abt1 = parseFloat(document.getElementById('abt1').value) || 0;
+
+            if (tankL > 0 && pStart > pEnd) {
+                const usedBar = pStart - pEnd;
+                const airL = usedBar * tankL;
+                document.getElementById('airUsed').value = `${airL.toFixed(0)} L (${usedBar} bar)`;
+
+                if (d1 > 0 && abt1 > 0) {
+                    const ata = (d1 / 10) + 1;
+                    const sac = airL / ata / abt1;
+                    document.getElementById('sacRate').value = `${sac.toFixed(2)} L/min`;
+                } else {
+                    document.getElementById('sacRate').value = "-";
+                }
+            } else {
+                document.getElementById('airUsed').value = "";
+                document.getElementById('sacRate').value = "";
+            }
+        }
+
+        function saveLog() {
+            const date = document.getElementById('txtDate').value;
+            const location = document.getElementById('txtLocation').value || "미지정 포인트";
+            if (!date) { alert("날짜를 입력해 주세요."); return; }
+
+            const logData = {
+                id: Date.now(),
+                date: date,
+                location: location,
+                d1: document.getElementById('depth1').value,
+                t1: document.getElementById('abt1').value,
+                pg1: document.getElementById('pg1').innerText,
+                si2: document.getElementById('si2').value,
+                d2: document.getElementById('depth2').value,
+                t2: document.getElementById('abt2').value,
+                pg2: document.getElementById('pg2').innerText,
+                sac: document.getElementById('sacRate').value,
+                comments: document.getElementById('txtComments').value
+            };
+
+            let logs = JSON.parse(localStorage.getItem('diving_logs') || "[]");
+            logs.unshift(logData);
+            localStorage.setItem('diving_logs', JSON.stringify(logs));
+            alert("다이빙 로그가 스마트폰에 안전하게 저장되었습니다!");
+        }
+
+        function resetForm() {
+            if (confirm("새로운 로그 작성을 위해 모든 입력을 초기화할까요?")) {
+                location.reload();
+            }
+        }
+
+        function shareToKakao() {
+            const date = document.getElementById('txtDate').value;
+            const loc = document.getElementById('txtLocation').value || "다이빙 포인트";
+            const d1 = document.getElementById('depth1').value;
+            const t1 = document.getElementById('abt1').value;
+            const pg1 = document.getElementById('pg1').innerText;
+            const d2 = document.getElementById('depth2').value;
+            const t2 = document.getElementById('abt2').value;
+            const pg2 = document.getElementById('pg2').innerText;
+            const sac = document.getElementById('sacRate').value;
+            const note = document.getElementById('txtComments').value;
+
+            const text = `🤿 [스쿠버홀릭 다이빙 로그 보고]\n` +
+                         `📅 일자: ${date}\n` +
+                         `📍 포인트: ${loc}\n\n` +
+                         `[1회차] ${d1}m / ${t1}분 (종료: ${pg1}군)\n` +
+                         (d2 ? `[2회차] ${d2}m / ${t2}분 (종료: ${pg2}군)\n` : ``) +
+                         (sac ? `🫁 SAC Rate: ${sac}\n` : ``) +
+                         (note ? `📝 메모: ${note}` : ``);
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert("다이빙 로그 요약이 복사되었습니다!\n카카오톡 대화방에 [붙여넣기] 하시면 강사님께 즉시 공유됩니다.");
+                });
+            } else {
+                alert(text);
+            }
+        }
+
+        function openHistoryModal() {
+            const logs = JSON.parse(localStorage.getItem('diving_logs') || "[]");
+            const listEl = document.getElementById('historyList');
+            if (logs.length === 0) {
+                listEl.innerHTML = "<p style='color:#64748b; text-align:center;'>저장된 로그가 없습니다.</p>";
+            } else {
+                listEl.innerHTML = logs.map(l => `
+                    <div class="history-item">
+                        <strong>${l.date}</strong> - ${l.location}<br>
+                        <span style="font-size:0.85rem; color:#64748b;">1회차: ${l.d1}m/${l.t1}분 (${l.pg1}군) | 2회차: ${l.d2||'-'}m/${l.t2||'-'}분 (${l.pg2||'-'}군)</span>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('historyModal').classList.add('show');
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('historyModal').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
