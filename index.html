@@ -13,13 +13,17 @@
   
   <style>
     *, *:before, *:after { box-sizing: border-box; }
-    body {
+    
+    /* Prevent Android Chrome / Samsung Internet from forcing font magnification */
+    html, body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
       background-color: #f0f4f8;
       color: #333;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
     }
     
     /* Auto App Install Banner */
@@ -36,6 +40,7 @@
       position: sticky;
       top: 0;
       z-index: 200;
+      white-space: nowrap;
     }
     #installBanner button {
       background: #fff;
@@ -61,7 +66,7 @@
     .header {
       background: linear-gradient(135deg, #0d3b66, #0077b6);
       color: #fff;
-      padding: 14px 18px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -76,18 +81,20 @@
       border-radius: 50%;
       background: #fff;
       padding: 2px;
+      flex-shrink: 0;
     }
     .header h1 {
-      font-size: 1.2rem;
+      font-size: clamp(1.05rem, 4vw, 1.25rem);
       margin: 0;
       font-weight: 700;
       letter-spacing: -0.5px;
+      white-space: nowrap;
     }
 
     .container {
       max-width: 500px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 12px;
       padding-bottom: 80px;
       width: 100%;
     }
@@ -98,7 +105,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 58px;
+      height: 56px;
       background: #ffffff;
       border-top: 1px solid #dce4ec;
       display: flex;
@@ -114,18 +121,17 @@
       align-items: center;
       justify-content: center;
       color: #718096;
-      font-size: 0.76rem;
+      font-size: clamp(0.7rem, 2.5vw, 0.76rem);
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       height: 100%;
       border: none;
       background: none;
-      transition: color 0.15s;
+      white-space: nowrap;
+      letter-spacing: -0.3px;
     }
-    .nav-item.active {
-      color: #0077b6;
-    }
+    .nav-item.active { color: #0077b6; }
     .nav-item svg {
       width: 20px;
       height: 20px;
@@ -137,41 +143,44 @@
       color: #fff;
       border-radius: 10px;
       padding: 1px 6px;
-      font-size: 0.68rem;
-      margin-left: 3px;
+      font-size: 0.65rem;
+      margin-left: 2px;
     }
 
     .card {
       background: #fff;
       border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       border: 1px solid #e1e8ed;
       width: 100%;
       overflow: hidden;
     }
     .card-title {
-      font-size: 1.05rem;
+      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
       font-weight: 700;
       color: #0d3b66;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 2px solid #eef2f5;
-      padding-bottom: 8px;
+      padding-bottom: 6px;
+      white-space: nowrap;
     }
+
+    /* Dual inputs with no overflow */
     .dual-inputs {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 10px;
+      gap: 8px;
       width: 100%;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       align-items: flex-start;
     }
     .form-group {
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       width: 100%;
       min-width: 0;
       display: flex;
@@ -181,66 +190,89 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 22px;
+      min-height: 20px;
       margin-bottom: 4px;
+      gap: 4px;
+      width: 100%;
+      overflow: hidden;
     }
     label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #666;
+      font-size: clamp(0.68rem, 2.6vw, 0.76rem);
+      font-weight: 700;
+      color: #555;
       margin: 0;
+      white-space: nowrap;
+      letter-spacing: -0.5px;
+      text-overflow: ellipsis;
+      overflow: hidden;
     }
     input, select, textarea {
       width: 100% !important;
       min-width: 0 !important;
-      height: 44px;
-      padding: 0 10px;
-      font-size: 0.95rem;
+      height: 42px;
+      padding: 0 8px;
+      font-size: clamp(0.82rem, 3vw, 0.92rem);
       border: 1.5px solid #ccd9e2;
       border-radius: 8px;
       background: #fdfdfd;
       transition: all 0.2s;
       -webkit-appearance: none;
       appearance: none;
+      letter-spacing: -0.3px;
     }
     input[type="date"] {
       display: flex;
       align-items: center;
-      line-height: 42px;
+      line-height: 40px;
+      font-size: clamp(0.78rem, 2.8vw, 0.88rem);
+      padding: 0 6px;
     }
     textarea {
       height: auto;
-      padding: 10px;
+      padding: 8px;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: #0077b6;
       background: #fff;
-      box-shadow: 0 0 0 3px rgba(0,119,182,0.15);
+      box-shadow: 0 0 0 2px rgba(0,119,182,0.15);
     }
+
     .calc-results {
       background: #eef7fc;
       border-radius: 10px;
-      padding: 10px 6px;
+      padding: 8px 4px;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 4px;
+      gap: 2px;
       text-align: center;
       border: 1px solid #cfe5f3;
       margin-top: 8px;
       width: 100%;
     }
     .calc-item { min-width: 0; }
-    .calc-label { font-size: 0.68rem; color: #557a95; font-weight: 600; margin-bottom: 2px; }
-    .calc-val { font-size: 1.05rem; font-weight: 800; color: #0d3b66; }
+    .calc-label {
+      font-size: clamp(0.62rem, 2.2vw, 0.68rem);
+      color: #557a95;
+      font-weight: 700;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      letter-spacing: -0.4px;
+    }
+    .calc-val {
+      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+      font-weight: 800;
+      color: #0d3b66;
+      white-space: nowrap;
+    }
     
     .alert-box {
       border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.78rem;
+      padding: 8px 10px;
+      font-size: 0.75rem;
       margin-top: 8px;
       display: none;
-      line-height: 1.4;
+      line-height: 1.35;
       font-weight: 600;
       word-break: keep-all;
     }
@@ -252,64 +284,69 @@
       background: #e6f7ff;
       border: 1.2px solid #91d5ff;
       color: #0050b3;
-      font-size: 0.72rem;
+      font-size: clamp(0.64rem, 2.2vw, 0.72rem);
       font-weight: 700;
       border-radius: 12px;
-      padding: 2px 7px;
+      padding: 2px 6px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.4px;
     }
     .fish-btn-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 10px;
-      margin-bottom: 6px;
+      margin-top: 8px;
+      margin-bottom: 4px;
     }
     .btn-fish-modal {
       background: #e6f7ff;
       border: 1.5px solid #91d5ff;
       color: #0050b3;
-      font-size: 0.8rem;
+      font-size: clamp(0.72rem, 2.4vw, 0.78rem);
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 20px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      box-shadow: 0 2px 4px rgba(0,119,182,0.1);
+      gap: 4px;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0,119,182,0.1);
     }
     .fish-tags-container {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
+      gap: 4px;
+      margin-top: 4px;
     }
     .fish-badge {
       background: #f0f7ff;
       border: 1px solid #bae0ff;
       color: #003a8c;
-      padding: 4px 8px;
+      padding: 3px 6px;
       border-radius: 6px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      white-space: nowrap;
     }
     .fish-badge .btn-del {
       cursor: pointer;
       color: #ff4d4f;
       font-weight: bold;
-      margin-left: 4px;
+      margin-left: 3px;
     }
 
     .btn {
       width: 100%;
-      padding: 13px;
-      font-size: 1rem;
+      padding: 12px;
+      font-size: clamp(0.9rem, 3.2vw, 0.98rem);
       font-weight: 700;
       border-radius: 10px;
       border: none;
@@ -317,9 +354,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      gap: 6px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
       margin-top: 8px;
+      white-space: nowrap;
+      letter-spacing: -0.3px;
     }
     .btn-primary { background: #0077b6; color: #fff; }
     .btn-kakao { background: #fee500; color: #191919; }
@@ -353,7 +392,7 @@
       to { transform: translateY(0); }
     }
     .modal-header {
-      padding: 15px 18px;
+      padding: 14px 16px;
       background: #0d3b66;
       color: #fff;
       display: flex;
@@ -362,24 +401,25 @@
     }
     .modal-header h2 {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      white-space: nowrap;
     }
     .modal-close {
       background: none;
       border: none;
       color: #fff;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       cursor: pointer;
       padding: 0 4px;
     }
     .modal-tabs {
       display: flex;
       background: #eef2f5;
-      padding: 6px 12px;
+      padding: 6px 10px;
       overflow-x: auto;
       gap: 6px;
       scrollbar-width: none;
@@ -389,26 +429,27 @@
       flex-shrink: 0;
       background: none;
       border: none;
-      padding: 8px 14px;
+      padding: 6px 12px;
       border-radius: 20px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #555;
       cursor: pointer;
+      white-space: nowrap;
     }
     .tab-btn.active { background: #0077b6; color: #fff; }
-    .modal-body { padding: 14px; overflow-y: auto; flex: 1; }
+    .modal-body { padding: 12px; overflow-y: auto; flex: 1; }
     
     /* Fish Modal Elements */
     .fish-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
     .fish-card {
       border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px;
+      border-radius: 10px;
+      padding: 8px;
       background: #fafbfc;
       cursor: pointer;
     }
@@ -417,56 +458,59 @@
       background: #f0f9ff;
       box-shadow: 0 0 0 2px #0077b6;
     }
-    .fish-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-    .fish-emoji { font-size: 1.6rem; line-height: 1; }
-    .fish-name { font-weight: 700; font-size: 0.88rem; color: #1e293b; }
-    .fish-sub { font-size: 0.7rem; color: #64748b; margin-left: 36px; margin-bottom: 6px; }
-    .picto-options { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; display: none; }
+    .fish-card-top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .fish-emoji { font-size: 1.4rem; line-height: 1; }
+    .fish-name { font-weight: 700; font-size: 0.82rem; color: #1e293b; white-space: nowrap; }
+    .fish-sub { font-size: 0.68rem; color: #64748b; margin-left: 30px; margin-bottom: 4px; white-space: nowrap; }
+    .picto-options { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; display: none; }
     .fish-card.selected .picto-options { display: block; }
-    .picto-group-title { font-size: 0.65rem; font-weight: 700; color: #475569; margin-bottom: 3px; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .picto-group-title { font-size: 0.62rem; font-weight: 700; color: #475569; margin-bottom: 2px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 4px; }
     .chip {
-      font-size: 0.68rem;
-      padding: 2px 6px;
-      border-radius: 10px;
+      font-size: 0.65rem;
+      padding: 2px 5px;
+      border-radius: 8px;
       background: #e2e8f0;
       color: #334155;
       cursor: pointer;
+      white-space: nowrap;
     }
     .chip.active { background: #0077b6; color: #fff; font-weight: bold; }
 
     /* Location Elements */
     .loc-group-title {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #0d3b66;
-      margin: 12px 0 6px 0;
+      margin: 10px 0 5px 0;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
     }
     .loc-group-title:first-child { margin-top: 0; }
-    .loc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .loc-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .loc-btn {
       background: #f8fafc;
       border: 1.2px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
       font-weight: 600;
       color: #334155;
       cursor: pointer;
+      white-space: nowrap;
     }
     .loc-btn:active { background: #0077b6; color: #fff; border-color: #0077b6; }
-    .loc-btn .point-sub { font-size: 0.7rem; color: #64748b; margin-left: 2px; }
+    .loc-btn .point-sub { font-size: 0.68rem; color: #64748b; margin-left: 2px; }
 
     /* Saved Logs List Section */
     #viewHistory { display: none; }
     .history-card {
       background: #fff;
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
       border: 1px solid #dce4ec;
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
@@ -475,47 +519,49 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid #edf2f7;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
     }
     .history-card-date {
       font-weight: 800;
       color: #0d3b66;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
     }
     .history-card-loc {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #0077b6;
       font-weight: 700;
+      white-space: nowrap;
     }
     .history-dive-row {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #4a5568;
-      padding: 4px 0;
-      line-height: 1.4;
+      padding: 3px 0;
+      line-height: 1.35;
       border-bottom: 1px dashed #f1f5f9;
     }
     .history-dive-row:last-child { border-bottom: none; }
     .history-actions {
       display: flex;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 6px;
+      margin-top: 8px;
     }
     .btn-hist-action {
       flex: 1;
-      padding: 8px;
+      padding: 7px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       border: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
+      white-space: nowrap;
     }
     .btn-hist-load { background: #e0f2fe; color: #0284c7; }
-    .btn-hist-del { background: #fee2e2; color: #dc2626; }
   </style>
 </head>
 <body>
@@ -534,18 +580,18 @@
     <img src="icon.png" alt="Scubaholic Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3144/3144456.png'">
     <div>
       <h1>스쿠버홀릭 다이빙 로그북</h1>
-      <div style="font-size: 0.72rem; opacity: 0.9;">PADI Metric RDP & 픽토 도감 탑재</div>
+      <div style="font-size: 0.7rem; opacity: 0.9; white-space:nowrap;">PADI Metric RDP & 픽토 도감 탑재</div>
     </div>
   </div>
 
   <!-- VIEW 1: Form View (새 로그 작성) -->
   <div class="container" id="viewForm">
 
-    <!-- Dive General Info -->
+    <!-- Dive General Info (Galaxy-proof Layout) -->
     <div class="card">
       <div class="card-title">
         <span>📅 다이빙 기본 정보</span>
-        <button type="button" onclick="resetForm()" style="background:none;border:none;color:#0077b6;font-size:0.8rem;cursor:pointer;">새 로그</button>
+        <button type="button" onclick="resetForm()" style="background:none;border:none;color:#0077b6;font-size:0.78rem;cursor:pointer;white-space:nowrap;">새 로그</button>
       </div>
       <div class="dual-inputs">
         <div class="form-group">
@@ -557,7 +603,7 @@
             <label>지역 / 포인트</label>
             <button type="button" class="btn-quick-tag" onclick="openLocModal()">📍 빠른선택</button>
           </div>
-          <input type="text" id="diveLocation" placeholder="직접 입력 또는 [빠른선택]">
+          <input type="text" id="diveLocation" placeholder="직접입력 or 빠른선택">
         </div>
       </div>
     </div>
@@ -571,7 +617,7 @@
           <input type="number" id="d1_depth" step="0.1" placeholder="예: 22" oninput="calculateAll()">
         </div>
         <div class="form-group">
-          <div class="label-row"><label>실제 시간 ABT (분)</label></div>
+          <div class="label-row"><label>시간 ABT (분)</label></div>
           <input type="number" id="d1_time" placeholder="예: 31" oninput="calculateAll()">
         </div>
       </div>
@@ -588,10 +634,10 @@
       <!-- Marine Life Section Dive 1 -->
       <div class="fish-btn-row">
         <label style="margin:0;">🐠 관찰 생물 (PictoLife)</label>
-        <button type="button" class="btn-fish-modal" onclick="openFishModal(1)">+ 어류 도감 선택</button>
+        <button type="button" class="btn-fish-modal" onclick="openFishModal(1)">+ 도감 선택</button>
       </div>
       <div id="d1_fish_tags" class="fish-tags-container"></div>
-      <input type="text" id="d1_memo" style="margin-top:6px; font-size:0.85rem;" placeholder="1회차 메모 (수온, 웨이트, 조류 등)">
+      <input type="text" id="d1_memo" style="margin-top:6px; font-size:0.82rem;" placeholder="1회차 메모 (수온, 웨이트, 조류 등)">
     </div>
 
     <!-- Dive 2 -->
@@ -599,7 +645,7 @@
       <div class="card-title"><span>🌊 2회차 다이빙</span></div>
       <div class="dual-inputs">
         <div class="form-group">
-          <div class="label-row"><label>1-2회 수면휴식 SI (분)</label></div>
+          <div class="label-row"><label>수면휴식 SI (분)</label></div>
           <input type="number" id="d2_si" placeholder="예: 40" oninput="calculateAll()">
         </div>
         <div class="form-group">
@@ -613,7 +659,7 @@
           <input type="number" id="d2_depth" step="0.1" placeholder="예: 18" oninput="calculateAll()">
         </div>
         <div class="form-group">
-          <div class="label-row"><label>실제 시간 ABT (분)</label></div>
+          <div class="label-row"><label>시간 ABT (분)</label></div>
           <input type="number" id="d2_time" placeholder="예: 35" oninput="calculateAll()">
         </div>
       </div>
@@ -630,10 +676,10 @@
       <!-- Marine Life Section Dive 2 -->
       <div class="fish-btn-row">
         <label style="margin:0;">🐠 관찰 생물 (PictoLife)</label>
-        <button type="button" class="btn-fish-modal" onclick="openFishModal(2)">+ 어류 도감 선택</button>
+        <button type="button" class="btn-fish-modal" onclick="openFishModal(2)">+ 도감 선택</button>
       </div>
       <div id="d2_fish_tags" class="fish-tags-container"></div>
-      <input type="text" id="d2_memo" style="margin-top:6px; font-size:0.85rem;" placeholder="2회차 메모">
+      <input type="text" id="d2_memo" style="margin-top:6px; font-size:0.82rem;" placeholder="2회차 메모">
     </div>
 
     <!-- Dive 3 -->
@@ -641,7 +687,7 @@
       <div class="card-title"><span>🌊 3회차 다이빙</span></div>
       <div class="dual-inputs">
         <div class="form-group">
-          <div class="label-row"><label>2-3회 수면휴식 SI (분)</label></div>
+          <div class="label-row"><label>수면휴식 SI (분)</label></div>
           <input type="number" id="d3_si" placeholder="예: 60" oninput="calculateAll()">
         </div>
         <div class="form-group">
@@ -655,7 +701,7 @@
           <input type="number" id="d3_depth" step="0.1" placeholder="예: 14" oninput="calculateAll()">
         </div>
         <div class="form-group">
-          <div class="label-row"><label>실제 시간 ABT (분)</label></div>
+          <div class="label-row"><label>시간 ABT (분)</label></div>
           <input type="number" id="d3_time" placeholder="예: 40" oninput="calculateAll()">
         </div>
       </div>
@@ -672,10 +718,10 @@
       <!-- Marine Life Section Dive 3 -->
       <div class="fish-btn-row">
         <label style="margin:0;">🐠 관찰 생물 (PictoLife)</label>
-        <button type="button" class="btn-fish-modal" onclick="openFishModal(3)">+ 어류 도감 선택</button>
+        <button type="button" class="btn-fish-modal" onclick="openFishModal(3)">+ 도감 선택</button>
       </div>
       <div id="d3_fish_tags" class="fish-tags-container"></div>
-      <input type="text" id="d3_memo" style="margin-top:6px; font-size:0.85rem;" placeholder="3회차 메모">
+      <input type="text" id="d3_memo" style="margin-top:6px; font-size:0.82rem;" placeholder="3회차 메모">
     </div>
 
     <!-- Actions -->
@@ -693,9 +739,9 @@
 
   <!-- VIEW 2: Saved History View (내 저장된 로그 목록) -->
   <div class="container" id="viewHistory">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h2 style="font-size:1.1rem; color:#0d3b66; margin:0;">📁 내 저장된 다이빙 로그</h2>
-      <button onclick="clearAllHistory()" style="background:#fee2e2; border:1px solid #fca5a5; color:#dc2626; border-radius:6px; padding:5px 10px; font-size:0.75rem; font-weight:bold; cursor:pointer;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="font-size:1.05rem; color:#0d3b66; margin:0; white-space:nowrap;">📁 내 저장된 다이빙 로그</h2>
+      <button onclick="clearAllHistory()" style="background:#fee2e2; border:1px solid #fca5a5; color:#dc2626; border-radius:6px; padding:4px 8px; font-size:0.72rem; font-weight:bold; cursor:pointer; white-space:nowrap;">
         🗑️ 전체 삭제
       </button>
     </div>
@@ -785,7 +831,7 @@
       <div class="modal-body">
         <div class="fish-grid" id="fishGrid"></div>
       </div>
-      <div class="modal-footer" style="padding: 12px 16px; background: #f8fafc; border-top: 1px solid #e2e8f0; display:flex; gap:10px;">
+      <div class="modal-footer" style="padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; display:flex; gap:8px;">
         <button class="btn btn-secondary" style="flex:1; margin:0;" onclick="closeFishModal()">닫기</button>
         <button class="btn btn-primary" style="flex:2; margin:0;" onclick="applyFishSelection()">선택 완료 적용</button>
       </div>
@@ -1031,7 +1077,7 @@
             <span class="fish-emoji">${fish.emoji}</span>
             <div>
               <div class="fish-name">${fish.name}</div>
-              <div style="font-size:0.68rem; color:#888;">${fish.group}</div>
+              <div style="font-size:0.65rem; color:#888;">${fish.group}</div>
             </div>
           </div>
           <div class="fish-sub">${fish.en}</div>
@@ -1041,7 +1087,7 @@
               <span class="chip ${curData.size==='소형'?'active':''}" onclick="setPictoTag('${fish.id}','size','소형')">&lt;20cm</span>
               <span class="chip ${curData.size==='중형'?'active':''}" onclick="setPictoTag('${fish.id}','size','중형')">50cm</span>
               <span class="chip ${curData.size==='대형'?'active':''}" onclick="setPictoTag('${fish.id}','size','대형')">1m+</span>
-              <span class="chip ${curData.size==='대물'?'active':''}" onclick="setPictoTag('${fish.id}','size','대물')">4m+대물</span>
+              <span class="chip ${curData.size==='대물'?'active':''}" onclick="setPictoTag('${fish.id}','size','대물')">4m+</span>
             </div>
             <div class="picto-group-title">👥 형태 (Social)</div>
             <div class="chip-row">
@@ -1265,7 +1311,6 @@
       const date = document.getElementById('diveDate').value || "오늘";
       const loc = document.getElementById('diveLocation').value || "미지정 포인트";
 
-      // Validation
       const d1_d = document.getElementById('d1_depth').value;
       if (!d1_d) {
         alert("최소 1회차 다이빙 수심은 입력하셔야 저장됩니다.");
@@ -1283,7 +1328,7 @@
       };
 
       const logs = getStoredLogs();
-      logs.unshift(logItem); // Add newest first
+      logs.unshift(logItem);
       localStorage.setItem('scuba_logs_history', JSON.stringify(logs));
       updateBadgeCount();
 
@@ -1297,10 +1342,10 @@
 
       if (logs.length === 0) {
         container.innerHTML = `
-          <div style="text-align:center; padding:40px 20px; color:#888;">
-            <div style="font-size:3rem; margin-bottom:10px;">🌊</div>
-            <div style="font-weight:bold; font-size:1rem; margin-bottom:6px;">저장된 로그가 없습니다.</div>
-            <div style="font-size:0.8rem;">다이빙을 기록한 뒤 [스마트폰에 로그 저장하기]를 눌러보세요!</div>
+          <div style="text-align:center; padding:35px 20px; color:#888;">
+            <div style="font-size:2.8rem; margin-bottom:8px;">🌊</div>
+            <div style="font-weight:bold; font-size:0.95rem; margin-bottom:4px;">저장된 로그가 없습니다.</div>
+            <div style="font-size:0.78rem;">다이빙을 기록한 뒤 [스마트폰에 로그 저장하기]를 눌러보세요!</div>
           </div>
         `;
         return;
@@ -1314,7 +1359,7 @@
           if (dData && dData.d) {
             let fishStr = '';
             if (dData.fish && dData.fish.length > 0) {
-              fishStr = `<div style="font-size:0.75rem; color:#0369a1; margin-top:2px;">관찰: ` + dData.fish.map(f => `${f.emoji}${f.name}`).join(', ') + `</div>`;
+              fishStr = `<div style="font-size:0.72rem; color:#0369a1; margin-top:2px;">관찰: ` + dData.fish.map(f => `${f.emoji}${f.name}`).join(', ') + `</div>`;
             }
             diveInfoHtml += `
               <div class="history-dive-row">
@@ -1333,7 +1378,7 @@
               <span class="history-card-date">📅 ${log.date}</span>
               <span class="history-card-loc"> • ${log.location}</span>
             </div>
-            <button onclick="deleteSingleLog(${index})" style="background:none; border:none; color:#dc2626; font-size:0.8rem; cursor:pointer; font-weight:bold;">🗑️ 삭제</button>
+            <button onclick="deleteSingleLog(${index})" style="background:none; border:none; color:#dc2626; font-size:0.75rem; cursor:pointer; font-weight:bold;">🗑️ 삭제</button>
           </div>
           <div class="history-card-body">
             ${diveInfoHtml}
@@ -1407,7 +1452,7 @@
           if (d.fish && d.fish.length > 0) {
             text += `🐟 관찰: ` + d.fish.map(f => `${f.emoji}${f.name}(${f.size}/${f.behavior})`).join(', ') + `\n`;
           }
-          if (d.memo) text += `📝 메모: ${d.memo}\n`;
+          if (d.memo) text += `📝 메모: ${memo}\n`;
           text += `\n`;
         }
       });
@@ -1452,6 +1497,8 @@
         navigator.clipboard.writeText(text).then(() => {
           alert("📋 작성된 로그가 복사되었습니다!\n카카오톡 강사님 채팅방에 붙여넣기(Ctrl+V) 하세요.");
         });
+      } else {
+        alert("복사 기능 미지원 환경입니다:\n\n" + text);
       }
     }
 
