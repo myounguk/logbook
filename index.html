@@ -504,6 +504,83 @@
     .loc-btn:active { background: #0077b6; color: #fff; border-color: #0077b6; }
     .loc-btn .point-sub { font-size: 0.68rem; color: #64748b; margin-left: 2px; }
 
+    /* Edit Mode Notice */
+    #editNotice {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff7ed;
+      border: 1.2px solid #fdba74;
+      color: #9a3412;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: clamp(0.66rem, 2.5vw, 0.74rem);
+      font-weight: 700;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    #editNotice button {
+      flex-shrink: 0;
+      background: #fff;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* History cumulative stats bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      background: linear-gradient(135deg, #0d3b66, #0077b6);
+      border-radius: 12px;
+      padding: 10px 6px;
+      margin-bottom: 10px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(13,59,102,0.22);
+    }
+    .stat-item { min-width: 0; }
+    .stat-label {
+      font-size: clamp(0.58rem, 2.2vw, 0.66rem);
+      color: #cfe5f3;
+      font-weight: 700;
+      white-space: nowrap;
+      letter-spacing: -0.4px;
+    }
+    .stat-val {
+      font-size: clamp(1rem, 3.8vw, 1.12rem);
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .stat-val small { font-size: 0.62rem; font-weight: 700; color: #cfe5f3; margin-left: 1px; }
+
+    /* JSON backup / restore tools */
+    .history-tools { display: flex; gap: 6px; margin-bottom: 10px; }
+    .btn-hist-tool {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 4px;
+      border-radius: 8px;
+      border: 1.2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0d3b66;
+      font-size: clamp(0.64rem, 2.4vw, 0.72rem);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      letter-spacing: -0.4px;
+    }
+    .btn-hist-tool:active { background: #e0f2fe; }
+
     /* Saved Logs List Section */
     #viewHistory { display: none; }
     .history-card {
@@ -587,6 +664,12 @@
   <!-- VIEW 1: Form View (새 로그 작성) -->
   <div class="container" id="viewForm">
 
+    <!-- 수정 모드 안내 -->
+    <div id="editNotice">
+      <span id="editNoticeText">✏️ 저장된 로그를 수정 중입니다.</span>
+      <button type="button" onclick="cancelEdit()">수정 취소</button>
+    </div>
+
     <!-- Dive General Info (Galaxy-proof Layout) -->
     <div class="card">
       <div class="card-title">
@@ -631,6 +714,28 @@
 
       <div id="d1_alert" class="alert-box"></div>
 
+      <!-- 환경 / 장비 기록 (1회차) -->
+      <div class="dual-inputs" style="margin-top:8px;">
+        <div class="form-group">
+          <div class="label-row"><label>수온 (°C)</label></div>
+          <input type="number" id="d1_temp" step="0.1" inputmode="decimal" placeholder="예: 24.5">
+        </div>
+        <div class="form-group">
+          <div class="label-row"><label>시야 (m)</label></div>
+          <input type="number" id="d1_vis" step="1" inputmode="numeric" placeholder="예: 15">
+        </div>
+      </div>
+      <div class="dual-inputs">
+        <div class="form-group">
+          <div class="label-row"><label>시작 잔압(bar)</label></div>
+          <input type="number" id="d1_pstart" step="10" inputmode="numeric" placeholder="예: 200">
+        </div>
+        <div class="form-group">
+          <div class="label-row"><label>종료 잔압(bar)</label></div>
+          <input type="number" id="d1_pend" step="10" inputmode="numeric" placeholder="예: 60">
+        </div>
+      </div>
+
       <!-- Marine Life Section Dive 1 -->
       <div class="fish-btn-row">
         <label style="margin:0;">🐠 관찰 생물 (PictoLife)</label>
@@ -672,6 +777,28 @@
       </div>
 
       <div id="d2_alert" class="alert-box"></div>
+
+      <!-- 환경 / 장비 기록 (2회차) -->
+      <div class="dual-inputs" style="margin-top:8px;">
+        <div class="form-group">
+          <div class="label-row"><label>수온 (°C)</label></div>
+          <input type="number" id="d2_temp" step="0.1" inputmode="decimal" placeholder="예: 24.5">
+        </div>
+        <div class="form-group">
+          <div class="label-row"><label>시야 (m)</label></div>
+          <input type="number" id="d2_vis" step="1" inputmode="numeric" placeholder="예: 15">
+        </div>
+      </div>
+      <div class="dual-inputs">
+        <div class="form-group">
+          <div class="label-row"><label>시작 잔압(bar)</label></div>
+          <input type="number" id="d2_pstart" step="10" inputmode="numeric" placeholder="예: 200">
+        </div>
+        <div class="form-group">
+          <div class="label-row"><label>종료 잔압(bar)</label></div>
+          <input type="number" id="d2_pend" step="10" inputmode="numeric" placeholder="예: 60">
+        </div>
+      </div>
 
       <!-- Marine Life Section Dive 2 -->
       <div class="fish-btn-row">
@@ -715,6 +842,28 @@
 
       <div id="d3_alert" class="alert-box"></div>
 
+      <!-- 환경 / 장비 기록 (3회차) -->
+      <div class="dual-inputs" style="margin-top:8px;">
+        <div class="form-group">
+          <div class="label-row"><label>수온 (°C)</label></div>
+          <input type="number" id="d3_temp" step="0.1" inputmode="decimal" placeholder="예: 24.5">
+        </div>
+        <div class="form-group">
+          <div class="label-row"><label>시야 (m)</label></div>
+          <input type="number" id="d3_vis" step="1" inputmode="numeric" placeholder="예: 15">
+        </div>
+      </div>
+      <div class="dual-inputs">
+        <div class="form-group">
+          <div class="label-row"><label>시작 잔압(bar)</label></div>
+          <input type="number" id="d3_pstart" step="10" inputmode="numeric" placeholder="예: 200">
+        </div>
+        <div class="form-group">
+          <div class="label-row"><label>종료 잔압(bar)</label></div>
+          <input type="number" id="d3_pend" step="10" inputmode="numeric" placeholder="예: 60">
+        </div>
+      </div>
+
       <!-- Marine Life Section Dive 3 -->
       <div class="fish-btn-row">
         <label style="margin:0;">🐠 관찰 생물 (PictoLife)</label>
@@ -728,7 +877,7 @@
     <button class="btn btn-kakao" onclick="shareKakao()">
       💬 카카오톡으로 로그북 제출하기
     </button>
-    <button class="btn btn-primary" onclick="saveToHistory()">
+    <button class="btn btn-primary" id="btnSave" onclick="saveToHistory()">
       💾 스마트폰에 로그 저장하기
     </button>
     <button class="btn btn-secondary" onclick="resetForm()">
@@ -745,6 +894,29 @@
         🗑️ 전체 삭제
       </button>
     </div>
+
+    <!-- 누적 통계 요약 -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-label">총 누적 로그</div>
+        <div class="stat-val"><span id="statLogs">0</span><small>일</small></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">총 다이빙</div>
+        <div class="stat-val"><span id="statDives">0</span><small>회</small></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">최고 수심</div>
+        <div class="stat-val"><span id="statDepth">-</span><small>m</small></div>
+      </div>
+    </div>
+
+    <!-- JSON 백업 / 복원 -->
+    <div class="history-tools">
+      <button class="btn-hist-tool" onclick="exportBackup()">💾 백업 내보내기(JSON)</button>
+      <button class="btn-hist-tool" onclick="triggerImport()">📂 백업 가져오기(JSON)</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importBackup(event)">
 
     <div id="historyListContainer">
       <!-- Dynamic History Cards -->
@@ -776,6 +948,13 @@
           <button class="loc-btn" onclick="selectLocation('제주 문섬')">🏝️ 제주 <span class="point-sub">문섬</span></button>
           <button class="loc-btn" onclick="selectLocation('제주 범섬')">🏝️ 제주 <span class="point-sub">범섬</span></button>
           <button class="loc-btn" onclick="selectLocation('제주 섶섬')">🏝️ 제주 <span class="point-sub">섶섬</span></button>
+          <button class="loc-btn" onclick="selectLocation('제주 새끼섬')">🏝️ 제주 <span class="point-sub">새끼섬(법환)</span></button>
+          <button class="loc-btn" onclick="selectLocation('제주 형제섬')">🏝️ 제주 <span class="point-sub">형제섬(대정)</span></button>
+          <button class="loc-btn" onclick="selectLocation('제주 차귀도')">🏝️ 제주 <span class="point-sub">차귀도(고산)</span></button>
+          <button class="loc-btn" onclick="selectLocation('제주 성산')">🏝️ 제주 <span class="point-sub">성산</span></button>
+          <button class="loc-btn" onclick="selectLocation('제주 황우지')">🏝️ 제주 <span class="point-sub">황우지(하도)</span></button>
+          <button class="loc-btn" onclick="selectLocation('제주 우도')">🏝️ 제주 <span class="point-sub">우도</span></button>
+          <button class="loc-btn" onclick="selectLocation('제주 김녕')">🏝️ 제주 <span class="point-sub">김녕</span></button>
           <button class="loc-btn" onclick="selectLocation('동해 강릉')">🌊 동해 <span class="point-sub">강릉</span></button>
           <button class="loc-btn" onclick="selectLocation('동해 양양')">🌊 동해 <span class="point-sub">양양</span></button>
           <button class="loc-btn" onclick="selectLocation('동해 고성')">🌊 동해 <span class="point-sub">고성</span></button>
@@ -823,10 +1002,10 @@
         <button class="modal-close" onclick="closeFishModal()">✕</button>
       </div>
       <div class="modal-tabs">
-        <button class="tab-btn active" onclick="switchFishTab('tropical')">🌴 열대 / 대물</button>
-        <button class="tab-btn" onclick="switchFishTab('korea')">🇰🇷 제주 / 국내</button>
-        <button class="tab-btn" onclick="switchFishTab('macro')">🔍 마크로 / 산호</button>
-        <button class="tab-btn" onclick="switchFishTab('danger')">⚠️ 위험 / 주의</button>
+        <button class="tab-btn active" data-tab="tropical" onclick="switchFishTab('tropical', this)">🌴 열대 / 대물</button>
+        <button class="tab-btn" data-tab="korea" onclick="switchFishTab('korea', this)">🇰🇷 제주 / 국내</button>
+        <button class="tab-btn" data-tab="macro" onclick="switchFishTab('macro', this)">🔍 마크로 / 산호</button>
+        <button class="tab-btn" data-tab="danger" onclick="switchFishTab('danger', this)">⚠️ 위험 / 주의</button>
       </div>
       <div class="modal-body">
         <div class="fish-grid" id="fishGrid"></div>
@@ -1046,17 +1225,34 @@
     function openFishModal(diveNum) {
       currentModalDive = diveNum;
       tempModalSelections = {};
-      diveFishRecords[diveNum].forEach(item => {
+      const records = diveFishRecords[diveNum] || [];
+      records.forEach(item => {
         tempModalSelections[item.id] = { ...item };
       });
+      // 탭 상태 초기화: 열 때마다 항상 첫 번째 탭(열대 / 대물)
+      resetFishTabs();
       document.getElementById('fishModal').style.display = 'flex';
       renderFishGrid('tropical');
     }
 
+    function resetFishTabs() {
+      const tabs = document.querySelectorAll('#fishModal .modal-tabs .tab-btn');
+      tabs.forEach((btn, idx) => {
+        if (idx === 0) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+    }
+
     function closeFishModal() { document.getElementById('fishModal').style.display = 'none'; }
-    function switchFishTab(tabKey) {
-      document.querySelectorAll('.modal-tabs .tab-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
+
+    function switchFishTab(tabKey, btn) {
+      const tabs = document.querySelectorAll('#fishModal .modal-tabs .tab-btn');
+      tabs.forEach(b => b.classList.remove('active'));
+      let target = btn;
+      if (!target) {
+        tabs.forEach(b => { if (b.getAttribute('data-tab') === tabKey) target = b; });
+      }
+      if (target) target.classList.add('active');
       renderFishGrid(tabKey);
     }
 
@@ -1084,16 +1280,16 @@
           <div class="picto-options">
             <div class="picto-group-title">📏 크기 (Size)</div>
             <div class="chip-row">
-              <span class="chip ${curData.size==='소형'?'active':''}" onclick="setPictoTag('${fish.id}','size','소형')">&lt;20cm</span>
-              <span class="chip ${curData.size==='중형'?'active':''}" onclick="setPictoTag('${fish.id}','size','중형')">50cm</span>
-              <span class="chip ${curData.size==='대형'?'active':''}" onclick="setPictoTag('${fish.id}','size','대형')">1m+</span>
-              <span class="chip ${curData.size==='대물'?'active':''}" onclick="setPictoTag('${fish.id}','size','대물')">4m+</span>
+              <span class="chip ${curData.size==='소형'?'active':''}" onclick="setPictoTag('${fish.id}','size','소형', this)">&lt;20cm</span>
+              <span class="chip ${curData.size==='중형'?'active':''}" onclick="setPictoTag('${fish.id}','size','중형', this)">50cm</span>
+              <span class="chip ${curData.size==='대형'?'active':''}" onclick="setPictoTag('${fish.id}','size','대형', this)">1m+</span>
+              <span class="chip ${curData.size==='대물'?'active':''}" onclick="setPictoTag('${fish.id}','size','대물', this)">4m+</span>
             </div>
             <div class="picto-group-title">👥 형태 (Social)</div>
             <div class="chip-row">
-              <span class="chip ${curData.behavior==='단독'?'active':''}" onclick="setPictoTag('${fish.id}','behavior','단독')">단독</span>
-              <span class="chip ${curData.behavior==='한쌍'?'active':''}" onclick="setPictoTag('${fish.id}','behavior','한쌍')">한쌍</span>
-              <span class="chip ${curData.behavior==='무리'?'active':''}" onclick="setPictoTag('${fish.id}','behavior','무리')">무리(스쿨링)</span>
+              <span class="chip ${curData.behavior==='단독'?'active':''}" onclick="setPictoTag('${fish.id}','behavior','단독', this)">단독</span>
+              <span class="chip ${curData.behavior==='한쌍'?'active':''}" onclick="setPictoTag('${fish.id}','behavior','한쌍', this)">한쌍</span>
+              <span class="chip ${curData.behavior==='무리'?'active':''}" onclick="setPictoTag('${fish.id}','behavior','무리', this)">무리(스쿨링)</span>
             </div>
           </div>
         `;
@@ -1114,11 +1310,14 @@
       }
     }
 
-    function setPictoTag(id, category, value) {
+    function setPictoTag(id, category, value, el) {
       if (!tempModalSelections[id]) return;
       tempModalSelections[id][category] = value;
-      event.target.parentNode.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      event.target.classList.add('active');
+      const row = el ? el.parentNode : null;
+      if (row) {
+        row.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+      }
     }
 
     function applyFishSelection() {
@@ -1149,162 +1348,287 @@
     }
 
     // --- 3. Dive Profile Calculations ---
+    function numVal(id) {
+      const el = document.getElementById(id);
+      if (!el) return 0;
+      const v = parseFloat(el.value);
+      return isNaN(v) ? 0 : v;
+    }
+
+    function setTxt(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.innerText = val;
+    }
+
+    // 회차별 경고창 렌더링 (메시지 배열 + 최고 심각도)
+    function renderAlert(diveNum, msgs, level) {
+      const box = document.getElementById(`d${diveNum}_alert`);
+      if (!box) return;
+      if (!msgs || msgs.length === 0) {
+        box.innerHTML = '';
+        box.style.display = 'none';
+        return;
+      }
+      box.innerHTML = msgs.join('<br>');
+      box.className = `alert-box alert-${level || 'info'}`;
+      box.style.display = 'block';
+    }
+
+    // 단일 다이빙 자체의 안전 검증
+    function collectSafety(depth, time, maxLimit, endPG, prevDepth) {
+      const msgs = [];
+      let level = 'info';
+
+      if (depth > 40) {
+        msgs.push("⛔ [위험] 레크리에이션 최대 허용 수심(40m)을 초과했습니다.");
+        level = 'danger';
+      } else if (depth > 30) {
+        msgs.push("⚠️ [딥 다이빙] 수심 30m 초과로 5m / 3분 안전감압 정지가 필수입니다.");
+        level = 'warning';
+      }
+
+      if (prevDepth > 0 && depth > prevDepth + 2) {
+        msgs.push("⚠️ [역프로파일 주의] 이전 다이빙보다 수심이 더 깊습니다. (깊은 곳에서 얕은 곳 권장)");
+        if (level === 'info') level = 'warning';
+      }
+
+      if (time > maxLimit || endPG === "Z+") {
+        const diff = Math.round((time - maxLimit) * 10) / 10;
+        const over = diff > 0 ? diff : 0;
+        if (over <= 5) {
+          msgs.push(`🚨 [무감압 한계 ${over}분 초과] 5m에서 8분간 비상감압 정지 및 최소 6시간 다이빙 금지!`);
+        } else {
+          msgs.push(`🚨 [무감압 한계 ${over}분 초과] 5m에서 15분 이상 비상감압 정지 및 최소 24시간 다이빙 금지!`);
+        }
+        level = 'danger';
+      } else if (maxLimit - time <= 3) {
+        msgs.push("ℹ️ [한계 근접] 무감압 한계 3분 이내 도달로 5m / 3분 안전감압 정지가 필요합니다.");
+      }
+
+      return { msgs: msgs, level: level };
+    }
+
+    const REPEAT_BAN_MSG = "🚨 [반복 다이빙 금지] 이전 다이빙에서 무감압 한계 초과로 비상감압 후 최소 6~24시간 다이빙이 금지됩니다.";
+    const SHORT_SI_MSG = "⚠️ [연속 다이빙 주의] 수면휴식 10분 미만은 별도 다이빙이 아닌 연속 다이빙으로 간주합니다.";
+
     function calculateAll() {
-      // Dive 1
-      const d1_d = parseFloat(document.getElementById('d1_depth').value) || 0;
-      const d1_t = parseFloat(document.getElementById('d1_time').value) || 0;
-      let d1_endPG = "";
+      const state = {
+        1: { msgs: [], level: 'info' },
+        2: { msgs: [], level: 'info' },
+        3: { msgs: [], level: 'info' }
+      };
+
+      function bump(n, level) {
+        if (level === 'danger') state[n].level = 'danger';
+        else if (level === 'warning' && state[n].level === 'info') state[n].level = 'warning';
+      }
+      function addMsg(n, text, level) {
+        state[n].msgs.push(text);
+        bump(n, level);
+      }
+      function merge(n, res) {
+        if (!res) return;
+        res.msgs.forEach(m => state[n].msgs.push(m));
+        bump(n, res.level);
+      }
+
+      // ---------- 1회차 (첫 다이빙) ----------
+      const d1_d = numVal('d1_depth');
+      const d1_t = numVal('d1_time');
+      let d1_endPG = '';
 
       if (d1_d > 0) {
         const td1 = getTableDepth(d1_d);
         const ndl1 = getNDL(td1);
-        document.getElementById('d1_ndl').innerText = ndl1;
-        document.getElementById('d1_tbt').innerText = d1_t;
-
+        setTxt('d1_ndl', ndl1);
+        setTxt('d1_tbt', d1_t);
         if (d1_t > 0) {
           d1_endPG = getPGFromDepthTime(td1, d1_t);
-          document.getElementById('d1_endpg').innerText = d1_endPG;
-          validateSafety(1, d1_d, d1_t, ndl1, d1_endPG);
+          setTxt('d1_endpg', d1_endPG);
+          merge(1, collectSafety(d1_d, d1_t, ndl1, d1_endPG, 0));
         } else {
-          document.getElementById('d1_endpg').innerText = "-";
-          hideAlert(1);
+          setTxt('d1_endpg', '-');
         }
       } else {
-        document.getElementById('d1_ndl').innerText = "-";
-        document.getElementById('d1_tbt').innerText = "-";
-        document.getElementById('d1_endpg').innerText = "-";
-        hideAlert(1);
+        setTxt('d1_ndl', '-');
+        setTxt('d1_tbt', '-');
+        setTxt('d1_endpg', '-');
       }
 
-      // Dive 2
-      const d2_si = parseFloat(document.getElementById('d2_si').value) || 0;
-      let d2_startPG = "";
-      if (d1_endPG && d1_endPG !== "Z+" && d2_si > 0) {
-        d2_startPG = getSurfacePG(d1_endPG, d2_si);
-      }
-      document.getElementById('d2_startpg').value = d2_startPG;
+      // ---------- 2회차 ----------
+      const d2_siInput = document.getElementById('d2_si');
+      const d2_siEntered = (d2_siInput.value || '').trim() !== '';
+      const d2_si = numVal('d2_si');
+      const d2_blocked = (d1_endPG === 'Z+');
+      let d2_startPG = '';
 
-      const d2_d = parseFloat(document.getElementById('d2_depth').value) || 0;
-      const d2_t = parseFloat(document.getElementById('d2_time').value) || 0;
-      let d2_endPG = "";
+      if (d2_blocked) {
+        // 직전 다이빙 무감압 한계 초과 → 반복 다이빙 금지
+        document.getElementById('d2_startpg').value = '금지';
+        addMsg(2, REPEAT_BAN_MSG, 'danger');
+      } else {
+        if (d1_endPG && d2_si > 0) d2_startPG = getSurfacePG(d1_endPG, d2_si);
+        document.getElementById('d2_startpg').value = d2_startPG;
+        if (d2_siEntered && d2_si > 0 && d2_si < 10) addMsg(2, SHORT_SI_MSG, 'warning');
+      }
+
+      const d2_d = numVal('d2_depth');
+      const d2_t = numVal('d2_time');
+      let d2_endPG = '';
 
       if (d2_d > 0) {
         const td2 = getTableDepth(d2_d);
         const ndl2 = getNDL(td2);
         const rnt2 = d2_startPG ? getRNT(d2_startPG, td2) : 0;
         const andl2 = Math.max(0, ndl2 - rnt2);
-        const tbt2 = d2_t + rnt2;
+        const tbt2 = Math.round((d2_t + rnt2) * 10) / 10;
 
-        document.getElementById('d2_ndl').innerText = andl2;
-        document.getElementById('d2_rnt').innerText = rnt2;
-        document.getElementById('d2_tbt').innerText = tbt2;
+        setTxt('d2_ndl', andl2);
+        setTxt('d2_rnt', rnt2);
+        setTxt('d2_tbt', tbt2);
 
         if (d2_t > 0) {
           d2_endPG = getPGFromDepthTime(td2, tbt2);
-          document.getElementById('d2_endpg').innerText = d2_endPG;
-          validateSafety(2, d2_d, d2_t, andl2, d2_endPG, d1_d);
+          setTxt('d2_endpg', d2_endPG);
+          merge(2, collectSafety(d2_d, d2_t, andl2, d2_endPG, d1_d));
         } else {
-          document.getElementById('d2_endpg').innerText = "-";
-          hideAlert(2);
+          setTxt('d2_endpg', '-');
         }
       } else {
-        document.getElementById('d2_ndl').innerText = "-";
-        document.getElementById('d2_rnt').innerText = "-";
-        document.getElementById('d2_tbt').innerText = "-";
-        document.getElementById('d2_endpg').innerText = "-";
-        hideAlert(2);
+        setTxt('d2_ndl', '-');
+        setTxt('d2_rnt', '-');
+        setTxt('d2_tbt', '-');
+        setTxt('d2_endpg', '-');
       }
 
-      // Dive 3
-      const d3_si = parseFloat(document.getElementById('d3_si').value) || 0;
-      let d3_startPG = "";
-      if (d2_endPG && d2_endPG !== "Z+" && d3_si > 0) {
-        d3_startPG = getSurfacePG(d2_endPG, d3_si);
-      }
-      document.getElementById('d3_startpg').value = d3_startPG;
+      // ---------- 3회차 ----------
+      const d3_siInput = document.getElementById('d3_si');
+      const d3_siEntered = (d3_siInput.value || '').trim() !== '';
+      const d3_si = numVal('d3_si');
+      const d3_blocked = (d2_endPG === 'Z+');
+      let d3_startPG = '';
 
-      const d3_d = parseFloat(document.getElementById('d3_depth').value) || 0;
-      const d3_t = parseFloat(document.getElementById('d3_time').value) || 0;
-      let d3_endPG = "";
+      if (d3_blocked) {
+        document.getElementById('d3_startpg').value = '금지';
+        addMsg(3, REPEAT_BAN_MSG, 'danger');
+      } else {
+        if (d2_endPG && d3_si > 0) d3_startPG = getSurfacePG(d2_endPG, d3_si);
+        document.getElementById('d3_startpg').value = d3_startPG;
+        if (d3_siEntered && d3_si > 0 && d3_si < 10) addMsg(3, SHORT_SI_MSG, 'warning');
+      }
+
+      const d3_d = numVal('d3_depth');
+      const d3_t = numVal('d3_time');
+      let d3_endPG = '';
 
       if (d3_d > 0) {
         const td3 = getTableDepth(d3_d);
         const ndl3 = getNDL(td3);
         const rnt3 = d3_startPG ? getRNT(d3_startPG, td3) : 0;
         const andl3 = Math.max(0, ndl3 - rnt3);
-        const tbt3 = d3_t + rnt3;
+        const tbt3 = Math.round((d3_t + rnt3) * 10) / 10;
 
-        document.getElementById('d3_ndl').innerText = andl3;
-        document.getElementById('d3_rnt').innerText = rnt3;
-        document.getElementById('d3_tbt').innerText = tbt3;
+        setTxt('d3_ndl', andl3);
+        setTxt('d3_rnt', rnt3);
+        setTxt('d3_tbt', tbt3);
 
         if (d3_t > 0) {
           d3_endPG = getPGFromDepthTime(td3, tbt3);
-          document.getElementById('d3_endpg').innerText = d3_endPG;
-          validateSafety(3, d3_d, d3_t, andl3, d3_endPG, d2_d);
+          setTxt('d3_endpg', d3_endPG);
+          merge(3, collectSafety(d3_d, d3_t, andl3, d3_endPG, d2_d));
         } else {
-          document.getElementById('d3_endpg').innerText = "-";
-          hideAlert(3);
+          setTxt('d3_endpg', '-');
         }
       } else {
-        document.getElementById('d3_ndl').innerText = "-";
-        document.getElementById('d3_rnt').innerText = "-";
-        document.getElementById('d3_tbt').innerText = "-";
-        document.getElementById('d3_endpg').innerText = "-";
-        hideAlert(3);
+        setTxt('d3_ndl', '-');
+        setTxt('d3_rnt', '-');
+        setTxt('d3_tbt', '-');
+        setTxt('d3_endpg', '-');
       }
+
+      [1, 2, 3].forEach(n => renderAlert(n, state[n].msgs, state[n].level));
     }
-
-    function validateSafety(diveNum, depth, time, maxLimit, endPG, prevDepth = 0) {
-      const alertBox = document.getElementById(`d${diveNum}_alert`);
-      let msg = [];
-      let level = "info";
-
-      if (depth > 40) {
-        msg.push("⛔ [위험] 레크리에이션 최대 허용 수심(40m)을 초과했습니다.");
-        level = "danger";
-      } else if (depth > 30) {
-        msg.push("⚠️ [딥 다이빙] 수심 30m 초과로 5m / 3분 안전감압 정지가 필수입니다.");
-        if (level !== "danger") level = "warning";
-      }
-
-      if (prevDepth > 0 && depth > prevDepth + 2) {
-        msg.push("⚠️ [역프로파일 주의] 이전 다이빙보다 수심이 더 깊습니다. (깊은 곳에서 얕은 곳 권장)");
-        if (level !== "danger") level = "warning";
-      }
-
-      if (time > maxLimit || endPG === "Z+") {
-        const over = time - maxLimit;
-        if (over <= 5) {
-          msg.push(`🚨 [무감압 한계 ${over}분 초과] 5m에서 8분간 비상감압 정지 및 최소 6시간 다이빙 금지!`);
-        } else {
-          msg.push(`🚨 [무감압 한계 ${over}분 초과] 5m에서 15분 이상 비상감압 정지 및 최소 24시간 다이빙 금지!`);
-        }
-        level = "danger";
-      } else if (maxLimit - time <= 3) {
-        msg.push("ℹ️ [한계 근접] 무감압 한계 3분 이내 도달로 5m / 3분 안전감압 정지가 필요합니다.");
-      }
-
-      if (msg.length > 0) {
-        alertBox.innerHTML = msg.join("<br>");
-        alertBox.className = `alert-box alert-${level}`;
-        alertBox.style.display = "block";
-      } else {
-        alertBox.style.display = "none";
-      }
-    }
-
-    function hideAlert(diveNum) { document.getElementById(`d${diveNum}_alert`).style.display = "none"; }
 
     // --- 4. History Database & Multi-Log Management ---
+    let editingLogId = null;
+
     function getStoredLogs() {
-      const data = localStorage.getItem('scuba_logs_history');
-      return data ? JSON.parse(data) : [];
+      try {
+        const data = localStorage.getItem('scuba_logs_history');
+        const parsed = data ? JSON.parse(data) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        console.warn('저장된 로그를 읽을 수 없습니다.', e);
+        return [];
+      }
+    }
+
+    function setStoredLogs(logs) {
+      localStorage.setItem('scuba_logs_history', JSON.stringify(logs));
+      updateBadgeCount();
     }
 
     function updateBadgeCount() {
       const logs = getStoredLogs();
-      document.getElementById('badgeCount').innerText = logs.length;
+      const badge = document.getElementById('badgeCount');
+      if (badge) badge.innerText = logs.length;
+    }
+
+    function newLogId() {
+      return 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function inputVal(id) {
+      const el = document.getElementById(id);
+      if (!el) return '';
+      return String(el.value === null || el.value === undefined ? '' : el.value).trim();
+    }
+
+    // 회차별 수온 / 시야 / 탱크 잔압 수집
+    function collectEnv(n) {
+      return {
+        temp: inputVal(`d${n}_temp`),
+        vis: inputVal(`d${n}_vis`),
+        pstart: inputVal(`d${n}_pstart`),
+        pend: inputVal(`d${n}_pend`)
+      };
+    }
+
+    // 수온 / 시야 / 잔압을 한 줄 문자열로 (값이 있을 때만)
+    function formatEnvLine(d) {
+      if (!d) return '';
+      const parts = [];
+      if (d.temp !== undefined && d.temp !== null && d.temp !== '') parts.push(`수온 ${d.temp}°C`);
+      if (d.vis !== undefined && d.vis !== null && d.vis !== '') parts.push(`시야 ${d.vis}m`);
+      const ps = (d.pstart !== undefined && d.pstart !== null) ? d.pstart : '';
+      const pe = (d.pend !== undefined && d.pend !== null) ? d.pend : '';
+      if (ps !== '' || pe !== '') parts.push(`잔압 ${ps === '' ? '-' : ps} → ${pe === '' ? '-' : pe} bar`);
+      return parts.join(' · ');
+    }
+
+    // 수정 모드 표시 (상단 배너 + 저장 버튼 문구)
+    function setEditNotice(logItem) {
+      const notice = document.getElementById('editNotice');
+      const text = document.getElementById('editNoticeText');
+      const saveBtn = document.getElementById('btnSave');
+      if (!notice) return;
+      if (editingLogId) {
+        notice.style.display = 'flex';
+        if (text) {
+          const label = logItem ? `${logItem.date || '날짜 없음'} · ${logItem.location || '포인트 미지정'}` : '';
+          text.innerText = `✏️ 수정 중: ${label} — 저장하면 새 로그가 아니라 이 로그가 업데이트됩니다.`;
+        }
+        if (saveBtn) saveBtn.innerText = '💾 수정 내용 저장하기';
+      } else {
+        notice.style.display = 'none';
+        if (saveBtn) saveBtn.innerText = '💾 스마트폰에 로그 저장하기';
+      }
+    }
+
+    function cancelEdit() {
+      editingLogId = null;
+      setEditNotice(null);
+      alert("수정 모드를 종료했습니다.\n입력된 내용은 그대로 두었으니 [스마트폰에 로그 저장하기]를 누르면 새 로그로 저장됩니다.");
     }
 
     function saveToHistory() {
@@ -1318,27 +1642,68 @@
       }
 
       const logItem = {
-        id: "log_" + Date.now(),
-        savedAt: new Date().toLocaleDateString(),
+        id: editingLogId || newLogId(),
+        savedAt: new Date().toLocaleString('ko-KR'),
         date: date,
         location: loc,
-        d1: { d: document.getElementById('d1_depth').value, t: document.getElementById('d1_time').value, pg: document.getElementById('d1_endpg').innerText, memo: document.getElementById('d1_memo').value, fish: diveFishRecords[1] },
-        d2: { si: document.getElementById('d2_si').value, d: document.getElementById('d2_depth').value, t: document.getElementById('d2_time').value, pg: document.getElementById('d2_endpg').innerText, memo: document.getElementById('d2_memo').value, fish: diveFishRecords[2] },
-        d3: { si: document.getElementById('d3_si').value, d: document.getElementById('d3_depth').value, t: document.getElementById('d3_time').value, pg: document.getElementById('d3_endpg').innerText, memo: document.getElementById('d3_memo').value, fish: diveFishRecords[3] }
+        d1: Object.assign({ d: inputVal('d1_depth'), t: inputVal('d1_time'), pg: document.getElementById('d1_endpg').innerText, memo: inputVal('d1_memo'), fish: diveFishRecords[1] }, collectEnv(1)),
+        d2: Object.assign({ si: inputVal('d2_si'), d: inputVal('d2_depth'), t: inputVal('d2_time'), pg: document.getElementById('d2_endpg').innerText, memo: inputVal('d2_memo'), fish: diveFishRecords[2] }, collectEnv(2)),
+        d3: Object.assign({ si: inputVal('d3_si'), d: inputVal('d3_depth'), t: inputVal('d3_time'), pg: document.getElementById('d3_endpg').innerText, memo: inputVal('d3_memo'), fish: diveFishRecords[3] }, collectEnv(3))
       };
 
       const logs = getStoredLogs();
+
+      if (editingLogId) {
+        const idx = logs.findIndex(l => l && l.id === editingLogId);
+        if (idx >= 0) {
+          logs[idx] = logItem;
+          setStoredLogs(logs);
+          setEditNotice(logItem);
+          alert("✅ 수정한 내용이 저장되었습니다!\n새 로그가 추가되지 않고 기존 로그가 업데이트되었습니다.");
+          return;
+        }
+        // 수정 대상이 사라진 경우(삭제 등)에는 새 로그로 저장
+        editingLogId = null;
+        setEditNotice(null);
+      }
+
       logs.unshift(logItem);
-      localStorage.setItem('scuba_logs_history', JSON.stringify(logs));
-      updateBadgeCount();
+      setStoredLogs(logs);
 
       alert("💾 다이빙 로그가 성공적으로 저장되었습니다!\n하단의 [내 로그 목록] 탭에서 확인하실 수 있습니다.");
+    }
+
+    // 누적 통계 (총 로그 일수 / 총 다이빙 횟수 / 최고 수심)
+    function renderStats(logs) {
+      const list = logs || getStoredLogs();
+      let dives = 0;
+      let maxDepth = 0;
+
+      list.forEach(l => {
+        if (!l) return;
+        [1, 2, 3].forEach(i => {
+          const d = l[`d${i}`];
+          if (d && d.d !== '' && d.d !== null && d.d !== undefined) {
+            dives++;
+            const v = parseFloat(d.d);
+            if (!isNaN(v) && v > maxDepth) maxDepth = v;
+          }
+        });
+      });
+
+      const elLogs = document.getElementById('statLogs');
+      const elDives = document.getElementById('statDives');
+      const elDepth = document.getElementById('statDepth');
+      if (elLogs) elLogs.innerText = list.length;
+      if (elDives) elDives.innerText = dives;
+      if (elDepth) elDepth.innerText = maxDepth > 0 ? maxDepth : '-';
     }
 
     function renderHistoryList() {
       const container = document.getElementById('historyListContainer');
       const logs = getStoredLogs();
       updateBadgeCount();
+      renderStats(logs);
 
       if (logs.length === 0) {
         container.innerHTML = `
@@ -1361,9 +1726,13 @@
             if (dData.fish && dData.fish.length > 0) {
               fishStr = `<div style="font-size:0.72rem; color:#0369a1; margin-top:2px;">관찰: ` + dData.fish.map(f => `${f.emoji}${f.name}`).join(', ') + `</div>`;
             }
+            const envLine = formatEnvLine(dData);
+            const envStr = envLine ? `<div style="font-size:0.72rem; color:#0f766e; margin-top:2px;">🌡️ ${envLine}</div>` : '';
+            const siStr = (i > 1 && dData.si) ? ` (SI ${dData.si}분)` : '';
             diveInfoHtml += `
               <div class="history-dive-row">
-                <b>[${i}회차]</b> ${dData.d}m / ${dData.t}분 (종료 PG: <b>${dData.pg}</b>) ${dData.memo ? `- ${dData.memo}` : ''}
+                <b>[${i}회차]</b> ${dData.d}m / ${dData.t}분 (종료 PG: <b>${dData.pg}</b>)${siStr} ${dData.memo ? `- ${dData.memo}` : ''}
+                ${envStr}
                 ${fishStr}
               </div>
             `;
@@ -1399,8 +1768,13 @@
     function deleteSingleLog(index) {
       if (confirm("이 다이빙 로그 기록을 삭제하시겠습니까?")) {
         const logs = getStoredLogs();
+        const removed = logs[index];
         logs.splice(index, 1);
-        localStorage.setItem('scuba_logs_history', JSON.stringify(logs));
+        setStoredLogs(logs);
+        if (removed && editingLogId && removed.id === editingLogId) {
+          editingLogId = null;
+          setEditNotice(null);
+        }
         renderHistoryList();
       }
     }
@@ -1408,8 +1782,10 @@
     function clearAllHistory() {
       const logs = getStoredLogs();
       if (logs.length === 0) return;
-      if (confirm("정말로 저장된 모든 다이빙 로그를 전체 삭제하시겠습니까?\n(삭제 후에는 복구할 수 없습니다)")) {
+      if (confirm("정말로 저장된 모든 다이빙 로그를 전체 삭제하시겠습니까?\n(삭제 후에는 복구할 수 없습니다. 필요하면 먼저 [백업 내보내기]로 저장하세요)")) {
         localStorage.removeItem('scuba_logs_history');
+        editingLogId = null;
+        setEditNotice(null);
         renderHistoryList();
       }
     }
@@ -1419,24 +1795,62 @@
       const l = logs[index];
       if (!l) return;
 
-      document.getElementById('diveDate').value = l.date || '';
+      editingLogId = l.id || null;
+
+      const dateEl = document.getElementById('diveDate');
+      if (/^\d{4}-\d{2}-\d{2}$/.test(l.date || '')) dateEl.value = l.date;
+      else dateEl.value = '';
       document.getElementById('diveLocation').value = l.location || '';
 
       [1, 2, 3].forEach(i => {
-        const d = l[`d${i}`];
-        if (d) {
-          if (i > 1) document.getElementById(`d${i}_si`).value = d.si || '';
-          document.getElementById(`d${i}_depth`).value = d.d || '';
-          document.getElementById(`d${i}_time`).value = d.t || '';
-          document.getElementById(`d${i}_memo`).value = d.memo || '';
-          diveFishRecords[i] = d.fish || [];
-          renderFishBadges(i);
-        }
+        const d = l[`d${i}`] || {};
+        if (i > 1) document.getElementById(`d${i}_si`).value = d.si || '';
+        document.getElementById(`d${i}_depth`).value = d.d || '';
+        document.getElementById(`d${i}_time`).value = d.t || '';
+        document.getElementById(`d${i}_memo`).value = d.memo || '';
+        // 구버전 로그에는 없는 항목이므로 없으면 빈 값
+        document.getElementById(`d${i}_temp`).value = (d.temp !== undefined && d.temp !== null) ? d.temp : '';
+        document.getElementById(`d${i}_vis`).value = (d.vis !== undefined && d.vis !== null) ? d.vis : '';
+        document.getElementById(`d${i}_pstart`).value = (d.pstart !== undefined && d.pstart !== null) ? d.pstart : '';
+        document.getElementById(`d${i}_pend`).value = (d.pend !== undefined && d.pend !== null) ? d.pend : '';
+        diveFishRecords[i] = Array.isArray(d.fish) ? d.fish : [];
+        renderFishBadges(i);
       });
 
       calculateAll();
+      setEditNotice(l);
       switchView('write');
-      alert("로그를 작성 화면으로 불러왔습니다. 확인 및 수정 후 저장하거나 카카오톡으로 제출할 수 있습니다.");
+      alert("로그를 작성 화면으로 불러왔습니다.\n수정 후 [수정 내용 저장하기]를 누르면 새 로그가 추가되지 않고 이 로그가 업데이트됩니다.");
+    }
+
+    // --- 5. Sharing (Web Share API → Clipboard fallback) ---
+    function copyToClipboard(text, copiedMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => alert(copiedMsg))
+          .catch(() => alert("복사가 차단되었습니다. 아래 내용을 길게 눌러 복사해 주세요:\n\n" + text));
+      } else {
+        alert("복사 기능 미지원 환경입니다. 아래 내용을 길게 눌러 복사해 주세요:\n\n" + text);
+      }
+    }
+
+    function shareText(title, text, copiedMsg) {
+      if (!text) return;
+      if (navigator.share) {
+        navigator.share({ title: title, text: text }).catch(err => {
+          // 사용자가 공유 시트를 닫은 경우는 조용히 무시
+          if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
+          copyToClipboard(text, copiedMsg);
+        });
+      } else {
+        copyToClipboard(text, copiedMsg);
+      }
+    }
+
+    function formatFishSummary(diveNum) {
+      const list = diveFishRecords[diveNum] || [];
+      if (list.length === 0) return "";
+      return "🐟 관찰: " + list.map(item => `${item.emoji}${item.name}(${item.size}/${item.behavior})`).join(", ");
     }
 
     function shareSingleLogKakao(index) {
@@ -1444,31 +1858,23 @@
       const l = logs[index];
       if (!l) return;
 
-      let text = `🌊 [스쿠버홀릭 다이빙 로그]\n📅 일시: ${l.date}\n📍 장소: ${l.location}\n------------------\n`;
+      let text = `🌊 [스쿠버홀릭 다이빙 로그]\n📅 일시: ${l.date || '-'}\n📍 장소: ${l.location || '-'}\n------------------\n`;
       [1, 2, 3].forEach(i => {
         const d = l[`d${i}`];
         if (d && d.d) {
-          text += `[${i}회차] 수심 ${d.d}m / 시간 ${d.t}분 (PG: ${d.pg})\n`;
+          text += `[${i}회차] 수심 ${d.d}m / 시간 ${d.t || '-'}분 (PG: ${d.pg || '-'})\n`;
+          if (i > 1 && d.si) text += `💧 수면휴식(SI): ${d.si}분\n`;
+          const envLine = formatEnvLine(d);
+          if (envLine) text += `🌡️ ${envLine}\n`;
           if (d.fish && d.fish.length > 0) {
             text += `🐟 관찰: ` + d.fish.map(f => `${f.emoji}${f.name}(${f.size}/${f.behavior})`).join(', ') + `\n`;
           }
-          if (d.memo) text += `📝 메모: ${memo}\n`;
+          if (d.memo) text += `📝 메모: ${d.memo}\n`;
           text += `\n`;
         }
       });
 
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => {
-          alert("📋 선택한 로그가 복사되었습니다!\n카카오톡 채팅방에 붙여넣기(Ctrl+V) 하세요.");
-        });
-      }
-    }
-
-    // --- 5. Sharing Current Form & Reset ---
-    function formatFishSummary(diveNum) {
-      const list = diveFishRecords[diveNum] || [];
-      if (list.length === 0) return "";
-      return "🐟 관찰: " + list.map(item => `${item.emoji}${item.name}(${item.size}/${item.behavior})`).join(", ");
+      shareText("스쿠버홀릭 다이빙 로그", text.trim(), "📋 선택한 로그가 복사되었습니다!\n카카오톡 채팅방에 붙여넣기(Ctrl+V) 하세요.");
     }
 
     function shareKakao() {
@@ -1484,31 +1890,121 @@
         const pg = document.getElementById(`d${i}_endpg`).innerText;
         const memo = document.getElementById(`d${i}_memo`).value;
         const fish = formatFishSummary(i);
+        const envLine = formatEnvLine(collectEnv(i));
+        const si = document.getElementById(`d${i}_si`) ? document.getElementById(`d${i}_si`).value : '';
 
         if (d && t) {
           text += `[${i}회차] 수심 ${d}m / 시간 ${t}분 (PG: ${pg})\n`;
+          if (i > 1 && si) text += `💧 수면휴식(SI): ${si}분\n`;
+          if (envLine) text += `🌡️ ${envLine}\n`;
           if (fish) text += `${fish}\n`;
           if (memo) text += `📝 메모: ${memo}\n`;
           text += `\n`;
         }
       }
 
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => {
-          alert("📋 작성된 로그가 복사되었습니다!\n카카오톡 강사님 채팅방에 붙여넣기(Ctrl+V) 하세요.");
-        });
-      } else {
-        alert("복사 기능 미지원 환경입니다:\n\n" + text);
+      shareText("스쿠버홀릭 다이빙 로그", text.trim(), "📋 작성된 로그가 복사되었습니다!\n카카오톡 강사님 채팅방에 붙여넣기(Ctrl+V) 하세요.");
+    }
+
+    // --- 6. JSON Backup & Restore ---
+    function sortLogs(logs) {
+      logs.sort((a, b) => {
+        const da = (a && typeof a.date === 'string') ? a.date : '';
+        const db = (b && typeof b.date === 'string') ? b.date : '';
+        const okA = /^\d{4}-\d{2}-\d{2}$/.test(da);
+        const okB = /^\d{4}-\d{2}-\d{2}$/.test(db);
+        if (okA && okB) {
+          if (da < db) return 1;
+          if (da > db) return -1;
+          return 0;
+        }
+        if (okA) return -1;
+        if (okB) return 1;
+        return 0;
+      });
+    }
+
+    function exportBackup() {
+      const logs = getStoredLogs();
+      if (logs.length === 0) {
+        alert("내보낼 로그가 없습니다.\n먼저 다이빙 로그를 저장해 주세요.");
+        return;
       }
+      const now = new Date();
+      const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+      const payload = { app: 'scubaholic-logbook', version: 2, exportedAt: now.toISOString(), logs: logs };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `logbook-backup-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      alert(`💾 로그 ${logs.length}건을 JSON 파일로 내보냈습니다.\n파일명: logbook-backup-${stamp}.json`);
+    }
+
+    function triggerImport() {
+      const el = document.getElementById('importFile');
+      if (el) el.click();
+    }
+
+    function importBackup(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const raw = JSON.parse(e.target.result);
+          let incoming = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.logs) ? raw.logs : null);
+          if (!incoming) throw new Error('로그 배열을 찾을 수 없음');
+          incoming = incoming.filter(it => it && typeof it === 'object' && (it.d1 || it.d2 || it.d3 || it.date || it.location));
+          if (incoming.length === 0) throw new Error('가져올 로그가 없음');
+
+          const logs = getStoredLogs();
+          const existing = new Set(logs.map(l => l && l.id).filter(Boolean));
+          let added = 0;
+          let skipped = 0;
+
+          incoming.forEach(it => {
+            const item = Object.assign({}, it);
+            if (item.id && existing.has(item.id)) { skipped++; return; }
+            if (!item.id) item.id = newLogId();
+            while (existing.has(item.id)) item.id = newLogId();
+            existing.add(item.id);
+            logs.push(item);
+            added++;
+          });
+
+          sortLogs(logs);
+          setStoredLogs(logs);
+          renderHistoryList();
+          alert(`📂 백업 가져오기 완료!\n추가된 로그: ${added}건` + (skipped > 0 ? `\n이미 있는 로그(ID 중복) 건너뜀: ${skipped}건` : ''));
+        } catch (err) {
+          alert("⚠️ 백업 파일을 읽을 수 없습니다.\n이 로그북에서 내보낸 JSON 파일인지 확인해 주세요.\n(" + (err && err.message ? err.message : '형식 오류') + ")");
+        } finally {
+          ev.target.value = '';
+        }
+      };
+      reader.onerror = function () {
+        alert("⚠️ 파일을 읽는 중 문제가 발생했습니다.");
+        ev.target.value = '';
+      };
+      reader.readAsText(file);
     }
 
     function resetForm() {
       if (confirm("작성 중인 다이빙 기록을 모두 초기화할까요?")) {
         document.querySelectorAll('#viewForm input').forEach(i => i.value = '');
         diveFishRecords = { 1: [], 2: [], 3: [] };
+        editingLogId = null;
+        setEditNotice(null);
         renderFishBadges(1);
         renderFishBadges(2);
         renderFishBadges(3);
+        resetFishTabs();
         calculateAll();
         initDate();
       }
@@ -1525,6 +2021,8 @@
     window.onload = function() {
       initDate();
       updateBadgeCount();
+      setEditNotice(null);
+      calculateAll();
     };
   </script>
 </body>
