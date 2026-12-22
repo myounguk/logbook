@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>스쿠버홀릭 다이빙 로그북</title>
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest.json?v=2.2">
   <meta name="theme-color" content="#0d3b66">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="다이빙로그">
-  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png?v=2.2">
   
   <style>
     *, *:before, *:after { box-sizing: border-box; }
@@ -639,6 +639,209 @@
       white-space: nowrap;
     }
     .btn-hist-load { background: #e0f2fe; color: #0284c7; }
+    /* ===== NITROX TAB (v2.2) ===== */
+    #viewNitrox { display: none; }
+    .nx-banner {
+      background: #fff3cd;
+      border: 1.5px solid #f0b429;
+      color: #7a4b00;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: clamp(0.7rem, 2.7vw, 0.78rem);
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+    .nx-banner b { display: block; color: #b45309; font-size: 0.86rem; margin-bottom: 2px; }
+    .nx-presets {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .nx-preset {
+      padding: 9px 2px;
+      border-radius: 8px;
+      border: 1.5px solid #91d5ff;
+      background: #e6f7ff;
+      color: #0050b3;
+      font-weight: 800;
+      font-size: clamp(0.68rem, 2.6vw, 0.76rem);
+      cursor: pointer;
+      white-space: nowrap;
+      letter-spacing: -0.3px;
+    }
+    .nx-preset.active { background: #0077b6; border-color: #0077b6; color: #fff; }
+    .nx-o2-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .nx-o2-label { font-size: 0.72rem; font-weight: 800; color: #0d3b66; white-space: nowrap; }
+    #nxO2Range {
+      flex: 1;
+      min-width: 0;
+      height: 30px !important;
+      padding: 0 !important;
+      border: none !important;
+      background: transparent !important;
+      -webkit-appearance: auto !important;
+      appearance: auto !important;
+      accent-color: #0077b6;
+    }
+    #nxO2Input {
+      width: 58px !important;
+      height: 38px !important;
+      text-align: center;
+      font-weight: 800;
+      color: #0d3b66;
+      margin-left: auto;
+    }
+    .nx-o2-pct { font-weight: 800; color: #0d3b66; font-size: 0.9rem; }
+    .nx-mod-main {
+      background: linear-gradient(135deg, #0d3b66, #0077b6);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      margin-top: 10px;
+      box-shadow: 0 3px 10px rgba(13,59,102,0.22);
+    }
+    .nx-mod-label { font-size: 0.72rem; font-weight: 700; color: #cfe5f3; white-space: nowrap; }
+    .nx-mod-value { font-size: 2.3rem; font-weight: 800; line-height: 1.12; letter-spacing: -1px; }
+    .nx-mod-value small { font-size: 1rem; font-weight: 700; margin-left: 2px; }
+    .nx-mod-main .nx-formula { color: #e3f2fd; font-size: 0.7rem; margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .nx-mod-sub {
+      background: #eef7fc;
+      border: 1px solid #cfe5f3;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0d3b66;
+      text-align: center;
+    }
+    .nx-mod-sub .nx-formula { color: #557a95; font-size: 0.68rem; font-weight: 600; margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .nx-memo {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: #334155;
+      line-height: 1.5;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      word-break: keep-all;
+    }
+    .nx-memo b { color: #0d3b66; }
+    .nx-step {
+      border: 1px solid #dbe7f0;
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 10px;
+      background: #fbfdff;
+    }
+    .nx-step-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: #0d3b66;
+      font-size: clamp(0.82rem, 3vw, 0.9rem);
+      margin-bottom: 8px;
+      white-space: nowrap;
+    }
+    .nx-step-num {
+      background: #0077b6;
+      color: #fff;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.64rem;
+      letter-spacing: 0.3px;
+    }
+    .nx-sub-label { font-size: 0.68rem; font-weight: 700; color: #557a95; margin: 6px 0 4px 0; white-space: nowrap; }
+    .nx-depth-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .nx-depth-btn {
+      padding: 8px 0;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: clamp(0.74rem, 2.9vw, 0.82rem);
+      color: #0d3b66;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+    .nx-depth-btn .nx-dsub { display: block; font-size: 0.56rem; font-weight: 700; color: #b45309; margin-top: 1px; }
+    .nx-depth-btn.active { background: #0077b6; border-color: #0077b6; color: #fff; }
+    .nx-depth-btn.active .nx-dsub { color: #ffe08a; }
+    .nx-depth-btn.emerg { border-color: #f59e0b; background: #fffbeb; color: #92400e; }
+    .nx-depth-btn.emerg.active { background: #d97706; border-color: #d97706; color: #fff; }
+    .nx-depth-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+    .nx-gear { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: #475569; margin-top: 2px; word-break: keep-all; }
+    .nx-note-line { font-size: 0.7rem; color: #557a95; font-weight: 600; margin-top: 6px; line-height: 1.4; word-break: keep-all; }
+    .nx-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      white-space: nowrap;
+      margin: 4px 4px 0 0;
+      line-height: 1.3;
+    }
+    .nx-badge-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .nx-badge-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .nx-badge-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .nx-badge-info { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .nx-time-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: end; }
+    .nx-si-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px; align-items: end; }
+    .nx-si-colon { font-weight: 800; color: #0d3b66; padding-bottom: 10px; font-size: 0.95rem; }
+    #nxD1Time, #nxD2Abt, #nxSiH, #nxSiM { height: 40px !important; font-weight: 800; text-align: center; }
+    .nx-sentence { font-size: 0.72rem; color: #0d3b66; font-weight: 700; margin-top: 6px; line-height: 1.4; word-break: keep-all; }
+    .nx-sentence .nx-arrow { color: #64748b; font-weight: 600; }
+    details.nx-details {
+      margin-top: 10px;
+      border: 1px solid #dbe7f0;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+    }
+    details.nx-details summary {
+      padding: 10px 12px;
+      font-weight: 800;
+      color: #0d3b66;
+      font-size: clamp(0.74rem, 2.9vw, 0.82rem);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    details.nx-details summary::-webkit-details-marker { display: none; }
+    details.nx-details summary::after { content: "▾"; color: #0077b6; }
+    details.nx-details[open] summary::after { content: "▴"; }
+    .nx-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0 8px 10px 8px; }
+    .nx-table-cap { font-size: 0.66rem; color: #557a95; padding: 4px 10px 0 10px; line-height: 1.4; word-break: keep-all; }
+    table.nx-table { border-collapse: collapse; font-size: 0.6rem; white-space: nowrap; width: auto; }
+    .nx-table th, .nx-table td { border: 1px solid #d7e3ec; padding: 3px 4px; text-align: center; font-weight: 700; color: #1e293b; }
+    .nx-table thead th { background: #0d3b66; color: #fff; font-weight: 800; }
+    .nx-table tbody th { background: #e6f4fb; color: #0d3b66; font-weight: 800; }
+    .nx-table td.emerg { background: #fff7e0; }
+    .nx-table td.blank { background: #f1f5f9; }
+    .nx-table td.maxcell { background: #334155; color: #fff; font-weight: 800; }
+    .nx-table td.sel { outline: 2px solid #e63946; outline-offset: -2px; }
+    .nx-t3-rnt { color: #0d3b66; font-weight: 800; line-height: 1.1; }
+    .nx-t3-andl { color: #166534; font-weight: 800; line-height: 1.1; border-top: 1px dotted #cbd5e1; margin-top: 1px; padding-top: 1px; }
+    .nx-footnote { text-align: center; font-size: 0.62rem; color: #94a3b8; margin: 14px 0 4px 0; line-height: 1.5; word-break: keep-all; }
   </style>
 </head>
 <body>
@@ -657,7 +860,7 @@
     <img src="icon.png" alt="Scubaholic Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3144/3144456.png'">
     <div>
       <h1>스쿠버홀릭 다이빙 로그북</h1>
-      <div style="font-size: 0.7rem; opacity: 0.9; white-space:nowrap;">PADI Metric RDP & 픽토 도감 탑재</div>
+      <div style="font-size: 0.7rem; opacity: 0.9; white-space:nowrap;">PADI RDP · EANx32 나이트록스 · 도감</div>
     </div>
   </div>
 
@@ -923,6 +1126,169 @@
     </div>
   </div>
 
+  <!-- VIEW 3: Nitrox (EANx 32) Planner View -->
+  <div class="container" id="viewNitrox">
+
+    <div class="nx-banner" role="note">
+      <b>⚠️ 교육·참고용 시뮬레이터입니다.</b>
+      실제 다이빙에서는 반드시 산소 분석기로 기체를 직접 측정하고, 다이브 컴퓨터 기준을 따르세요.
+    </div>
+
+    <!-- ① MOD (최대 운영 수심) 계산기 -->
+    <div class="card" id="cardMod">
+      <div class="card-title"><span>🧮 ① MOD (최대 운영 수심) 계산기</span></div>
+
+      <div class="nx-presets" id="nxPresets">
+        <button type="button" class="nx-preset" data-o2="21" onclick="nxSetO2(21)">Air 21%</button>
+        <button type="button" class="nx-preset active" data-o2="32" onclick="nxSetO2(32)">EANx 32%</button>
+        <button type="button" class="nx-preset" data-o2="36" onclick="nxSetO2(36)">EANx 36%</button>
+        <button type="button" class="nx-preset" data-o2="40" onclick="nxSetO2(40)">EANx 40%</button>
+      </div>
+
+      <div class="nx-o2-row">
+        <span class="nx-o2-label">산소(O₂)</span>
+        <input type="range" id="nxO2Range" min="21" max="40" step="1" value="32" oninput="nxOnRangeInput(this.value)" aria-label="산소 비율 슬라이더">
+        <input type="number" id="nxO2Input" min="21" max="40" step="1" value="32" inputmode="numeric" oninput="nxOnO2Input(this.value)" aria-label="산소 비율 직접 입력">
+        <span class="nx-o2-pct">%</span>
+      </div>
+
+      <div class="nx-mod-main">
+        <div class="nx-mod-label">권장 MOD · PO₂ 1.4 ata</div>
+        <div class="nx-mod-value"><span id="nxMod14">33.75</span><small>m</small></div>
+        <div class="nx-formula" id="nxFormula14">(1.4 × 10 ÷ 0.32) − 10 = 33.75m</div>
+      </div>
+
+      <div class="nx-mod-sub">
+        <div>최대 / 긴급 MOD · PO₂ 1.6 ata &nbsp;→&nbsp; <span id="nxMod16">40.00</span>m</div>
+        <div class="nx-formula" id="nxFormula16">(1.6 × 10 ÷ 0.32) − 10 = 40.00m</div>
+      </div>
+
+      <div class="nx-memo" id="nxMemo"></div>
+    </div>
+
+    <!-- ② EANx 32 다이브 플래너 -->
+    <div class="card" id="cardPlanner">
+      <div class="card-title"><span>🤿 ② EANx 32 다이브 플래너</span></div>
+      <div class="nx-note-line" style="margin-top:0;">PADI EANx 32 RDP 슬레이트 테이블 1 → 2 → 3 순서로 계산합니다. 표에 없는 수심·시간은 항상 다음 값으로 올림합니다.</div>
+
+      <!-- STEP 1 -->
+      <div class="nx-step" id="nxStep1">
+        <div class="nx-step-head"><span class="nx-step-num">STEP 1</span> 1차 다이빙 (Table 1)</div>
+        <div class="nx-sub-label">수심 선택 (m)</div>
+        <div class="nx-depth-grid" id="nxD1Depths"></div>
+        <div class="form-group" style="margin-bottom:0;">
+          <div class="label-row"><label>다이빙 시간 (분)</label><span id="nxD1NdlHint" style="font-size:0.66rem;color:#557a95;font-weight:700;white-space:nowrap;"></span></div>
+          <input type="number" id="nxD1Time" min="1" max="300" step="1" inputmode="numeric" placeholder="예: 30" value="30" oninput="nxOnStep1Time(this.value)">
+        </div>
+        <div class="calc-results" style="margin-top:10px;">
+          <div class="calc-item"><div class="calc-label">종료 압력군</div><div class="calc-val" id="nxD1Pg" style="color:#e63946;">-</div></div>
+          <div class="calc-item"><div class="calc-label">NDL 한계</div><div class="calc-val" id="nxD1Ndl">-</div></div>
+          <div class="calc-item"><div class="calc-label">남은 NDL</div><div class="calc-val" id="nxD1Remain">-</div></div>
+          <div class="calc-item"><div class="calc-label">안전정지</div><div class="calc-val" id="nxD1Stop" style="font-size:0.86rem;">-</div></div>
+        </div>
+        <div id="nxD1Badges"></div>
+        <div id="nxD1Alert" class="alert-box"></div>
+        <div class="nx-note-line" id="nxD1Note"></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="nx-step" id="nxStep2">
+        <div class="nx-step-head"><span class="nx-step-num">STEP 2</span> 수면 휴식 (Table 2)</div>
+        <div class="nx-sub-label">수면 휴식 시간 (시 : 분)</div>
+        <div class="nx-si-row">
+          <div class="form-group" style="margin-bottom:0;">
+            <input type="number" id="nxSiH" min="0" max="24" step="1" inputmode="numeric" placeholder="시" oninput="nxOnSiInput()" aria-label="수면 휴식 시간(시)">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <input type="number" id="nxSiM" min="0" max="59" step="1" inputmode="numeric" placeholder="분" oninput="nxOnSiInput()" aria-label="수면 휴식 시간(분)">
+          </div>
+          <span class="nx-si-colon">분</span>
+        </div>
+        <div class="calc-results" style="margin-top:10px;">
+          <div class="calc-item" style="grid-column: span 2;"><div class="calc-label">휴식 후 압력군 (New PG)</div><div class="calc-val" id="nxNewPg" style="font-size:1.35rem;color:#0077b6;">-</div></div>
+          <div class="calc-item" style="grid-column: span 2;"><div class="calc-label">아래 STEP 3 시작 압력군</div><div class="calc-val" id="nxNewPgSub" style="font-size:0.9rem;">-</div></div>
+        </div>
+        <div id="nxSiBadges"></div>
+        <div id="nxSiAlert" class="alert-box"></div>
+        <div class="nx-note-line" id="nxSiNote"></div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="nx-step" id="nxStep3">
+        <div class="nx-step-head"><span class="nx-step-num">STEP 3</span> 2차 반복 다이빙 (Table 3)</div>
+        <div class="nx-sub-label">2차 수심 선택 (m)</div>
+        <div class="nx-depth-grid" id="nxD2Depths"></div>
+        <div class="calc-results" style="margin-top:2px;">
+          <div class="calc-item"><div class="calc-label">RNT</div><div class="calc-val" id="nxD2Rnt">-</div></div>
+          <div class="calc-item"><div class="calc-label">조절된 NDL</div><div class="calc-val" id="nxD2Andl" style="color:#166534;">-</div></div>
+          <div class="calc-item"><div class="calc-label">실제 시간 ABT</div><div class="calc-val" id="nxD2AbtShow">-</div></div>
+          <div class="calc-item"><div class="calc-label">최종 압력군</div><div class="calc-val" id="nxD2Endpg" style="color:#e63946;">-</div></div>
+        </div>
+        <div class="form-group" style="margin-top:8px;margin-bottom:0;">
+          <div class="label-row"><label>2차 실제 다이빙 시간 ABT (분)</label><span id="nxD2AndlHint" style="font-size:0.66rem;color:#557a95;font-weight:700;white-space:nowrap;"></span></div>
+          <input type="number" id="nxD2Abt" min="1" max="300" step="1" inputmode="numeric" placeholder="예: 15" oninput="nxOnStep3Abt(this.value)">
+        </div>
+        <div class="nx-sentence" id="nxD2Sentence"></div>
+        <div id="nxD2Badges"></div>
+        <div id="nxD2Alert" class="alert-box"></div>
+        <div class="nx-note-line" id="nxD2Note"></div>
+      </div>
+    </div>
+
+    <!-- 안전 규칙 · 비행 금지 시간 -->
+    <div class="card" id="cardNxRules">
+      <div class="card-title"><span>✈️ 비행 금지 시간 · 안전 규칙</span></div>
+      <div class="nx-memo" style="margin-top:0;">
+        <b>✈️ 다이빙 후 비행 권장 시간 (PADI 슬레이트 기준)</b><br>
+        • 싱글 다이빙(1회): 비행 전 <b>12시간</b> 수면 휴식<br>
+        • 여러 날 · 반복 다이빙: 비행 전 <b>18시간</b> 수면 휴식<br>
+        • 감압 정지가 필요했던 다이빙: 비행 전 <b>18시간 이상</b>
+      </div>
+      <div class="nx-memo">
+        <b>🛑 안전 정지 (5m · 3분) 필수 기준</b><br>
+        • 30m 이상(36m·40m 포함) 수심에서의 모든 다이빙<br>
+        • 무감압 한계(NDL) 압력군에서 <b>3개 압력군 이내</b>로 상승할 때<br>
+        • 그 밖의 다이빙에도 5m 3분 안전 정지는 권장됩니다.
+      </div>
+      <div class="nx-memo">
+        <b>⚠️ 36m · 40m 비상계획 전용</b><br>
+        EANx 32에서 36m는 PO₂ <b>1.47 ata</b>, 40m는 PO₂ <b>1.60 ata</b>입니다. 두 수심은 권장 한도(PO₂ 1.4)를 넘어 <b>비상계획 전용</b>이며, 가능하면 다이빙하지 말아야 하는 수심입니다.
+      </div>
+      <div class="nx-memo">
+        <b>🔁 반복 다이빙 특수 규칙</b><br>
+        하루 3회 이상 다이빙을 계획할 때, 종료 압력군이 <b>W·X</b>이면 이후 모든 다이빙 사이의 최소 수면 휴식은 <b>1시간</b>, <b>Y·Z</b>이면 <b>3시간</b>입니다.
+      </div>
+    </div>
+
+    <!-- 접이식 요약 표 -->
+    <div class="card" id="cardNxTables">
+      <div class="card-title"><span>📋 EANx 32 요약 표 (접어 보기)</span></div>
+
+      <details class="nx-details" id="detTable1" style="margin-top:0;">
+        <summary>Table 1 · 무감압 한계(NDL)와 압력군 (수심별)</summary>
+        <div class="nx-table-cap">각 칸의 숫자는 그 수심에서 다이빙 시간(분) → 왼쪽 행이 종료 압력군입니다. 진한 칸이 무감압 한계(NDL). 🟠 36m·40m는 비상계획 전용(PO₂ 1.47/1.60 ata).</div>
+        <div class="nx-table-wrap" id="nxTable1Wrap"></div>
+      </details>
+
+      <details class="nx-details" id="detTable2">
+        <summary>Table 2 · 수면 휴식 크레딧 표 (시작 PG → 휴식 후 PG)</summary>
+        <div class="nx-table-cap">행: 수면 휴식 시작 압력군 / 열: 휴식 후 압력군. 칸의 시간은 그 압력군이 되는 수면 휴식 시간 구간(시:분)입니다. 마지막 시간을 넘기면 잔여 질소가 없는 것으로 봅니다.</div>
+        <div class="nx-table-wrap" id="nxTable2Wrap"></div>
+      </details>
+
+      <details class="nx-details" id="detTable3">
+        <summary>Table 3 · 잔여 질소 시간(RNT) / 조절된 무감압 한계</summary>
+        <div class="nx-table-cap">칸 위(파랑) = RNT(분, ABT에 더함) / 칸 아래(초록) = 조절된 무감압 한계(분, ABT는 이 숫자를 넘지 말 것). RNT + ABT = TBT.</div>
+        <div class="nx-table-wrap" id="nxTable3Wrap"></div>
+      </details>
+    </div>
+
+    <div class="nx-footnote">
+      v2.2 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD 공식: MOD = (PO₂ × 10 ÷ O₂비율) − 10<br>
+      교육·참고용이며 실제 다이빙 계획은 반드시 산소 분석기 측정값과 다이브 컴퓨터를 기준으로 하세요.
+    </div>
+  </div>
+
   <!-- Bottom Navigation Bar -->
   <div class="bottom-nav">
     <button class="nav-item active" id="navWrite" onclick="switchView('write')">
@@ -932,6 +1298,10 @@
     <button class="nav-item" id="navHistory" onclick="switchView('history')">
       <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
       <span>내 로그 목록 <span class="nav-badge" id="badgeCount">0</span></span>
+    </button>
+    <button class="nav-item" id="navNitrox" onclick="switchView('nitrox')">
+      <svg viewBox="0 0 24 24"><path d="M11 2h2v3.06A6.5 6.5 0 0 1 18 11.5V19a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3v-7.5A6.5 6.5 0 0 1 11 5.06V2zm1 4.5a5 5 0 0 0-5 5V19a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-7.5a5 5 0 0 0-5-5zm-2.5 5h5v1.8h-5v-1.8zm0 3.2h5v1.8h-5v-1.8z"/></svg>
+      <span>나이트록스</span>
     </button>
   </div>
 
@@ -1045,20 +1415,19 @@
       document.getElementById('iosGuideBanner').style.display = 'block';
     }
 
-    // --- View Navigation (Tabs) ---
+    // --- View Navigation (Tabs: 로그 작성 / 내 로그 목록 / 나이트록스) ---
     function switchView(viewName) {
-      if (viewName === 'write') {
-        document.getElementById('viewForm').style.display = 'block';
-        document.getElementById('viewHistory').style.display = 'none';
-        document.getElementById('navWrite').classList.add('active');
-        document.getElementById('navHistory').classList.remove('active');
-      } else {
-        document.getElementById('viewForm').style.display = 'none';
-        document.getElementById('viewHistory').style.display = 'block';
-        document.getElementById('navWrite').classList.remove('active');
-        document.getElementById('navHistory').classList.add('active');
-        renderHistoryList();
-      }
+      const views = { write: 'viewForm', history: 'viewHistory', nitrox: 'viewNitrox' };
+      const navs = { write: 'navWrite', history: 'navHistory', nitrox: 'navNitrox' };
+      Object.keys(views).forEach(k => {
+        const el = document.getElementById(views[k]);
+        if (el) el.style.display = (k === viewName) ? 'block' : 'none';
+        const nb = document.getElementById(navs[k]);
+        if (nb) { if (k === viewName) nb.classList.add('active'); else nb.classList.remove('active'); }
+      });
+      if (viewName === 'history') renderHistoryList();
+      if (viewName === 'nitrox' && typeof nxRenderAll === 'function') nxRenderAll();
+      try { window.scrollTo(0, 0); } catch (e) {}
     }
 
     // --- Location Selector Helpers ---
@@ -2018,11 +2387,467 @@
       document.getElementById('diveDate').value = `${yr}-${mo}-${da}`;
     }
 
+    // ============================================================
+    // --- 7. EANx 32 Nitrox Planner (v2.2) ---
+    // 데이터 출처: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트
+    //   Table 1: 수심별 무감압 한계(NDL)와 압력군 (A부터 순서대로)
+    //   Table 2: 수면 휴식 크레딧 표(수면 휴식 상한 → 휴식 후 압력군)
+    //   Table 3: RNT / 조절된 무감압 한계 (RNT = Table 1의 동일 수심·압력군 값, 조절 NDL = NDL − RNT)
+    // ============================================================
+    const NX_DEPTHS = [14, 16, 18, 20, 22, 24, 26, 30, 36, 40];
+    const NX_PO2_BY_DEPTH = { 14: 0.77, 16: 0.83, 18: 0.90, 20: 0.96, 22: 1.02, 24: 1.09, 26: 1.15, 30: 1.28, 36: 1.47, 40: 1.60 };
+    const NX_TABLE1 = {
+      14: [10,19,26,29,33,36,40,44,49,53,58,63,68,74,80,87,94,102,110,120,130,142,156,173,194,205],
+      16: [9,16,21,24,27,30,33,37,40,43,47,51,55,59,63,68,73,78,84,89,96,102,110,118,127,130],
+      18: [8,14,19,21,23,26,28,31,34,37,40,43,46,49,53,56,60,64,68,72,77,81,86,92,95],
+      20: [7,12,16,18,20,23,25,27,29,32,34,37,40,42,45,48,51,54,57,61,64,68,71,75],
+      22: [6,11,14,16,18,20,22,24,26,28,30,32,35,37,39,42,44,47,50,52,55,58,60],
+      24: [5,10,13,15,16,18,20,22,23,25,27,29,31,33,35,37,39,42,44,46,49,50],
+      26: [5,9,12,13,15,16,18,20,21,23,24,26,28,30,32,33,35,37,39,40],
+      30: [4,8,10,11,13,14,15,16,18,19,21,22,23,25,26,28,29,30],
+      36: [3,6,8,9,10,11,12,13,14,15,17,18,19,20],
+      40: [3,5,7,8,9,10,11,12,13,14,15,16]
+    };
+    // Table 2 (PADI RDP Metric 수면 휴식 크레딧 표와 동일)
+    // NX_T2_CUTS[k] (k = 시작 압력군 index, A=0): index 0 → 같은 그룹 k, index 1 → k-1, ... 마지막 → A
+    // 각 값은 그 그룹이 되는 수면 휴식 상한(분). 마지막 값을 넘기면 잔여 질소 없음(clean).
+    const NX_T2_CUTS = [
+      [180],
+      [47, 228],
+      [21, 69, 250],
+      [8, 30, 78, 259],
+      [7, 16, 38, 87, 268],
+      [7, 15, 24, 46, 94, 275],
+      [6, 13, 22, 31, 53, 101, 282],
+      [5, 12, 20, 28, 37, 59, 107, 288],
+      [5, 11, 18, 26, 34, 43, 65, 113, 294],
+      [5, 11, 17, 24, 31, 40, 49, 71, 119, 300],
+      [4, 10, 16, 22, 29, 37, 45, 54, 76, 124, 305],
+      [4, 9, 15, 21, 27, 34, 42, 50, 59, 81, 129, 310],
+      [4, 9, 14, 19, 25, 32, 39, 46, 55, 64, 85, 134, 315],
+      [3, 8, 13, 18, 24, 30, 36, 43, 51, 59, 68, 90, 138, 319],
+      [3, 8, 12, 17, 23, 28, 34, 41, 47, 55, 63, 72, 94, 143, 324],
+      [3, 7, 12, 16, 21, 27, 32, 38, 45, 51, 59, 67, 76, 98, 147, 328],
+      [3, 7, 11, 16, 20, 25, 30, 36, 42, 48, 55, 63, 71, 80, 102, 150, 331],
+      [3, 7, 11, 15, 19, 24, 29, 34, 40, 46, 52, 59, 67, 75, 84, 106, 154, 335],
+      [3, 6, 10, 14, 18, 23, 27, 32, 38, 43, 49, 56, 63, 70, 78, 87, 109, 158, 339],
+      [2, 6, 10, 13, 17, 22, 26, 31, 36, 41, 47, 53, 59, 66, 73, 82, 91, 113, 161, 342],
+      [2, 6, 9, 13, 17, 21, 25, 29, 34, 39, 44, 50, 56, 62, 69, 77, 85, 94, 116, 164, 345],
+      [2, 5, 9, 12, 16, 20, 24, 28, 33, 37, 42, 48, 53, 59, 65, 72, 80, 88, 97, 119, 167, 348],
+      [2, 5, 8, 12, 15, 19, 23, 27, 31, 36, 40, 45, 50, 56, 62, 68, 75, 83, 91, 100, 122, 170, 351],
+      [2, 5, 8, 11, 15, 18, 22, 26, 30, 34, 39, 43, 48, 53, 59, 65, 71, 78, 86, 94, 103, 125, 173, 354],
+      [2, 5, 8, 11, 14, 18, 21, 25, 29, 33, 37, 41, 46, 51, 56, 62, 68, 74, 81, 89, 97, 106, 128, 176, 357],
+      [2, 5, 8, 11, 14, 17, 20, 24, 28, 31, 35, 40, 44, 49, 54, 59, 65, 71, 77, 84, 91, 100, 109, 131, 179, 360]
+    ];
+
+    const nxState = { o2: 32, d1Depth: 24, d2Depth: null };
+
+    function nxFormatMin(mins) {
+      mins = Math.max(0, Math.round(mins));
+      return Math.floor(mins / 60) + ':' + String(mins % 60).padStart(2, '0');
+    }
+    function nxTableDepthFor(d) {
+      for (const td of NX_DEPTHS) { if (d <= td) return td; }
+      return null; // 40m 초과
+    }
+    function nxNdL(td) { const pgs = NX_TABLE1[td]; return pgs[pgs.length - 1]; }
+    function nxLookupPG(td, minutes) {
+      const pgs = NX_TABLE1[td];
+      for (let i = 0; i < pgs.length; i++) {
+        if (minutes <= pgs[i]) return { idx: i, pg: PG_LETTERS[i], tableTime: pgs[i], over: false };
+      }
+      return { idx: -1, pg: null, tableTime: null, over: true };
+    }
+    function nxSafetyStopRequired(td, endIdx) {
+      const pgs = NX_TABLE1[td];
+      const ndlIdx = pgs.length - 1;
+      // 30m 이상 모든 다이빙 + 무감압 한계(NC)에서 3개 압력군 이내
+      return td >= 30 || endIdx >= ndlIdx - 3;
+    }
+    function nxRNT(td, pgIdx) {
+      if (pgIdx < 0) return 0; // 잔여 질소 없음
+      const pgs = NX_TABLE1[td];
+      if (pgIdx >= pgs.length) return null; // 해당 수심 불가
+      return pgs[pgIdx];
+    }
+    function nxSurfacePG(startPg, siMin) {
+      const k = PG_LETTERS.indexOf(startPg);
+      if (k < 0) return null;
+      const cuts = NX_T2_CUTS[k];
+      for (let i = 0; i < cuts.length; i++) {
+        if (siMin <= cuts[i]) {
+          return { pg: PG_LETTERS[k - i], idx: k - i, from: i === 0 ? 0 : cuts[i - 1] + 1, to: cuts[i], clean: false };
+        }
+      }
+      return { pg: null, idx: -1, clean: true, from: cuts[cuts.length - 1] + 1, to: null };
+    }
+    function nxModValue(po2, o2pct) { return (po2 * 10 / (o2pct / 100)) - 10; }
+
+    // ---------- MOD 계산기 ----------
+    function nxSetO2(v) {
+      let n = parseFloat(v);
+      if (isNaN(n)) return;
+      n = Math.min(40, Math.max(21, n));
+      nxState.o2 = n;
+      const rangeEl = document.getElementById('nxO2Range');
+      const inputEl = document.getElementById('nxO2Input');
+      if (rangeEl) rangeEl.value = Math.round(n);
+      if (inputEl && parseFloat(inputEl.value) !== n) inputEl.value = n;
+      nxRenderMod();
+    }
+    function nxOnRangeInput(v) { nxSetO2(v); }
+    function nxOnO2Input(v) {
+      const n = parseFloat(v);
+      if (isNaN(n) || n < 21 || n > 40) return; // 타이핑 중에는 유효값만 반영
+      nxState.o2 = n;
+      document.getElementById('nxO2Range').value = Math.round(n);
+      nxRenderMod();
+    }
+    function nxOnO2Blur(v) {
+      let n = parseFloat(v);
+      if (isNaN(n)) n = 32;
+      n = Math.min(40, Math.max(21, n));
+      document.getElementById('nxO2Input').value = n;
+      nxSetO2(n);
+    }
+    function nxRenderMod() {
+      const o2 = nxState.o2;
+      const f = o2 / 100;
+      const mod14 = nxModValue(1.4, o2);
+      const mod16 = nxModValue(1.6, o2);
+      const fStr = f.toFixed(2);
+      setTxt('nxMod14', mod14.toFixed(2));
+      setTxt('nxMod16', mod16.toFixed(2));
+      setTxt('nxFormula14', `(1.4 × 10 ÷ ${fStr}) − 10 = ${mod14.toFixed(2)}m`);
+      setTxt('nxFormula16', `(1.6 × 10 ÷ ${fStr}) − 10 = ${mod16.toFixed(2)}m`);
+      document.querySelectorAll('#nxPresets .nx-preset').forEach(b => {
+        const isActive = parseFloat(b.getAttribute('data-o2')) === o2;
+        b.classList.toggle('active', isActive);
+      });
+      const p30 = f * 4;
+      const p40 = f * 5;
+      const ead = ((mod14 + 10) * (1 - f) / 0.79) - 10;
+      const lvl = (p) => p <= 1.4 ? '권장 한도 1.4 ata 이내 ✓' : (p <= 1.6 ? '⚠️ 권장 한도 초과 · 긴급 한도 1.6 ata 이내' : '⛔ 긴급 한도 1.6 ata 초과 — 사용 금지');
+      let html = '';
+      if (o2 === 21) html += 'Air 21%는 나이트록스가 아닌 일반 공기 기준의 비교값입니다.<br>';
+      html += `<b>30m 참고</b> · PO₂ ${p30.toFixed(2)} ata → ${lvl(p30)}<br>`;
+      html += `<b>40m 참고</b> · PO₂ ${p40.toFixed(2)} ata → ${lvl(p40)}<br>`;
+      html += `<b>EAD(등가 공기 수심)</b> · 권장 MOD ${mod14.toFixed(2)}m에서 ≈ ${ead.toFixed(1)}m`;
+      if (mod14 < 30) html += '<br>⚠️ 이 기체의 권장 MOD가 30m보다 얕습니다. 30m 다이빙은 긴급 한도(PO₂ 1.6) 이내에서만 계획하세요.';
+      document.getElementById('nxMemo').innerHTML = html;
+    }
+
+    // ---------- 플래너 ----------
+    function nxGetStep1() {
+      const d = nxState.d1Depth;
+      if (!d) return { ok: false };
+      const ndl = nxNdL(d);
+      const t = parseFloat((document.getElementById('nxD1Time').value || '').trim());
+      if (!(t > 0)) return { ok: false, d, ndl };
+      const res = nxLookupPG(d, t);
+      if (res.over) return { ok: false, over: true, d, t, ndl };
+      return { ok: true, d, t, pg: res.pg, idx: res.idx, tableTime: res.tableTime, ndl, remain: ndl - t, stop: nxSafetyStopRequired(d, res.idx) };
+    }
+    function nxGetStep2() {
+      const s1 = nxGetStep1();
+      if (!s1.ok) return { ready: false, s1 };
+      const hRaw = (document.getElementById('nxSiH').value || '').trim();
+      const mRaw = (document.getElementById('nxSiM').value || '').trim();
+      if (hRaw === '' && mRaw === '') return { ready: false, s1 };
+      const si = (parseInt(hRaw || '0', 10) || 0) * 60 + (parseInt(mRaw || '0', 10) || 0);
+      const res = nxSurfacePG(s1.pg, si);
+      return Object.assign({ ready: true, s1, si }, res);
+    }
+
+    function nxSelectD1Depth(d) { nxState.d1Depth = d; nxRenderAll(); }
+    function nxSelectD2Depth(d) {
+      const pgs = NX_TABLE1[d];
+      const s2 = nxGetStep2();
+      if (s2.ready && !s2.clean && s2.idx >= pgs.length) return; // 불가 수심
+      nxState.d2Depth = d;
+      nxRenderStep3();
+    }
+    function nxOnStep1Time() { nxRenderStep1(); nxRenderStep2(); nxRenderStep3(); }
+    function nxOnSiInput() { nxRenderStep2(); nxRenderStep3(); }
+    function nxOnStep3Abt() { nxRenderStep3(); }
+
+    function nxRenderStep1() {
+      const d = nxState.d1Depth;
+      const pgs = NX_TABLE1[d];
+      const ndl = pgs[pgs.length - 1];
+      const grid = document.getElementById('nxD1Depths');
+      grid.innerHTML = NX_DEPTHS.map(dd => {
+        const isEmerg = dd >= 36;
+        return `<button type="button" class="nx-depth-btn${isEmerg ? ' emerg' : ''}${dd === d ? ' active' : ''}" onclick="nxSelectD1Depth(${dd})">${dd}m${isEmerg ? '<span class="nx-dsub">비상</span>' : ''}</button>`;
+      }).join('');
+      setTxt('nxD1NdlHint', `이 수심 NDL ${ndl}분`);
+
+      const s1 = nxGetStep1();
+      const badges = document.getElementById('nxD1Badges');
+      const alertBox = document.getElementById('nxD1Alert');
+      const note = document.getElementById('nxD1Note');
+      const stopEl = document.getElementById('nxD1Stop');
+      badges.innerHTML = '';
+      alertBox.style.display = 'none';
+      note.innerText = '';
+
+      if (!s1.ok && !s1.over) {
+        setTxt('nxD1Pg', '-'); setTxt('nxD1Ndl', ndl + '분'); setTxt('nxD1Remain', '-'); setTxt('nxD1Stop', '-');
+        stopEl.style.color = '#0d3b66';
+        if (d >= 36) badges.innerHTML += `<span class="nx-badge nx-badge-warn">⚠️ ${d}m · PO₂ ${NX_PO2_BY_DEPTH[d].toFixed(2)} ata · 비상계획 전용</span>`;
+        note.innerText = '다이빙 시간을 입력하면 압력군이 계산됩니다.';
+        return;
+      }
+      if (s1.over) {
+        setTxt('nxD1Pg', '초과'); setTxt('nxD1Ndl', ndl + '분'); setTxt('nxD1Remain', '0분'); setTxt('nxD1Stop', '-');
+        const over = Math.round((s1.t - ndl) * 10) / 10;
+        alertBox.className = 'alert-box alert-danger';
+        alertBox.innerHTML = over <= 5
+          ? `🚨 무감압 한계(NDL ${ndl}분)를 ${over}분 초과했습니다. 5m에서 8분간 비상 감압 정지 후 수면에서 최소 6시간 휴식이 필요합니다.`
+          : `🚨 무감압 한계(NDL ${ndl}분)를 ${over}분 초과했습니다. 5m에서 15분 이상 비상 감압 정지 후 수면에서 최소 24시간 다이빙 금지입니다.`;
+        alertBox.style.display = 'block';
+        badges.innerHTML += `<span class="nx-badge nx-badge-danger">⛔ NDL 초과 · 이 계획표 범위 밖</span>`;
+        if (d >= 36) badges.innerHTML += `<span class="nx-badge nx-badge-warn">⚠️ ${d}m · PO₂ ${NX_PO2_BY_DEPTH[d].toFixed(2)} ata · 비상계획 전용</span>`;
+        return;
+      }
+
+      setTxt('nxD1Pg', s1.pg);
+      setTxt('nxD1Ndl', ndl + '분');
+      setTxt('nxD1Remain', (s1.remain % 1 === 0 ? s1.remain : s1.remain.toFixed(1)) + '분');
+      setTxt('nxD1Stop', s1.stop ? '필수' : '권장');
+      stopEl.style.color = s1.stop ? '#e63946' : '#166534';
+
+      if (d >= 36) badges.innerHTML += `<span class="nx-badge nx-badge-warn">⚠️ ${d}m · PO₂ ${NX_PO2_BY_DEPTH[d].toFixed(2)} ata · 비상계획 전용</span>`;
+      if (s1.stop) {
+        badges.innerHTML += `<span class="nx-badge nx-badge-danger">🛑 5m · 3분 안전정지 필수</span>`;
+      } else {
+        badges.innerHTML += `<span class="nx-badge nx-badge-info">5m · 3분 안전정지 권장</span>`;
+      }
+      const rndNote = (s1.t !== s1.tableTime) ? `표에 없는 시간은 다음 값으로 올림: ${s1.t}분 → ${s1.tableTime}분 적용. ` : '';
+      note.innerText = `${rndNote}${d}m / ${s1.t}분 → 압력군 ${s1.pg} (${d >= 30 ? '30m 이상 다이빙으로 안전정지 필수' : (s1.stop ? 'NDL 3압력군 이내로 안전정지 필수' : 'NDL 여유 있음')}). ✈️ 싱글 다이빙 후 비행: 12시간, 반복·여행 다이빙: 18시간.`;
+    }
+
+    function nxRenderStep2() {
+      const s2 = nxGetStep2();
+      const badges = document.getElementById('nxSiBadges');
+      const alertBox = document.getElementById('nxSiAlert');
+      const note = document.getElementById('nxSiNote');
+      badges.innerHTML = '';
+      alertBox.style.display = 'none';
+      note.innerText = '';
+      const pgEl = document.getElementById('nxNewPg');
+      pgEl.style.color = '#0077b6';
+
+      if (!s2.ready) {
+        setTxt('nxNewPg', '-'); setTxt('nxNewPgSub', '-');
+        note.innerText = !s2.s1 || !s2.s1.ok
+          ? 'STEP 1에서 1차 다이빙(수심·시간)을 먼저 입력하세요.'
+          : '수면 휴식 시간을 입력하면 휴식 후 압력군이 표시됩니다.';
+        return;
+      }
+
+      if (s2.clean) {
+        setTxt('nxNewPg', '잔여 없음');
+        pgEl.style.color = '#166534';
+        setTxt('nxNewPgSub', '새 다이빙과 동일 (RNT 0)');
+        badges.innerHTML += `<span class="nx-badge nx-badge-ok">✅ 잔여 질소 없음</span>`;
+        note.innerText = `${s2.s1.pg} → 수면 휴식 ${nxFormatMin(s2.si)} → 잔여 질소가 모두 빠졌습니다(표 기준 ${nxFormatMin(s2.from)} 이상). STEP 3는 새 다이빙 기준으로 계산됩니다.`;
+        return;
+      }
+
+      setTxt('nxNewPg', s2.pg);
+      setTxt('nxNewPgSub', `Table 2: ${s2.s1.pg} → ${s2.pg}`);
+      note.innerText = `${nxFormatMin(s2.si)} 휴식 → ${s2.s1.pg}에서 ${s2.pg}로 낮아집니다 (표 구간 ${nxFormatMin(s2.from)} ~ ${nxFormatMin(s2.to)}).`;
+      if (s2.si < 10) {
+        alertBox.className = 'alert-box alert-warning';
+        alertBox.innerHTML = '⚠️ 수면 휴식 10분 미만은 별도 다이빙이 아닌 연속 다이빙으로 간주하는 것이 일반적입니다.';
+        alertBox.style.display = 'block';
+      }
+      if (s2.pg === 'W' || s2.pg === 'X') {
+        badges.innerHTML += `<span class="nx-badge nx-badge-warn">🔁 종료 PG ${s2.pg} · 반복 다이빙 특수 규칙: 이후 다이빙 전 최소 1시간 휴식 (하루 3회 이상 계획 시)</span>`;
+      } else if (s2.pg === 'Y' || s2.pg === 'Z') {
+        badges.innerHTML += `<span class="nx-badge nx-badge-danger">🔁 종료 PG ${s2.pg} · 반복 다이빙 특수 규칙: 이후 다이빙 전 최소 3시간 휴식 (하루 3회 이상 계획 시)</span>`;
+      }
+    }
+
+    function nxRenderStep3() {
+      const s2 = nxGetStep2();
+      const grid = document.getElementById('nxD2Depths');
+      const badges = document.getElementById('nxD2Badges');
+      const alertBox = document.getElementById('nxD2Alert');
+      const note = document.getElementById('nxD2Note');
+      const sent = document.getElementById('nxD2Sentence');
+      badges.innerHTML = '';
+      alertBox.style.display = 'none';
+      note.innerText = '';
+      sent.innerHTML = '';
+
+      const ready = s2.ready === true;
+      let selAvail = true;
+      let selPgs = null;
+      grid.innerHTML = NX_DEPTHS.map(dd => {
+        const pgs = NX_TABLE1[dd];
+        const avail = ready ? (s2.clean || s2.idx < pgs.length) : true;
+        const isEmerg = dd >= 36;
+        const active = nxState.d2Depth === dd && avail;
+        if (nxState.d2Depth === dd) selAvail = avail;
+        return `<button type="button" class="nx-depth-btn${isEmerg ? ' emerg' : ''}${active ? ' active' : ''}" ${avail ? '' : 'disabled'} onclick="nxSelectD2Depth(${dd})">${dd}m${isEmerg ? '<span class="nx-dsub">비상</span>' : ''}</button>`;
+      }).join('');
+
+      const d = nxState.d2Depth;
+      const andlHint = document.getElementById('nxD2AndlHint');
+      const abtShow = document.getElementById('nxD2AbtShow');
+
+      if (!ready) {
+        setTxt('nxD2Rnt', '-'); setTxt('nxD2Andl', '-'); setTxt('nxD2AbtShow', '-'); setTxt('nxD2Endpg', '-');
+        if (andlHint) andlHint.innerText = '';
+        note.innerText = 'STEP 2에서 수면 휴식 후 압력군을 먼저 확인하세요.';
+        return;
+      }
+      if (!d) {
+        setTxt('nxD2Rnt', '-'); setTxt('nxD2Andl', '-'); setTxt('nxD2AbtShow', '-'); setTxt('nxD2Endpg', '-');
+        if (andlHint) andlHint.innerText = '';
+        note.innerText = `시작 압력군 ${s2.clean ? '없음(새 다이빙)' : s2.pg} 기준으로 2차 수심을 선택하세요. 회색 버튼은 이 압력군에서 무감압 한계를 초과해 불가한 수심입니다.`;
+        return;
+      }
+
+      const pgs = NX_TABLE1[d];
+      const ndl = pgs[pgs.length - 1];
+      if (!s2.clean && s2.idx >= pgs.length) {
+        // 불가 수심
+        setTxt('nxD2Rnt', '-'); setTxt('nxD2Andl', '-'); setTxt('nxD2AbtShow', '-'); setTxt('nxD2Endpg', '-');
+        if (andlHint) andlHint.innerText = '';
+        alertBox.className = 'alert-box alert-danger';
+        alertBox.innerHTML = `⛔ 시작 압력군 ${s2.pg}에서는 ${d}m 다이빙이 불가합니다(표에 없는 조합 = 이미 무감압 한계 초과). 더 얕은 수심을 선택하거나 수면 휴식을 늘리세요.`;
+        alertBox.style.display = 'block';
+        return;
+      }
+
+      const rnt = nxRNT(d, s2.clean ? -1 : s2.idx);
+      const andl = ndl - rnt;
+      setTxt('nxD2Rnt', rnt + '분');
+      setTxt('nxD2Andl', andl + '분');
+      if (andlHint) andlHint.innerText = `ABT 최대 ${andl}분`;
+      if (d >= 36) badges.innerHTML += `<span class="nx-badge nx-badge-warn">⚠️ ${d}m · PO₂ ${NX_PO2_BY_DEPTH[d].toFixed(2)} ata · 비상계획 전용</span>`;
+      badges.innerHTML += `<span class="nx-badge nx-badge-info">시작 압력군 ${s2.clean ? '없음(새 다이빙)' : s2.pg} · NDL ${ndl}분 − RNT ${rnt}분 = ANDL ${andl}분</span>`;
+
+      const abtRaw = (document.getElementById('nxD2Abt').value || '').trim();
+      const abt = parseFloat(abtRaw);
+      if (!(abt > 0)) {
+        setTxt('nxD2AbtShow', '-'); setTxt('nxD2Endpg', '-');
+        note.innerText = `2차 실제 다이빙 시간(ABT)을 입력하면 TBT = RNT + ABT와 최종 압력군을 계산합니다.`;
+        return;
+      }
+      setTxt('nxD2AbtShow', abt + '분');
+      const tbt = rnt + abt;
+      if (abt > andl) {
+        setTxt('nxD2Endpg', '초과');
+        const over = Math.round((abt - andl) * 10) / 10;
+        alertBox.className = 'alert-box alert-danger';
+        alertBox.innerHTML = over <= 5
+          ? `🚨 조절된 무감압 한계(ANDL ${andl}분)를 ${over}분 초과했습니다(TBT ${tbt}분). 5m에서 8분간 비상 감압 정지 후 최소 6시간 휴식이 필요합니다.`
+          : `🚨 조절된 무감압 한계(ANDL ${andl}분)를 ${over}분 초과했습니다(TBT ${tbt}분). 5m에서 15분 이상 비상 감압 정지 후 최소 24시간 다이빙 금지입니다.`;
+        alertBox.style.display = 'block';
+        sent.innerHTML = `TBT = RNT ${rnt}분 + ABT ${abt}분 = <b>${tbt}분</b> <span class="nx-arrow">→</span> <b style="color:#b91c1c">한계 초과</b>`;
+        return;
+      }
+      const res = nxLookupPG(d, tbt);
+      setTxt('nxD2Endpg', res.pg);
+      sent.innerHTML = `TBT = RNT ${rnt}분 + ABT ${abt}분 = <b>${tbt}분</b> <span class="nx-arrow">→</span> 표 적용 ${res.tableTime}분 · 최종 압력군 <b style="color:#e63946">${res.pg}</b>`;
+      const stop2 = nxSafetyStopRequired(d, res.idx);
+      if (stop2) {
+        badges.innerHTML += `<span class="nx-badge nx-badge-danger">🛑 2차 다이빙도 5m · 3분 안전정지 필수</span>`;
+      } else {
+        badges.innerHTML += `<span class="nx-badge nx-badge-info">2차 다이빙 5m · 3분 안전정지 권장</span>`;
+      }
+      note.innerText = `반복 다이빙 후 비행: 18시간 이상 수면 휴식 권장.${stop2 ? ' (30m 이상 또는 NDL 3압력군 이내 → 안전정지 필수)' : ''}`;
+    }
+
+    function nxRenderAll() {
+      nxRenderMod();
+      nxRenderStep1();
+      nxRenderStep2();
+      nxRenderStep3();
+    }
+
+    // ---------- 접이식 요약 표 (한 번만 생성) ----------
+    function nxBuildTables() {
+      // Table 1
+      const th1 = '<tr><th>PG</th>' + NX_DEPTHS.map(d => `<th>${d}m</th>`).join('') + '</tr>';
+      let r1 = '';
+      for (let i = 0; i < 26; i++) {
+        let tds = `<th>${PG_LETTERS[i]}</th>`;
+        NX_DEPTHS.forEach(d => {
+          const pgs = NX_TABLE1[d];
+          if (i < pgs.length) {
+            const cls = [];
+            if (i === pgs.length - 1) cls.push('maxcell');
+            if (d >= 36) cls.push('emerg');
+            tds += `<td class="${cls.join(' ')}">${pgs[i]}</td>`;
+          } else {
+            tds += '<td class="blank">·</td>';
+          }
+        });
+        r1 += `<tr>${tds}</tr>`;
+      }
+      document.getElementById('nxTable1Wrap').innerHTML = `<table class="nx-table"><thead>${th1}</thead><tbody>${r1}</tbody></table>`;
+
+      // Table 2 (열: 휴식 후 압력군 A→Z, 행: 시작 압력군 A→Z)
+      const th2 = '<tr><th>시작↓ 결과→</th>' + PG_LETTERS.map(l => `<th>${l}</th>`).join('') + '</tr>';
+      let r2 = '';
+      for (let k = 0; k < 26; k++) {
+        const cuts = NX_T2_CUTS[k];
+        let tds = `<th>${PG_LETTERS[k]}</th>`;
+        for (let c = 0; c < 26; c++) {
+          if (c <= k) {
+            const i = k - c;
+            const from = i === 0 ? 0 : cuts[i - 1] + 1;
+            const to = cuts[i];
+            tds += `<td>${nxFormatMin(from)}–${nxFormatMin(to)}</td>`;
+          } else {
+            tds += '<td class="blank">·</td>';
+          }
+        }
+        r2 += `<tr>${tds}</tr>`;
+      }
+      document.getElementById('nxTable2Wrap').innerHTML = `<table class="nx-table" style="font-size:0.55rem;"><thead>${th2}</thead><tbody>${r2}</tbody></table>`;
+
+      // Table 3 (행: 수심, 열: Z→A)
+      const cols = PG_LETTERS.slice().reverse();
+      const th3 = '<tr><th>수심</th>' + cols.map(l => `<th>${l}</th>`).join('') + '</tr>';
+      let r3 = '';
+      NX_DEPTHS.forEach(d => {
+        const pgs = NX_TABLE1[d];
+        const ndl = pgs[pgs.length - 1];
+        let tds = `<th>${d}m</th>`;
+        cols.forEach(l => {
+          const idx = PG_LETTERS.indexOf(l);
+          if (idx < pgs.length) {
+            const rnt = pgs[idx];
+            const andl = ndl - rnt;
+            tds += `<td><div class="nx-t3-rnt">${rnt}</div><div class="nx-t3-andl">${andl > 0 ? andl : '–'}</div></td>`;
+          } else {
+            tds += '<td class="blank">·</td>';
+          }
+        });
+        r3 += `<tr>${tds}</tr>`;
+      });
+      document.getElementById('nxTable3Wrap').innerHTML = `<table class="nx-table"><thead>${th3}</thead><tbody>${r3}</tbody></table>`;
+    }
+
+    function nxInit() {
+      nxBuildTables();
+      const inputEl = document.getElementById('nxO2Input');
+      if (inputEl) inputEl.addEventListener('change', function () { nxOnO2Blur(this.value); });
+      nxRenderAll();
+    }
+
     window.onload = function() {
       initDate();
       updateBadgeCount();
       setEditNotice(null);
       calculateAll();
+      nxInit();
     };
   </script>
 </body>
