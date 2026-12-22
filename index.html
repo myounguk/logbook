@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>스쿠버홀릭 다이빙 로그북</title>
-  <link rel="manifest" href="manifest.json?v=2.3">
+  <link rel="manifest" href="manifest.json?v=2.4">
   <meta name="theme-color" content="#0d3b66">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="다이빙로그">
-  <link rel="apple-touch-icon" href="icon.png?v=2.3">
+  <link rel="apple-touch-icon" href="icon.png?v=2.4">
   
   <style>
     *, *:before, *:after { box-sizing: border-box; }
@@ -859,6 +859,73 @@
     .nx-t3-rnt { color: #0d3b66; font-weight: 800; line-height: 1.1; }
     .nx-t3-andl { color: #166534; font-weight: 800; line-height: 1.1; border-top: 1px dotted #cbd5e1; margin-top: 1px; padding-top: 1px; }
     .nx-footnote { text-align: center; font-size: 0.62rem; color: #94a3b8; margin: 14px 0 4px 0; line-height: 1.5; word-break: keep-all; }
+    /* ===== 회차별 상세 정보 접기/펼치기 토글 (v2.4) ===== */
+    /* 상세 정보가 접힌 상태에서 1·2회차가 한 화면에 들어오도록 작성 화면 여백만 살짝 압축 */
+    #viewForm .card { padding: 12px; margin-bottom: 10px; }
+    #viewForm .card-title { margin-bottom: 8px; }
+    #viewForm .dual-inputs { margin-bottom: 6px; }
+    #viewForm .form-group { margin-bottom: 6px; }
+    #viewForm .calc-results { margin-top: 6px; padding: 7px 4px; }
+    .dive-details-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.2px solid #cfe5f3;
+      background: #f4f9fd;
+      color: #0d3b66;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: clamp(0.74rem, 2.9vw, 0.82rem);
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      letter-spacing: -0.4px;
+      text-align: left;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dive-details-toggle:active { background: #e6f4fb; }
+    .dive-details-toggle.open { background: #e6f4fb; border-color: #91d5ff; }
+    .ddt-left { display: inline-flex; align-items: center; gap: 4px; min-width: 0; flex-shrink: 0; }
+    .ddt-icon { font-size: 0.86rem; line-height: 1; }
+    .ddt-caret { color: #0077b6; font-size: 0.82rem; line-height: 1; }
+    .ddt-hint {
+      font-size: clamp(0.58rem, 2.2vw, 0.66rem);
+      font-weight: 700;
+      color: #6b8ba4;
+      letter-spacing: -0.4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .ddt-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: clamp(0.58rem, 2.2vw, 0.66rem);
+      font-weight: 800;
+      color: #0c5460;
+      background: #d1ecf1;
+      border: 1px solid #7dd3fc;
+      border-radius: 999px;
+      padding: 2px 8px;
+      letter-spacing: -0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 58%;
+      flex-shrink: 1;
+      min-width: 0;
+    }
+    .dive-details-body { display: none; }
+    .dive-details-body.open { display: block; animation: diveDetailsIn 0.2s ease-out; }
+    @keyframes diveDetailsIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
@@ -937,35 +1004,49 @@
 
       <div id="d1_alert" class="alert-box"></div>
 
-      <!-- 환경 / 장비 기록 (1회차) -->
-      <div class="dual-inputs" style="margin-top:8px;">
-        <div class="form-group">
-          <div class="label-row"><label>수온 (°C)</label></div>
-          <input type="number" id="d1_temp" step="0.1" inputmode="decimal" placeholder="예: 24.5">
-        </div>
-        <div class="form-group">
-          <div class="label-row"><label>시야 (m)</label></div>
-          <input type="number" id="d1_vis" step="1" inputmode="numeric" placeholder="예: 15">
-        </div>
-      </div>
-      <div class="dual-inputs">
-        <div class="form-group">
-          <div class="label-row"><label>시작 잔압(bar)</label></div>
-          <input type="number" id="d1_pstart" step="10" inputmode="numeric" placeholder="예: 200">
-        </div>
-        <div class="form-group">
-          <div class="label-row"><label>종료 잔압(bar)</label></div>
-          <input type="number" id="d1_pend" step="10" inputmode="numeric" placeholder="예: 60">
-        </div>
-      </div>
+      <!-- 상세 정보 접기/펼치기 토글 (v2.4) -->
+      <button type="button" class="dive-details-toggle" id="d1_details_toggle" aria-expanded="false" aria-controls="d1_details_body" onclick="toggleDiveDetails(1)">
+        <span class="ddt-left">
+          <span class="ddt-icon" aria-hidden="true">📝</span>
+          <span class="ddt-label" id="d1_details_label">상세 정보 펼치기</span>
+          <span class="ddt-caret" id="d1_details_caret" aria-hidden="true">▾</span>
+        </span>
+        <span class="ddt-hint" id="d1_details_hint">수온·시야·잔압·생물·메모</span>
+        <span class="ddt-badge" id="d1_details_badge" style="display:none;"></span>
+      </button>
 
-      <!-- Marine Life Section Dive 1 -->
-      <div class="fish-btn-row">
-        <label style="margin:0;">🐠 관찰 생물 (PictoLife)</label>
-        <button type="button" class="btn-fish-modal" onclick="openFishModal(1)">+ 도감 선택</button>
+      <!-- 상세 입력 영역 (기본 접힘) -->
+      <div class="dive-details-body" id="d1_details_body">
+        <!-- 환경 / 장비 기록 (1회차) -->
+        <div class="dual-inputs" style="margin-top:8px;">
+          <div class="form-group">
+            <div class="label-row"><label>수온 (°C)</label></div>
+            <input type="number" id="d1_temp" step="0.1" inputmode="decimal" placeholder="예: 24.5" oninput="updateDiveDetailsBadge(1)">
+          </div>
+          <div class="form-group">
+            <div class="label-row"><label>시야 (m)</label></div>
+            <input type="number" id="d1_vis" step="1" inputmode="numeric" placeholder="예: 15" oninput="updateDiveDetailsBadge(1)">
+          </div>
+        </div>
+        <div class="dual-inputs">
+          <div class="form-group">
+            <div class="label-row"><label>시작 잔압(bar)</label></div>
+            <input type="number" id="d1_pstart" step="10" inputmode="numeric" placeholder="예: 200" oninput="updateDiveDetailsBadge(1)">
+          </div>
+          <div class="form-group">
+            <div class="label-row"><label>종료 잔압(bar)</label></div>
+            <input type="number" id="d1_pend" step="10" inputmode="numeric" placeholder="예: 60" oninput="updateDiveDetailsBadge(1)">
+          </div>
+        </div>
+
+        <!-- Marine Life Section Dive 1 -->
+        <div class="fish-btn-row">
+          <label style="margin:0;">🐠 관찰 생물 (PictoLife)</label>
+          <button type="button" class="btn-fish-modal" onclick="openFishModal(1)">+ 도감 선택</button>
+        </div>
+        <div id="d1_fish_tags" class="fish-tags-container"></div>
+        <input type="text" id="d1_memo" style="margin-top:6px; font-size:0.82rem;" placeholder="1회차 메모 (수온, 웨이트, 조류 등)" oninput="updateDiveDetailsBadge(1)">
       </div>
-      <div id="d1_fish_tags" class="fish-tags-container"></div>
-      <input type="text" id="d1_memo" style="margin-top:6px; font-size:0.82rem;" placeholder="1회차 메모 (수온, 웨이트, 조류 등)">
     </div>
 
     <!-- Dive 2 -->
@@ -1001,35 +1082,49 @@
 
       <div id="d2_alert" class="alert-box"></div>
 
-      <!-- 환경 / 장비 기록 (2회차) -->
-      <div class="dual-inputs" style="margin-top:8px;">
-        <div class="form-group">
-          <div class="label-row"><label>수온 (°C)</label></div>
-          <input type="number" id="d2_temp" step="0.1" inputmode="decimal" placeholder="예: 24.5">
-        </div>
-        <div class="form-group">
-          <div class="label-row"><label>시야 (m)</label></div>
-          <input type="number" id="d2_vis" step="1" inputmode="numeric" placeholder="예: 15">
-        </div>
-      </div>
-      <div class="dual-inputs">
-        <div class="form-group">
-          <div class="label-row"><label>시작 잔압(bar)</label></div>
-          <input type="number" id="d2_pstart" step="10" inputmode="numeric" placeholder="예: 200">
-        </div>
-        <div class="form-group">
-          <div class="label-row"><label>종료 잔압(bar)</label></div>
-          <input type="number" id="d2_pend" step="10" inputmode="numeric" placeholder="예: 60">
-        </div>
-      </div>
+      <!-- 상세 정보 접기/펼치기 토글 (v2.4) -->
+      <button type="button" class="dive-details-toggle" id="d2_details_toggle" aria-expanded="false" aria-controls="d2_details_body" onclick="toggleDiveDetails(2)">
+        <span class="ddt-left">
+          <span class="ddt-icon" aria-hidden="true">📝</span>
+          <span class="ddt-label" id="d2_details_label">상세 정보 펼치기</span>
+          <span class="ddt-caret" id="d2_details_caret" aria-hidden="true">▾</span>
+        </span>
+        <span class="ddt-hint" id="d2_details_hint">수온·시야·잔압·생물·메모</span>
+        <span class="ddt-badge" id="d2_details_badge" style="display:none;"></span>
+      </button>
 
-      <!-- Marine Life Section Dive 2 -->
-      <div class="fish-btn-row">
-        <label style="margin:0;">🐠 관찰 생물 (PictoLife)</label>
-        <button type="button" class="btn-fish-modal" onclick="openFishModal(2)">+ 도감 선택</button>
+      <!-- 상세 입력 영역 (기본 접힘) -->
+      <div class="dive-details-body" id="d2_details_body">
+        <!-- 환경 / 장비 기록 (2회차) -->
+        <div class="dual-inputs" style="margin-top:8px;">
+          <div class="form-group">
+            <div class="label-row"><label>수온 (°C)</label></div>
+            <input type="number" id="d2_temp" step="0.1" inputmode="decimal" placeholder="예: 24.5" oninput="updateDiveDetailsBadge(2)">
+          </div>
+          <div class="form-group">
+            <div class="label-row"><label>시야 (m)</label></div>
+            <input type="number" id="d2_vis" step="1" inputmode="numeric" placeholder="예: 15" oninput="updateDiveDetailsBadge(2)">
+          </div>
+        </div>
+        <div class="dual-inputs">
+          <div class="form-group">
+            <div class="label-row"><label>시작 잔압(bar)</label></div>
+            <input type="number" id="d2_pstart" step="10" inputmode="numeric" placeholder="예: 200" oninput="updateDiveDetailsBadge(2)">
+          </div>
+          <div class="form-group">
+            <div class="label-row"><label>종료 잔압(bar)</label></div>
+            <input type="number" id="d2_pend" step="10" inputmode="numeric" placeholder="예: 60" oninput="updateDiveDetailsBadge(2)">
+          </div>
+        </div>
+
+        <!-- Marine Life Section Dive 2 -->
+        <div class="fish-btn-row">
+          <label style="margin:0;">🐠 관찰 생물 (PictoLife)</label>
+          <button type="button" class="btn-fish-modal" onclick="openFishModal(2)">+ 도감 선택</button>
+        </div>
+        <div id="d2_fish_tags" class="fish-tags-container"></div>
+        <input type="text" id="d2_memo" style="margin-top:6px; font-size:0.82rem;" placeholder="2회차 메모" oninput="updateDiveDetailsBadge(2)">
       </div>
-      <div id="d2_fish_tags" class="fish-tags-container"></div>
-      <input type="text" id="d2_memo" style="margin-top:6px; font-size:0.82rem;" placeholder="2회차 메모">
     </div>
 
     <!-- Dive 3 -->
@@ -1065,35 +1160,49 @@
 
       <div id="d3_alert" class="alert-box"></div>
 
-      <!-- 환경 / 장비 기록 (3회차) -->
-      <div class="dual-inputs" style="margin-top:8px;">
-        <div class="form-group">
-          <div class="label-row"><label>수온 (°C)</label></div>
-          <input type="number" id="d3_temp" step="0.1" inputmode="decimal" placeholder="예: 24.5">
-        </div>
-        <div class="form-group">
-          <div class="label-row"><label>시야 (m)</label></div>
-          <input type="number" id="d3_vis" step="1" inputmode="numeric" placeholder="예: 15">
-        </div>
-      </div>
-      <div class="dual-inputs">
-        <div class="form-group">
-          <div class="label-row"><label>시작 잔압(bar)</label></div>
-          <input type="number" id="d3_pstart" step="10" inputmode="numeric" placeholder="예: 200">
-        </div>
-        <div class="form-group">
-          <div class="label-row"><label>종료 잔압(bar)</label></div>
-          <input type="number" id="d3_pend" step="10" inputmode="numeric" placeholder="예: 60">
-        </div>
-      </div>
+      <!-- 상세 정보 접기/펼치기 토글 (v2.4) -->
+      <button type="button" class="dive-details-toggle" id="d3_details_toggle" aria-expanded="false" aria-controls="d3_details_body" onclick="toggleDiveDetails(3)">
+        <span class="ddt-left">
+          <span class="ddt-icon" aria-hidden="true">📝</span>
+          <span class="ddt-label" id="d3_details_label">상세 정보 펼치기</span>
+          <span class="ddt-caret" id="d3_details_caret" aria-hidden="true">▾</span>
+        </span>
+        <span class="ddt-hint" id="d3_details_hint">수온·시야·잔압·생물·메모</span>
+        <span class="ddt-badge" id="d3_details_badge" style="display:none;"></span>
+      </button>
 
-      <!-- Marine Life Section Dive 3 -->
-      <div class="fish-btn-row">
-        <label style="margin:0;">🐠 관찰 생물 (PictoLife)</label>
-        <button type="button" class="btn-fish-modal" onclick="openFishModal(3)">+ 도감 선택</button>
+      <!-- 상세 입력 영역 (기본 접힘) -->
+      <div class="dive-details-body" id="d3_details_body">
+        <!-- 환경 / 장비 기록 (3회차) -->
+        <div class="dual-inputs" style="margin-top:8px;">
+          <div class="form-group">
+            <div class="label-row"><label>수온 (°C)</label></div>
+            <input type="number" id="d3_temp" step="0.1" inputmode="decimal" placeholder="예: 24.5" oninput="updateDiveDetailsBadge(3)">
+          </div>
+          <div class="form-group">
+            <div class="label-row"><label>시야 (m)</label></div>
+            <input type="number" id="d3_vis" step="1" inputmode="numeric" placeholder="예: 15" oninput="updateDiveDetailsBadge(3)">
+          </div>
+        </div>
+        <div class="dual-inputs">
+          <div class="form-group">
+            <div class="label-row"><label>시작 잔압(bar)</label></div>
+            <input type="number" id="d3_pstart" step="10" inputmode="numeric" placeholder="예: 200" oninput="updateDiveDetailsBadge(3)">
+          </div>
+          <div class="form-group">
+            <div class="label-row"><label>종료 잔압(bar)</label></div>
+            <input type="number" id="d3_pend" step="10" inputmode="numeric" placeholder="예: 60" oninput="updateDiveDetailsBadge(3)">
+          </div>
+        </div>
+
+        <!-- Marine Life Section Dive 3 -->
+        <div class="fish-btn-row">
+          <label style="margin:0;">🐠 관찰 생물 (PictoLife)</label>
+          <button type="button" class="btn-fish-modal" onclick="openFishModal(3)">+ 도감 선택</button>
+        </div>
+        <div id="d3_fish_tags" class="fish-tags-container"></div>
+        <input type="text" id="d3_memo" style="margin-top:6px; font-size:0.82rem;" placeholder="3회차 메모" oninput="updateDiveDetailsBadge(3)">
       </div>
-      <div id="d3_fish_tags" class="fish-tags-container"></div>
-      <input type="text" id="d3_memo" style="margin-top:6px; font-size:0.82rem;" placeholder="3회차 메모">
     </div>
 
     <!-- Actions -->
@@ -1304,7 +1413,7 @@
     </div>
 
     <div class="nx-footnote">
-      v2.3 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD 공식: MOD = (PO₂ × 10 ÷ O₂비율) − 10<br>
+      v2.4 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD 공식: MOD = (PO₂ × 10 ÷ O₂비율) − 10<br>
       교육·참고용이며 실제 다이빙 계획은 반드시 산소 분석기 측정값과 다이브 컴퓨터를 기준으로 하세요.
     </div>
   </div>
@@ -1730,6 +1839,7 @@
     function applyFishSelection() {
       diveFishRecords[currentModalDive] = Object.values(tempModalSelections);
       renderFishBadges(currentModalDive);
+      updateDiveDetailsBadge(currentModalDive);
       closeFishModal();
     }
 
@@ -1752,7 +1862,74 @@
     function removeFish(diveNum, index) {
       diveFishRecords[diveNum].splice(index, 1);
       renderFishBadges(diveNum);
+      updateDiveDetailsBadge(diveNum);
     }
+
+    // --- 2-b. 회차별 상세 정보(수온·시야·잔압·생물·메모) 접기/펼치기 (v2.4) ---
+    const diveDetailsOpen = { 1: false, 2: false, 3: false };
+
+    // 상세 입력값 요약 (값이 있는 항목만)
+    function diveDetailsSummary(n) {
+      const parts = [];
+      const temp = inputVal(`d${n}_temp`);
+      const vis = inputVal(`d${n}_vis`);
+      const ps = inputVal(`d${n}_pstart`);
+      const pe = inputVal(`d${n}_pend`);
+      const fishCount = (diveFishRecords[n] || []).length;
+      const memo = inputVal(`d${n}_memo`);
+      if (temp !== '') parts.push(`수온 ${temp}°C`);
+      if (vis !== '') parts.push(`시야 ${vis}m`);
+      if (ps !== '' || pe !== '') parts.push(`잔압 ${ps || '-'}→${pe || '-'}`);
+      if (fishCount > 0) parts.push(`생물 ${fishCount}`);
+      if (memo !== '') parts.push('메모');
+      return parts;
+    }
+
+    // 저장된 로그 객체에 상세 입력값이 있는지
+    function diveHasDetails(d) {
+      if (!d) return false;
+      const has = v => v !== undefined && v !== null && String(v).trim() !== '';
+      return has(d.temp) || has(d.vis) || has(d.pstart) || has(d.pend) || has(d.memo) || (Array.isArray(d.fish) && d.fish.length > 0);
+    }
+
+    function updateDiveDetailsBadge(n) {
+      const badge = document.getElementById(`d${n}_details_badge`);
+      const hint = document.getElementById(`d${n}_details_hint`);
+      if (!badge) return;
+      const parts = diveDetailsSummary(n);
+      if (parts.length > 0) {
+        badge.textContent = parts[0] + (parts.length > 1 ? ` 외 ${parts.length - 1}` : '');
+        badge.title = parts.join(' · ');
+        badge.style.display = 'inline-flex';
+      } else {
+        badge.textContent = '';
+        badge.removeAttribute('title');
+        badge.style.display = 'none';
+      }
+      if (hint) hint.style.display = (parts.length === 0 && !diveDetailsOpen[n]) ? 'inline' : 'none';
+    }
+
+    function refreshAllDiveDetailBadges() {
+      [1, 2, 3].forEach(n => updateDiveDetailsBadge(n));
+    }
+
+    function setDiveDetailsOpen(n, open) {
+      diveDetailsOpen[n] = !!open;
+      const body = document.getElementById(`d${n}_details_body`);
+      const btn = document.getElementById(`d${n}_details_toggle`);
+      const label = document.getElementById(`d${n}_details_label`);
+      const caret = document.getElementById(`d${n}_details_caret`);
+      if (body) body.classList.toggle('open', diveDetailsOpen[n]);
+      if (btn) {
+        btn.classList.toggle('open', diveDetailsOpen[n]);
+        btn.setAttribute('aria-expanded', diveDetailsOpen[n] ? 'true' : 'false');
+      }
+      if (label) label.textContent = diveDetailsOpen[n] ? '상세 정보 접기' : '상세 정보 펼치기';
+      if (caret) caret.textContent = diveDetailsOpen[n] ? '▴' : '▾';
+      updateDiveDetailsBadge(n);
+    }
+
+    function toggleDiveDetails(n) { setDiveDetailsOpen(n, !diveDetailsOpen[n]); }
 
     // --- 3. Dive Profile Calculations ---
     function numVal(id) {
@@ -2224,6 +2401,12 @@
         renderFishBadges(i);
       });
 
+      // 상세 입력값이 있는 회차는 자동으로 펼치고, 없는 회차는 접는다 (v2.4)
+      [1, 2, 3].forEach(i => {
+        const d = l[`d${i}`] || {};
+        setDiveDetailsOpen(i, diveHasDetails(d));
+      });
+
       calculateAll();
       setEditNotice(l);
       switchView('write');
@@ -2412,6 +2595,7 @@
         renderFishBadges(2);
         renderFishBadges(3);
         resetFishTabs();
+        [1, 2, 3].forEach(n => setDiveDetailsOpen(n, false));
         calculateAll();
         initDate();
       }
@@ -2884,6 +3068,7 @@
       initDate();
       updateBadgeCount();
       setEditNotice(null);
+      refreshAllDiveDetailBadges();
       calculateAll();
       nxInit();
     };
