@@ -4,15 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>스쿠버홀릭 다이빙 로그북</title>
-  <link rel="manifest" href="manifest.json?v=2.2">
+  <link rel="manifest" href="manifest.json?v=2.3">
   <meta name="theme-color" content="#0d3b66">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="다이빙로그">
-  <link rel="apple-touch-icon" href="icon.png?v=2.2">
+  <link rel="apple-touch-icon" href="icon.png?v=2.3">
   
   <style>
     *, *:before, *:after { box-sizing: border-box; }
+
+    :root {
+      /* 실측 헤더 높이(JS가 갱신). 아래 값은 JS 실행 전 기본값 */
+      --top-bar-h: 67px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
     
     /* Prevent Android Chrome / Samsung Internet from forcing font magnification */
     html, body {
@@ -37,9 +44,6 @@
       align-items: center;
       justify-content: space-between;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-      position: sticky;
-      top: 0;
-      z-index: 200;
       white-space: nowrap;
     }
     #installBanner button {
@@ -63,17 +67,27 @@
       border-bottom: 1px solid #bbdefb;
     }
 
+    /* 상단 고정 래퍼: 아이폰 상태바(노치·다이내믹 아일랜드) 영역까지 파란 배경으로 덮고,
+       그 안의 .header가 safe-area 아래에 항상 고정되도록 한다. */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding-top: constant(safe-area-inset-top);
+      padding-top: env(safe-area-inset-top, 0px);
+      background: linear-gradient(135deg, #0d3b66, #0077b6);
+    }
     .header {
       background: linear-gradient(135deg, #0d3b66, #0077b6);
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       gap: 12px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: relative;
     }
     .header img {
       width: 42px;
@@ -95,7 +109,9 @@
       max-width: 500px;
       margin: 0 auto;
       padding: 12px;
-      padding-bottom: 80px;
+      /* 고정된 상단 헤더(상태바 safe-area 포함) 높이만큼 본문을 아래로 밀어 첫 카드가 가려지지 않게 한다 */
+      padding-top: calc(var(--top-bar-h, 67px) + 12px);
+      padding-bottom: calc(80px + var(--safe-bottom));
       width: 100%;
     }
 
@@ -105,7 +121,8 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 56px;
+      height: calc(56px + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
       background: #ffffff;
       border-top: 1px solid #dce4ec;
       display: flex;
@@ -846,6 +863,8 @@
 </head>
 <body>
 
+  <!-- 상단 고정 영역: 배너 + 헤더 (스크롤해도 항상 최상단에 유지) -->
+  <div class="top-bar" id="topBar">
   <!-- Auto App Install Banner for Android -->
   <div id="installBanner">
     <span>📲 홈 화면에 바로가기 앱으로 설치</span>
@@ -856,12 +875,13 @@
     💡 하단 <b>[공유(↑)]</b> 버튼 ➔ <b>[홈 화면에 추가]</b>를 누르면 정식 앱으로 실행됩니다!
   </div>
 
-  <div class="header">
+  <div class="header" id="appHeader">
     <img src="icon.png" alt="Scubaholic Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3144/3144456.png'">
     <div>
       <h1>스쿠버홀릭 다이빙 로그북</h1>
       <div style="font-size: 0.7rem; opacity: 0.9; white-space:nowrap;">PADI RDP · EANx32 나이트록스 · 도감</div>
     </div>
+  </div>
   </div>
 
   <!-- VIEW 1: Form View (새 로그 작성) -->
@@ -1284,7 +1304,7 @@
     </div>
 
     <div class="nx-footnote">
-      v2.2 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD 공식: MOD = (PO₂ × 10 ÷ O₂비율) − 10<br>
+      v2.3 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD 공식: MOD = (PO₂ × 10 ÷ O₂비율) − 10<br>
       교육·참고용이며 실제 다이빙 계획은 반드시 산소 분석기 측정값과 다이브 컴퓨터를 기준으로 하세요.
     </div>
   </div>
@@ -1415,6 +1435,23 @@
       document.getElementById('iosGuideBanner').style.display = 'block';
     }
 
+    // --- 고정 상단 헤더 높이 실측 (배너 표시/회전/노치 크기 변화에 자동 대응) ---
+    function updateTopBarHeight() {
+      const bar = document.getElementById('topBar');
+      if (!bar) return;
+      const h = bar.getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--top-bar-h', Math.max(0, Math.round(h)) + 'px');
+    }
+    updateTopBarHeight();
+    window.addEventListener('resize', updateTopBarHeight);
+    window.addEventListener('orientationchange', () => setTimeout(updateTopBarHeight, 250));
+    window.addEventListener('load', updateTopBarHeight);
+    if (window.ResizeObserver) {
+      try {
+        new ResizeObserver(updateTopBarHeight).observe(document.getElementById('topBar'));
+      } catch (e) {}
+    }
+
     // --- View Navigation (Tabs: 로그 작성 / 내 로그 목록 / 나이트록스) ---
     function switchView(viewName) {
       const views = { write: 'viewForm', history: 'viewHistory', nitrox: 'viewNitrox' };
@@ -1428,6 +1465,7 @@
       if (viewName === 'history') renderHistoryList();
       if (viewName === 'nitrox' && typeof nxRenderAll === 'function') nxRenderAll();
       try { window.scrollTo(0, 0); } catch (e) {}
+      updateTopBarHeight();
     }
 
     // --- Location Selector Helpers ---
