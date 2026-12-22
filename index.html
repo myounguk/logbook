@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>스쿠버홀릭 다이빙 로그북</title>
-  <link rel="manifest" href="manifest.json?v=2.4">
+  <link rel="manifest" href="manifest.json?v=2.5">
   <meta name="theme-color" content="#0d3b66">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="다이빙로그">
-  <link rel="apple-touch-icon" href="icon.png?v=2.4">
+  <link rel="apple-touch-icon" href="icon.png?v=2.5">
   
   <style>
     *, *:before, *:after { box-sizing: border-box; }
@@ -1413,7 +1413,7 @@
     </div>
 
     <div class="nx-footnote">
-      v2.4 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD 공식: MOD = (PO₂ × 10 ÷ O₂비율) − 10<br>
+      v2.5 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD 공식: MOD = (PO₂ × 10 ÷ O₂비율) − 10<br>
       교육·참고용이며 실제 다이빙 계획은 반드시 산소 분석기 측정값과 다이브 컴퓨터를 기준으로 하세요.
     </div>
   </div>
@@ -3072,6 +3072,15 @@
       calculateAll();
       nxInit();
     };
+  </script>
+
+  <!-- 서비스워커 등록 (v2.5): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js?v=2.5', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
+      });
+    }
   </script>
 </body>
 </html>
