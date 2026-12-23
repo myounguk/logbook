@@ -3381,7 +3381,9 @@
 
       if (!s4.ready) {
         setTxt('nxD3NewPg', '-'); setTxt('nxD3NewPgSub', '-');
-        if (s3.reason === 'prohibited1') {
+        if (!s3.blocked) {
+          note.innerText = '2차 후 수면 휴식 시간(시·분)을 입력하면 3차 시작 압력군이 표시됩니다.';
+        } else if (s3.reason === 'prohibited1') {
           alertBox.className = 'alert-box alert-danger';
           alertBox.innerHTML = '⛔ 1차 다이빙이 무감압 한계(NDL)를 초과해 반복 다이빙이 금지됩니다. 3차 다이빙을 계획할 수 없습니다.';
           alertBox.style.display = 'block';
