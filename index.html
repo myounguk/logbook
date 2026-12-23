@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>스쿠버홀릭 다이빙 로그북</title>
-  <link rel="manifest" href="manifest.json?v=2.5">
+  <link rel="manifest" href="manifest.json?v=2.6">
   <meta name="theme-color" content="#0d3b66">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="다이빙로그">
-  <link rel="apple-touch-icon" href="icon.png?v=2.5">
+  <link rel="apple-touch-icon" href="icon.png?v=2.6">
   
   <style>
     *, *:before, *:after { box-sizing: border-box; }
@@ -671,6 +671,121 @@
       word-break: keep-all;
     }
     .nx-banner b { display: block; color: #b45309; font-size: 0.86rem; margin-bottom: 2px; }
+    /* ===== 📘 PADI 나이트록스 핵심 요약 카드 (v2.6) ===== */
+    details.nx-sum {
+      margin-bottom: 12px;
+      border: 1.5px solid #91d5ff;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(13,59,102,0.08);
+      overflow: hidden;
+    }
+    details.nx-sum > summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 14px;
+      cursor: pointer;
+      list-style: none;
+      background: linear-gradient(135deg, #eaf6ff 0%, #ffffff 75%);
+    }
+    details.nx-sum > summary::-webkit-details-marker { display: none; }
+    details.nx-sum > summary::after {
+      content: "▾";
+      margin-left: auto;
+      flex-shrink: 0;
+      color: #0077b6;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    details.nx-sum[open] > summary::after { content: "▴"; }
+    details.nx-sum[open] > summary { border-bottom: 1px solid #d6ebfa; }
+    .nx-sum-badge { font-size: 1.25rem; line-height: 1; flex-shrink: 0; }
+    .nx-sum-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .nx-sum-main { font-size: clamp(0.92rem, 3.6vw, 1.02rem); font-weight: 800; color: #0d3b66; letter-spacing: -0.3px; line-height: 1.25; word-break: keep-all; }
+    .nx-sum-sub { font-size: 0.7rem; font-weight: 800; color: #0077b6; }
+    .nx-sum-body { padding: 12px; background: #f8fbfe; }
+    .nx-sum-item {
+      background: #fff;
+      border: 1px solid #d6ebfa;
+      border-left: 4px solid #0077b6;
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .nx-sum-item:last-child { margin-bottom: 0; }
+    .nx-sum-h {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: clamp(0.88rem, 3.4vw, 0.96rem);
+      font-weight: 800;
+      color: #0d3b66;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .nx-sum-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #0077b6;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .nx-sum-p { margin: 0 0 8px 0; font-size: 0.86rem; font-weight: 600; color: #1e293b; line-height: 1.55; word-break: keep-all; }
+    .nx-sum-p b { color: #0d3b66; }
+    .nx-sum-bad, .nx-sum-good {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .nx-sum-bad { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; margin-bottom: 6px; }
+    .nx-sum-good { background: #e6f7ff; color: #0d3b66; border: 1px solid #91d5ff; }
+    .nx-sum-good b { color: #0050b3; }
+    .nx-sum-mark { flex-shrink: 0; line-height: 1.45; }
+    .nx-sum-small { font-size: 0.72rem; font-weight: 700; color: #557a95; margin-top: 6px; }
+    .nx-sum-limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+    .nx-sum-limit { border-radius: 9px; padding: 7px 6px; text-align: center; border: 1px solid #91d5ff; background: #e6f7ff; }
+    .nx-sum-limit-emerg { border-color: #fcd34d; background: #fffbeb; }
+    .nx-sum-limit-k { display: block; font-size: 0.68rem; font-weight: 800; color: #557a95; margin-bottom: 1px; white-space: nowrap; }
+    .nx-sum-limit-emerg .nx-sum-limit-k { color: #92400e; }
+    .nx-sum-limit-v { display: block; font-size: clamp(0.88rem, 3.4vw, 0.98rem); font-weight: 800; color: #0050b3; white-space: nowrap; }
+    .nx-sum-limit-emerg .nx-sum-limit-v { color: #b45309; }
+    .nx-sum-modcap { font-size: 0.72rem; font-weight: 800; color: #0d3b66; margin: 2px 0 4px 0; }
+    .nx-sum-modrow { display: flex; align-items: baseline; gap: 6px; padding: 6px 8px; border-radius: 8px; background: #f1f9ff; margin-bottom: 5px; white-space: nowrap; }
+    .nx-sum-modx { font-size: 0.82rem; font-weight: 800; color: #0d3b66; }
+    .nx-sum-modarrow { color: #64748b; font-weight: 700; font-size: 0.8rem; }
+    .nx-sum-modval { font-size: 1.08rem; font-weight: 800; color: #0077b6; line-height: 1.1; }
+    .nx-sum-modval small { font-size: 0.72rem; font-weight: 700; margin-left: 1px; }
+    .nx-sum-modnote { margin-left: auto; font-size: 0.66rem; font-weight: 700; color: #557a95; }
+    .nx-sum-symptom { font-size: 0.82rem; font-weight: 600; color: #1e293b; line-height: 1.5; word-break: keep-all; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 7px 9px; }
+    .nx-sum-symptom b { display: block; color: #b45309; font-size: 0.8rem; margin-bottom: 1px; }
+    .nx-sum-dangerline { margin-top: 6px; font-size: 0.82rem; font-weight: 800; color: #b91c1c; word-break: keep-all; }
+    .nx-sum-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .nx-sum-steps li { display: flex; align-items: flex-start; gap: 8px; }
+    .nx-sum-step-n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: #e6f4fb; border: 1.5px solid #0077b6; color: #0077b6; font-size: 0.72rem; font-weight: 800; margin-top: 1px; }
+    .nx-sum-step-t { font-size: 0.84rem; color: #334155; line-height: 1.45; word-break: keep-all; }
+    .nx-sum-step-t b { display: block; color: #0d3b66; font-size: 0.88rem; }
+    .nx-sum-myth { border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; background: #fbfdff; }
+    .nx-sum-myth:last-child { margin-bottom: 0; }
+    .nx-sum-q { font-size: 0.82rem; font-weight: 800; color: #475569; margin-bottom: 2px; }
+    .nx-sum-a { font-size: 0.84rem; font-weight: 600; color: #1e293b; line-height: 1.45; word-break: keep-all; }
+    .nx-sum-a b { color: #0d3b66; }
+    .nx-sum-caution { margin: 10px 2px 0 2px; font-size: 0.72rem; font-weight: 600; color: #557a95; line-height: 1.5; word-break: keep-all; }
+    .nx-sum-caution b { color: #0d3b66; }
     .nx-presets {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1263,6 +1378,99 @@
       실제 다이빙에서는 반드시 산소 분석기로 기체를 직접 측정하고, 다이브 컴퓨터 기준을 따르세요.
     </div>
 
+    <!-- 📘 PADI 나이트록스 핵심 요약 (v2.6 · 기본 접힘) -->
+    <details class="nx-sum" id="nxSummary">
+      <summary>
+        <span class="nx-sum-badge" aria-hidden="true">📘</span>
+        <span class="nx-sum-title">
+          <span class="nx-sum-main">PADI 나이트록스 핵심 요약</span>
+          <span class="nx-sum-sub">브리핑·복습용</span>
+        </span>
+      </summary>
+      <div class="nx-sum-body">
+
+        <!-- ① 한 줄 핵심 원리 -->
+        <section class="nx-sum-item">
+          <div class="nx-sum-h"><span class="nx-sum-num">1</span>한 줄 핵심 원리</div>
+          <p class="nx-sum-p">공기(O₂ 21%)보다 <b>산소 비율을 높이고 질소를 줄인 기체</b>입니다.</p>
+          <div class="nx-sum-bad"><span class="nx-sum-mark">❌</span><span>깊게 가는 기체</span></div>
+          <div class="nx-sum-good"><span class="nx-sum-mark">✅</span><span><b>무감압 한계(NDL)를 늘려 오래 머무는 기체</b></span></div>
+          <div class="nx-sum-small">최대 산소 비율 O₂ 40% 이하</div>
+        </section>
+
+        <!-- ② 가장 중요한 위험 — 산소 중독 (PO₂ · MOD) -->
+        <section class="nx-sum-item">
+          <div class="nx-sum-h"><span class="nx-sum-num">2</span>가장 중요한 위험 — 산소 중독 (PO₂ · MOD)</div>
+          <div class="nx-sum-limits">
+            <div class="nx-sum-limit">
+              <span class="nx-sum-limit-k">권장 한도</span>
+              <span class="nx-sum-limit-v">PO₂ 1.4 bar</span>
+            </div>
+            <div class="nx-sum-limit nx-sum-limit-emerg">
+              <span class="nx-sum-limit-k">우발적 · 비상 한도</span>
+              <span class="nx-sum-limit-v">PO₂ 1.6 bar</span>
+            </div>
+          </div>
+          <div class="nx-sum-modcap">대표 MOD (PO₂ 1.4 bar 기준 · 1m 단위 내림)</div>
+          <div class="nx-sum-modrow">
+            <span class="nx-sum-modx">EANx 32</span>
+            <span class="nx-sum-modarrow">→</span>
+            <span class="nx-sum-modval">33<small>m</small></span>
+            <span class="nx-sum-modnote">33.75m → 33.7m 내림</span>
+          </div>
+          <div class="nx-sum-modrow" style="margin-bottom:0;">
+            <span class="nx-sum-modx">EANx 36</span>
+            <span class="nx-sum-modarrow">→</span>
+            <span class="nx-sum-modval">28<small>m</small></span>
+            <span class="nx-sum-modnote">28.89m → 28.8m 내림</span>
+          </div>
+          <div class="nx-sum-symptom" style="margin-top:8px;">
+            <b>⚠️ 경고 증상 (Ventid)</b>
+            시야 이상 · 이명 · 메스꺼움 · 근육 경련 · 과민/불안 · 현기증
+          </div>
+          <div class="nx-sum-dangerline">🚨 수중 경련이 오면 익사 위험!</div>
+        </section>
+
+        <!-- ③ 다이빙 전 필수 3단계 -->
+        <section class="nx-sum-item">
+          <div class="nx-sum-h"><span class="nx-sum-num">3</span>다이빙 전 필수 3단계</div>
+          <ol class="nx-sum-steps">
+            <li>
+              <span class="nx-sum-step-n">1</span>
+              <div class="nx-sum-step-t"><b>직접 분석</b>산소 분석기로 탱크마다 실제 O₂% 확인 — 남의 분석값 맹신 금지</div>
+            </li>
+            <li>
+              <span class="nx-sum-step-n">2</span>
+              <div class="nx-sum-step-t"><b>라벨 · 서명</b>O₂%, MOD, 날짜, 분석자(본인) 서명 기재</div>
+            </li>
+            <li>
+              <span class="nx-sum-step-n">3</span>
+              <div class="nx-sum-step-t"><b>컴퓨터 설정</b>다이브 컴퓨터에 실제 O₂% 입력 — 반복 다이빙 전마다 재확인</div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- ④ 자주 하는 오해 TOP 3 -->
+        <section class="nx-sum-item">
+          <div class="nx-sum-h"><span class="nx-sum-num">4</span>자주 하는 오해 TOP 3</div>
+          <div class="nx-sum-myth">
+            <div class="nx-sum-q">“더 깊게 갈 수 있다?”</div>
+            <div class="nx-sum-a">❌ 오히려 산소 중독 때문에 <b>MOD가 얕아집니다</b></div>
+          </div>
+          <div class="nx-sum-myth">
+            <div class="nx-sum-q">“질소 마취가 없다?”</div>
+            <div class="nx-sum-a">❌ 산소도 마취 효과가 있어 <b>공기와 체감상 비슷합니다</b></div>
+          </div>
+          <div class="nx-sum-myth">
+            <div class="nx-sum-q">“모든 장비가 다 똑같다?”</div>
+            <div class="nx-sum-a">❌ <b>O₂ 40% 초과</b>는 산소 전용 세정·장비 필수</div>
+          </div>
+        </section>
+
+        <p class="nx-sum-caution">ℹ️ 교육·브리핑 보조 요약입니다. 실제 다이빙은 <b>자격 범위</b>와 <b>다이브 컴퓨터 · 공식 PADI 매뉴얼</b> 기준으로 계획하세요.</p>
+      </div>
+    </details>
+
     <!-- ① MOD (최대 운영 수심) 계산기 -->
     <div class="card" id="cardMod">
       <div class="card-title"><span>🧮 ① MOD (최대 운영 수심) 계산기</span></div>
@@ -1413,7 +1621,7 @@
     </div>
 
     <div class="nx-footnote">
-      v2.5 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD 공식: MOD = (PO₂ × 10 ÷ O₂비율) − 10<br>
+      v2.6 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD 공식: MOD = (PO₂ × 10 ÷ O₂비율) − 10<br>
       교육·참고용이며 실제 다이빙 계획은 반드시 산소 분석기 측정값과 다이브 컴퓨터를 기준으로 하세요.
     </div>
   </div>
@@ -3074,11 +3282,11 @@
     };
   </script>
 
-  <!-- 서비스워커 등록 (v2.5): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
+  <!-- 서비스워커 등록 (v2.6): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=2.5', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
+        navigator.serviceWorker.register('./sw.js?v=2.6', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
       });
     }
   </script>
