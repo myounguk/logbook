@@ -933,6 +933,7 @@
     .nx-badge-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .nx-badge-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .nx-badge-info { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .nx-badge-long { white-space: normal; align-items: flex-start; border-radius: 10px; line-height: 1.35; word-break: keep-all; max-width: 100%; }
     .nx-time-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: end; }
     .nx-si-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px; align-items: end; }
     .nx-si-colon { font-weight: 800; color: #0d3b66; padding-bottom: 10px; font-size: 0.95rem; }
@@ -3185,7 +3186,7 @@
       }
       const rule1 = nxRepeatRule(s1.pg);
       if (rule1) {
-        badges.innerHTML += `<span class="nx-badge ${rule1.minMin >= 180 ? 'nx-badge-danger' : 'nx-badge-warn'}">🔁 1차 종료 PG ${s1.pg} · 반복 다이빙 특수 규칙: 다음 다이빙 전 최소 ${rule1.label} 수면휴식 (하루 3회 이상 계획 시)</span>`;
+        badges.innerHTML += `<span class="nx-badge nx-badge-long ${rule1.minMin >= 180 ? 'nx-badge-danger' : 'nx-badge-warn'}">🔁 1차 종료 PG ${s1.pg} · 반복 다이빙 특수 규칙: 다음 다이빙 전 최소 ${rule1.label} 수면휴식 (하루 3회 이상 계획 시)</span>`;
       }
       const rndNote = (s1.t !== s1.tableTime) ? `표에 없는 시간은 다음 값으로 올림: ${s1.t}분 → ${s1.tableTime}분 적용. ` : '';
       note.innerText = `${rndNote}${d}m / ${s1.t}분 → 압력군 ${s1.pg} (${d >= 30 ? '30m 이상 다이빙으로 안전정지 필수' : (s1.stop ? 'NDL 3압력군 이내로 안전정지 필수' : 'NDL 여유 있음')}). ✈️ 싱글 다이빙 후 비행: 12시간, 반복·여행 다이빙: 18시간.`;
@@ -3227,7 +3228,7 @@
         pgEl.style.color = '#166534';
         setTxt('nxNewPgSub', '새 다이빙과 동일 (RNT 0)');
         badges.innerHTML += `<span class="nx-badge nx-badge-ok">✅ 잔여 질소 없음</span>`;
-        if (rule1) badges.innerHTML += `<span class="nx-badge nx-badge-ok">✅ 1차 종료 PG ${s2.s1.pg} · 특수 규칙 최소 ${rule1.label} 수면휴식 충족</span>`;
+        if (rule1) badges.innerHTML += `<span class="nx-badge nx-badge-long nx-badge-ok">✅ 1차 종료 PG ${s2.s1.pg} · 특수 규칙 최소 ${rule1.label} 수면휴식 충족</span>`;
         note.innerText = `${s2.s1.pg} → 수면 휴식 ${nxFormatMin(s2.si)} → 잔여 질소가 모두 빠졌습니다(표 기준 ${nxFormatMin(s2.from)} 이상). STEP 3는 새 다이빙 기준으로 계산됩니다.`;
         return;
       }
@@ -3237,9 +3238,9 @@
       note.innerText = `${nxFormatMin(s2.si)} 휴식 → ${s2.s1.pg}에서 ${s2.pg}로 낮아집니다 (표 구간 ${nxFormatMin(s2.from)} ~ ${nxFormatMin(s2.to)}).`;
       if (rule1) {
         if (ruleShort) {
-          badges.innerHTML += `<span class="nx-badge nx-badge-danger">🔁 1차 종료 PG ${s2.s1.pg} · 반복 다이빙 특수 규칙: 다음 다이빙 전 최소 ${rule1.label} 수면휴식 필요</span>`;
+          badges.innerHTML += `<span class="nx-badge nx-badge-long nx-badge-danger">🔁 1차 종료 PG ${s2.s1.pg} · 반복 다이빙 특수 규칙: 다음 다이빙 전 최소 ${rule1.label} 수면휴식 필요</span>`;
         } else {
-          badges.innerHTML += `<span class="nx-badge nx-badge-ok">✅ 1차 종료 PG ${s2.s1.pg} · 특수 규칙 최소 ${rule1.label} 수면휴식 충족</span>`;
+          badges.innerHTML += `<span class="nx-badge nx-badge-long nx-badge-ok">✅ 1차 종료 PG ${s2.s1.pg} · 특수 규칙 최소 ${rule1.label} 수면휴식 충족</span>`;
         }
       }
       if (alerts.length) {
@@ -3343,7 +3344,7 @@
       }
       const rule2 = nxRepeatRule(res.pg);
       if (rule2) {
-        badges.innerHTML += `<span class="nx-badge ${rule2.minMin >= 180 ? 'nx-badge-danger' : 'nx-badge-warn'}">🔁 2차 종료 PG ${res.pg} · 반복 다이빙 특수 규칙: 3차 다이빙 전 최소 ${rule2.label} 수면휴식 (하루 3회 이상 계획 시)</span>`;
+        badges.innerHTML += `<span class="nx-badge nx-badge-long ${rule2.minMin >= 180 ? 'nx-badge-danger' : 'nx-badge-warn'}">🔁 2차 종료 PG ${res.pg} · 반복 다이빙 특수 규칙: 3차 다이빙 전 최소 ${rule2.label} 수면휴식 (하루 3회 이상 계획 시)</span>`;
       }
       note.innerText = `반복 다이빙 후 비행: 18시간 이상 수면 휴식 권장.${stop2 ? ' (30m 이상 또는 NDL 3압력군 이내 → 안전정지 필수)' : ''} 3차까지 계획하려면 아래 '🔁 3차 반복 다이빙 이어가기'를 펼쳐 STEP 4·5를 이어가세요.`;
     }
@@ -3416,7 +3417,7 @@
         pgEl.style.color = '#166534';
         setTxt('nxD3NewPgSub', '새 다이빙과 동일 (RNT 0)');
         badges.innerHTML += `<span class="nx-badge nx-badge-ok">✅ 잔여 질소 없음</span>`;
-        if (rule2) badges.innerHTML += `<span class="nx-badge nx-badge-ok">✅ 2차 종료 PG ${s3.endPg} · 특수 규칙 최소 ${rule2.label} 수면휴식 충족</span>`;
+        if (rule2) badges.innerHTML += `<span class="nx-badge nx-badge-long nx-badge-ok">✅ 2차 종료 PG ${s3.endPg} · 특수 규칙 최소 ${rule2.label} 수면휴식 충족</span>`;
         note.innerText = `${s3.endPg} → 수면 휴식 ${nxFormatMin(s4.si)} → 잔여 질소가 모두 빠졌습니다(표 기준 ${nxFormatMin(s4.from)} 이상). STEP 5는 새 다이빙 기준으로 계산됩니다.`;
         return;
       }
@@ -3426,9 +3427,9 @@
       note.innerText = `${nxFormatMin(s4.si)} 휴식 → ${s3.endPg}에서 ${s4.pg}로 낮아집니다 (표 구간 ${nxFormatMin(s4.from)} ~ ${nxFormatMin(s4.to)}).`;
       if (rule2) {
         if (ruleShort) {
-          badges.innerHTML += `<span class="nx-badge nx-badge-danger">🔁 2차 종료 PG ${s3.endPg} · 반복 다이빙 특수 규칙: 3차 다이빙 전 최소 ${rule2.label} 수면휴식 필요</span>`;
+          badges.innerHTML += `<span class="nx-badge nx-badge-long nx-badge-danger">🔁 2차 종료 PG ${s3.endPg} · 반복 다이빙 특수 규칙: 3차 다이빙 전 최소 ${rule2.label} 수면휴식 필요</span>`;
         } else {
-          badges.innerHTML += `<span class="nx-badge nx-badge-ok">✅ 2차 종료 PG ${s3.endPg} · 특수 규칙 최소 ${rule2.label} 수면휴식 충족</span>`;
+          badges.innerHTML += `<span class="nx-badge nx-badge-long nx-badge-ok">✅ 2차 종료 PG ${s3.endPg} · 특수 규칙 최소 ${rule2.label} 수면휴식 충족</span>`;
         }
       }
       if (alerts.length) {
