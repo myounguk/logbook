@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>스쿠버홀릭 다이빙 로그북</title>
-  <link rel="manifest" href="manifest.json?v=2.11">
+  <link rel="manifest" href="manifest.json?v=2.12">
   <meta name="theme-color" content="#0d3b66">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="다이빙로그">
-  <link rel="apple-touch-icon" href="icon.png?v=2.11">
+  <link rel="apple-touch-icon" href="icon.png?v=2.12">
   
   <style>
     *, *:before, *:after { box-sizing: border-box; }
@@ -656,6 +656,155 @@
       white-space: nowrap;
     }
     .btn-hist-load { background: #e0f2fe; color: #0284c7; }
+
+    /* ===== ✍️ 버디 · 강사 확인 서명 (v2.12) ===== */
+    .signer-opt { font-size: 0.78em; font-weight: 700; color: #7b8fa3; }
+    .signer-card .card-title { white-space: normal; gap: 4px; }
+    .signer-roles {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    .signer-chip {
+      padding: 9px 4px;
+      border-radius: 10px;
+      border: 1.5px solid #91d5ff;
+      background: #e6f7ff;
+      color: #0050b3;
+      font-weight: 800;
+      font-size: clamp(0.76rem, 2.9vw, 0.86rem);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: inherit;
+      letter-spacing: -0.3px;
+      min-width: 0;
+    }
+    .signer-chip.active {
+      background: #0077b6;
+      border-color: #0077b6;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0,119,182,0.25);
+    }
+    .signer-pad-wrap { margin-top: 4px; }
+    .signer-pad-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      min-height: 24px;
+    }
+    .signer-pad-label {
+      font-size: clamp(0.68rem, 2.6vw, 0.76rem);
+      font-weight: 700;
+      color: #555;
+      white-space: nowrap;
+    }
+    .signer-clear {
+      background: #fff5f5;
+      border: 1.2px solid #fca5a5;
+      color: #dc2626;
+      border-radius: 14px;
+      padding: 4px 10px;
+      font-size: clamp(0.66rem, 2.4vw, 0.74rem);
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .signer-clear:active { background: #fee2e2; }
+    .signer-pad {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      border: 1.5px dashed #9cc9e3;
+      border-radius: 10px;
+      background: #fbfdff;
+      overflow: hidden;
+    }
+    .signer-pad.signed {
+      border-style: solid;
+      border-color: #91d5ff;
+      background: #fff;
+    }
+    #signerCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      -ms-touch-action: none;
+      cursor: crosshair;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .signer-pad-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 12px;
+      font-size: 0.78rem;
+      color: #8aa4b8;
+      font-weight: 700;
+      pointer-events: none;
+      transition: opacity 0.15s;
+    }
+    .signer-pad.signed .signer-pad-hint { opacity: 0; }
+    .signer-foot {
+      margin-top: 6px;
+      font-size: 0.68rem;
+      color: #7b8fa3;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    /* 내 로그 목록의 서명 표시 */
+    .history-signer {
+      margin-top: 6px;
+      padding: 7px 9px;
+      border: 1px solid #cfe5f3;
+      border-radius: 9px;
+      background: #f5fbff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .history-signer-info {
+      min-width: 0;
+      font-size: 0.78rem;
+      color: #0d3b66;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .history-signer-role { font-weight: 800; color: #0077b6; }
+    .history-signer-name { font-weight: 700; color: #0d3b66; }
+    .history-signer-cert { color: #557a95; font-size: 0.72rem; font-weight: 700; }
+    .history-signer-sig {
+      flex-shrink: 0;
+      background: #fff;
+      border: 1px solid #e1e8ed;
+      border-radius: 6px;
+      padding: 2px 5px;
+    }
+    .history-signer-sig img {
+      display: block;
+      height: 40px;
+      width: auto;
+      max-width: 120px;
+      object-fit: contain;
+    }
+
     /* ===== NITROX TAB (v2.2) ===== */
     #viewNitrox { display: none; }
     .nx-banner {
@@ -1580,6 +1729,38 @@
       </div>
     </div>
 
+    <!-- ✍️ 버디 · 강사 확인 서명 카드 (v2.12 · 선택 항목) -->
+    <div class="card signer-card" id="cardSigner">
+      <div class="card-title">
+        <span>✍️ 버디 · 강사 확인 서명 <span class="signer-opt">(선택)</span></span>
+      </div>
+      <div class="signer-roles" role="radiogroup" aria-label="서명자 구분">
+        <button type="button" class="signer-chip" id="signerRoleBuddy" data-role="버디" role="radio" aria-checked="false" onclick="setSignerRole('버디')">🤿 버디</button>
+        <button type="button" class="signer-chip active" id="signerRoleInstructor" data-role="강사" role="radio" aria-checked="true" onclick="setSignerRole('강사')">🧑‍🏫 강사</button>
+      </div>
+      <div class="dual-inputs" style="margin-top:8px;">
+        <div class="form-group">
+          <div class="label-row"><label for="signerName">이름</label></div>
+          <input type="text" id="signerName" placeholder="예: 이명욱" autocomplete="off" enterkeyhint="next">
+        </div>
+        <div class="form-group">
+          <div class="label-row"><label for="signerCert">자격번호 (선택)</label></div>
+          <input type="text" id="signerCert" placeholder="예: PADI #491930" autocomplete="off" enterkeyhint="done">
+        </div>
+      </div>
+      <div class="signer-pad-wrap">
+        <div class="signer-pad-head">
+          <span class="signer-pad-label">✍️ 손가락으로 서명</span>
+          <button type="button" class="signer-clear" id="btnSignerClear" onclick="clearSignature()">🧹 지우기</button>
+        </div>
+        <div class="signer-pad" id="signerPad">
+          <canvas id="signerCanvas" aria-label="버디 또는 강사 서명 캔버스"></canvas>
+          <div class="signer-pad-hint" id="signerHint">여기에 손가락 · 마우스로 서명해 주세요</div>
+        </div>
+      </div>
+      <div class="signer-foot">서명은 선택 항목이에요. 비워 두어도 로그는 그대로 저장됩니다.</div>
+    </div>
+
     <!-- Actions -->
     <button class="btn btn-kakao" onclick="shareKakao()">
       💬 카카오톡으로 로그북 제출하기
@@ -2314,6 +2495,7 @@
         const nb = document.getElementById(navs[k]);
         if (nb) { if (k === viewName) nb.classList.add('active'); else nb.classList.remove('active'); }
       });
+      if (viewName === 'write' && typeof signerEnsureCanvas === 'function') signerEnsureCanvas();
       if (viewName === 'history') renderHistoryList();
       if (viewName === 'nitrox' && typeof nxRenderAll === 'function') nxRenderAll();
       try { window.scrollTo(0, 0); } catch (e) {}
@@ -2911,6 +3093,15 @@
       return String(el.value === null || el.value === undefined ? '' : el.value).trim();
     }
 
+    function escHtml(s) {
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     // 회차별 수온 / 시야 / 탱크 잔압 수집
     function collectEnv(n) {
       return {
@@ -2978,6 +3169,17 @@
         d3: Object.assign({ si: inputVal('d3_si'), d: inputVal('d3_depth'), t: inputVal('d3_time'), pg: document.getElementById('d3_endpg').innerText, memo: inputVal('d3_memo'), fish: diveFishRecords[3] }, collectEnv(3))
       };
 
+      // ✍️ 버디 · 강사 확인 서명 (v2.12 · 선택 항목 — 이름/자격번호/서명이 있을 때만 저장)
+      const signerName = inputVal('signerName');
+      const signerCert = inputVal('signerCert');
+      const signatureDataUrl = (typeof getSignatureDataUrl === 'function') ? getSignatureDataUrl() : '';
+      if (signerName || signerCert || signatureDataUrl) {
+        logItem.signerRole = signerRole;
+        logItem.signerName = signerName;
+        logItem.signerCert = signerCert;
+        logItem.signatureDataUrl = signatureDataUrl;
+      }
+
       const logs = getStoredLogs();
 
       if (editingLogId) {
@@ -3024,6 +3226,25 @@
       if (elLogs) elLogs.innerText = list.length;
       if (elDives) elDives.innerText = dives;
       if (elDepth) elDepth.innerText = maxDepth > 0 ? maxDepth : '-';
+    }
+
+    // 저장된 로그의 서명 블록 (서명·이름·자격번호가 없으면 빈 문자열 → 구버전 로그 그대로 표시)
+    function historySignerHtml(log) {
+      if (!log) return '';
+      const name = log.signerName ? String(log.signerName) : '';
+      const cert = log.signerCert ? String(log.signerCert) : '';
+      const sig = (typeof log.signatureDataUrl === 'string' && log.signatureDataUrl.indexOf('data:image/') === 0) ? log.signatureDataUrl : '';
+      if (!name && !cert && !sig) return '';
+      const role = (log.signerRole === '버디') ? '버디' : (log.signerRole === '강사' ? '강사' : '확인');
+      const roleIcon = role === '버디' ? '🤿' : (role === '강사' ? '🧑‍🏫' : '✍️');
+      let info = `<span class="history-signer-role">${roleIcon} ${escHtml(role)}</span>`;
+      if (name || cert) {
+        info += ': ';
+        if (name) info += `<span class="history-signer-name">${escHtml(name)}</span>`;
+        if (cert) info += (name ? ' ' : '') + `<span class="history-signer-cert">(${escHtml(cert)})</span>`;
+      }
+      const sigHtml = sig ? `<div class="history-signer-sig"><img src="${escHtml(sig)}" alt="${escHtml(role)} 서명"></div>` : '';
+      return `<div class="history-signer"><div class="history-signer-info">${info}</div>${sigHtml}</div>`;
     }
 
     function renderHistoryList() {
@@ -3078,6 +3299,7 @@
           </div>
           <div class="history-card-body">
             ${diveInfoHtml}
+            ${historySignerHtml(log)}
           </div>
           <div class="history-actions">
             <button class="btn-hist-action btn-hist-load" onclick="loadLogToForm(${index})">
@@ -3150,9 +3372,17 @@
         setDiveDetailsOpen(i, diveHasDetails(d));
       });
 
+      // ✍️ 서명 정보 복원 (v2.12 · 없는 구버전 로그는 빈 값/지운 상태로 초기화)
+      setSignerRole(l.signerRole === '버디' ? '버디' : '강사');
+      const signerNameEl = document.getElementById('signerName');
+      const signerCertEl = document.getElementById('signerCert');
+      if (signerNameEl) signerNameEl.value = l.signerName || '';
+      if (signerCertEl) signerCertEl.value = l.signerCert || '';
+
       calculateAll();
       setEditNotice(l);
       switchView('write');
+      loadSignatureIntoCanvas(l.signatureDataUrl || '');
       alert("로그를 작성 화면으로 불러왔습니다.\n수정 후 [수정 내용 저장하기]를 누르면 새 로그가 추가되지 않고 이 로그가 업데이트됩니다.");
     }
 
@@ -3332,6 +3562,8 @@
       if (confirm("작성 중인 다이빙 기록을 모두 초기화할까요?")) {
         document.querySelectorAll('#viewForm input').forEach(i => i.value = '');
         diveFishRecords = { 1: [], 2: [], 3: [] };
+        setSignerRole('강사');
+        clearSignature();
         editingLogId = null;
         setEditNotice(null);
         renderFishBadges(1);
@@ -3350,6 +3582,282 @@
       const mo = String(now.getMonth() + 1).padStart(2, '0');
       const da = String(now.getDate()).padStart(2, '0');
       document.getElementById('diveDate').value = `${yr}-${mo}-${da}`;
+    }
+
+    // ============================================================
+    // --- 6.5 ✍️ 버디 · 강사 확인 서명 (v2.12) ---
+    //  - 구분(버디/강사) · 이름 · 자격번호(선택) · 손가락 전자서명(캔버스)
+    //  - 저장 시 로그 객체에 signerRole / signerName / signerCert / signatureDataUrl
+    //  - 서명은 선택 항목: 비워 두어도 이전과 똑같이 저장된다.
+    // ============================================================
+    const SIGNER_INK = '#0d3b66';
+    let signerRole = '강사';
+    let signerHasInk = false;
+    let signerDpr = 1;
+    let signerDrawing = false;
+    let signerLast = null;
+    let signerMid = null;
+    let signerLastTime = 0;
+    let signerLastW = 2.2;
+    let signerBBox = null; // 그려진 서명의 범위 (CSS px) — getImageData 대신 범위를 추적해 가볍게 잘라 낸다
+
+    function signerExpandBBox(x0, y0, x1, y1) {
+      if (!signerBBox) signerBBox = { minX: x0, minY: y0, maxX: x1, maxY: y1 };
+      else {
+        if (x0 < signerBBox.minX) signerBBox.minX = x0;
+        if (y0 < signerBBox.minY) signerBBox.minY = y0;
+        if (x1 > signerBBox.maxX) signerBBox.maxX = x1;
+        if (y1 > signerBBox.maxY) signerBBox.maxY = y1;
+      }
+    }
+
+    function setSignerRole(role) {
+      signerRole = (role === '버디') ? '버디' : '강사';
+      document.querySelectorAll('.signer-chip').forEach(function (b) {
+        const on = b.getAttribute('data-role') === signerRole;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+
+    function signerResizeCanvas(keep) {
+      const pad = document.getElementById('signerPad');
+      const canvas = document.getElementById('signerCanvas');
+      if (!pad || !canvas) return;
+      const cssW = pad.clientWidth, cssH = pad.clientHeight;
+      if (!cssW || !cssH) return;
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 3);
+      const nw = Math.round(cssW * dpr), nh = Math.round(cssH * dpr);
+      if (canvas.width === nw && canvas.height === nh && signerDpr === dpr) return;
+      let snap = null;
+      if (keep && signerHasInk && canvas.width > 0 && canvas.height > 0) {
+        try {
+          snap = document.createElement('canvas');
+          snap.width = canvas.width;
+          snap.height = canvas.height;
+          snap.getContext('2d').drawImage(canvas, 0, 0);
+        } catch (e) { snap = null; }
+      }
+      const oldCssW = canvas.width / signerDpr, oldCssH = canvas.height / signerDpr;
+      const oldBBox = signerBBox ? { minX: signerBBox.minX, minY: signerBBox.minY, maxX: signerBBox.maxX, maxY: signerBBox.maxY } : null;
+      signerDpr = dpr;
+      canvas.width = nw;
+      canvas.height = nh;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (snap) {
+        try { ctx.drawImage(snap, 0, 0, snap.width, snap.height, 0, 0, cssW, cssH); } catch (e) {}
+        if (oldBBox && oldCssW > 0 && oldCssH > 0) {
+          const kx = cssW / oldCssW, ky = cssH / oldCssH;
+          signerBBox = { minX: oldBBox.minX * kx, minY: oldBBox.minY * ky, maxX: oldBBox.maxX * kx, maxY: oldBBox.maxY * ky };
+        }
+      }
+    }
+
+    function signerEnsureCanvas() {
+      signerResizeCanvas(signerHasInk);
+    }
+
+    function clearSignature() {
+      const canvas = document.getElementById('signerCanvas');
+      const pad = document.getElementById('signerPad');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      }
+      signerHasInk = false;
+      signerDrawing = false;
+      signerLast = null;
+      signerMid = null;
+      signerBBox = null;
+      if (pad) pad.classList.remove('signed');
+    }
+
+    function signerPos(e) {
+      const canvas = document.getElementById('signerCanvas');
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    function signerStart(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (signerDrawing) return;
+      const canvas = document.getElementById('signerCanvas');
+      if (!canvas) return;
+      signerResizeCanvas(signerHasInk);
+      e.preventDefault();
+      signerDrawing = true;
+      try { if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      const p = signerPos(e);
+      signerLast = p;
+      signerMid = null;
+      signerLastTime = performance.now();
+      signerLastW = 2.2;
+      signerExpandBBox(p.x - 3, p.y - 3, p.x + 3, p.y + 3);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = SIGNER_INK;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+      if (!signerHasInk) {
+        signerHasInk = true;
+        const pad = document.getElementById('signerPad');
+        if (pad) pad.classList.add('signed');
+      }
+    }
+
+    function signerAddPoint(p, pressure) {
+      const canvas = document.getElementById('signerCanvas');
+      if (!canvas || !signerLast) return;
+      const now = performance.now();
+      const dt = Math.max(1, now - signerLastTime);
+      const dx = p.x - signerLast.x, dy = p.y - signerLast.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 0.35) return;
+      const speed = dist / dt; // px/ms — 빠를수록 가늘게
+      let targetW = 2.6 - Math.min(speed, 1.6) * 0.8;
+      if (targetW < 1.3) targetW = 1.3;
+      // 펜 압력(Apple Pencil) 반영, 터치·마우스는 기본 압력(0.5)로 자연스럽게
+      const pr = (pressure && pressure > 0) ? pressure : 0.5;
+      targetW = targetW * (0.6 + pr * 0.85);
+      signerLastW = signerLastW * 0.55 + targetW * 0.45;
+      const mid = { x: (signerLast.x + p.x) / 2, y: (signerLast.y + p.y) / 2 };
+      const from = signerMid || signerLast;
+      signerExpandBBox(p.x - 3, p.y - 3, p.x + 3, p.y + 3);
+      const ctx = canvas.getContext('2d');
+      ctx.strokeStyle = SIGNER_INK;
+      ctx.lineWidth = signerLastW;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(from.x, from.y);
+      ctx.quadraticCurveTo(signerLast.x, signerLast.y, mid.x, mid.y);
+      ctx.stroke();
+      signerMid = mid;
+      signerLast = p;
+      signerLastTime = now;
+    }
+
+    function signerMove(e) {
+      if (!signerDrawing) return;
+      e.preventDefault();
+      let pts = null;
+      try {
+        if (typeof e.getCoalescedEvents === 'function') pts = e.getCoalescedEvents();
+      } catch (err) { pts = null; }
+      if (!pts || !pts.length) pts = [e];
+      for (let i = 0; i < pts.length; i++) {
+        const ev = pts[i];
+        const p = signerPos(ev);
+        let pressure = 0;
+        if (ev.pointerType === 'pen' && ev.pressure) pressure = ev.pressure;
+        else if (ev.pointerType === 'mouse' && ev.pressure) pressure = 0.5;
+        signerAddPoint(p, pressure);
+      }
+    }
+
+    function signerEnd(e) {
+      if (!signerDrawing) return;
+      signerDrawing = false;
+      const canvas = document.getElementById('signerCanvas');
+      if (canvas && signerLast && signerMid) {
+        const ctx = canvas.getContext('2d');
+        ctx.strokeStyle = SIGNER_INK;
+        ctx.lineWidth = signerLastW;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(signerMid.x, signerMid.y);
+        ctx.lineTo(signerLast.x, signerLast.y);
+        ctx.stroke();
+      }
+      signerLast = null;
+      signerMid = null;
+      try {
+        if (canvas && e && canvas.releasePointerCapture && e.pointerId !== undefined) canvas.releasePointerCapture(e.pointerId);
+      } catch (err) {}
+    }
+
+    // 캔버스에 그려진 서명을 내용 영역만 잘라 가벼운 WEBP(미지원 시 PNG) data URL로 내보낸다.
+    function getSignatureDataUrl() {
+      const canvas = document.getElementById('signerCanvas');
+      if (!canvas || !signerHasInk || !signerBBox || !canvas.width || !canvas.height) return '';
+      const padCss = 8;
+      const sx = Math.max(0, Math.floor((signerBBox.minX - padCss) * signerDpr));
+      const sy = Math.max(0, Math.floor((signerBBox.minY - padCss) * signerDpr));
+      const ex = Math.min(canvas.width, Math.ceil((signerBBox.maxX + padCss) * signerDpr));
+      const ey = Math.min(canvas.height, Math.ceil((signerBBox.maxY + padCss) * signerDpr));
+      const cw = ex - sx, ch = ey - sy;
+      if (cw <= 0 || ch <= 0) return '';
+      // 출력 크기: 가로 최대 360px · 세로 최대 150px (작은 서명은 최대 3배까지 확대해 또렷하게)
+      const maxW = 360, maxH = 150;
+      const scale = Math.min(3, maxW / cw, maxH / ch);
+      const outW = Math.max(1, Math.round(cw * scale)), outH = Math.max(1, Math.round(ch * scale));
+      const out = document.createElement('canvas');
+      out.width = outW;
+      out.height = outH;
+      const octx = out.getContext('2d');
+      octx.imageSmoothingEnabled = true;
+      if ('imageSmoothingQuality' in octx) octx.imageSmoothingQuality = 'high';
+      octx.drawImage(canvas, sx, sy, cw, ch, 0, 0, outW, outH);
+      let url = '';
+      try { url = out.toDataURL('image/webp', 0.78); } catch (e) { url = ''; }
+      if (!url || url.indexOf('data:image/webp') !== 0) {
+        try { url = out.toDataURL('image/png'); } catch (e) { url = ''; }
+      }
+      return url || '';
+    }
+
+    // 저장된 서명(data URL)을 캔버스에 다시 그려 넣는다 (불러와서 수정하기)
+    function loadSignatureIntoCanvas(dataUrl) {
+      const canvas = document.getElementById('signerCanvas');
+      const pad = document.getElementById('signerPad');
+      if (!canvas || !pad) return;
+      clearSignature();
+      if (typeof dataUrl !== 'string' || dataUrl.indexOf('data:image/') !== 0) return;
+      signerResizeCanvas(false);
+      if (!canvas.width || !canvas.height) return;
+      const img = new Image();
+      img.onload = function () {
+        try {
+          const ctx = canvas.getContext('2d');
+          const cssW = canvas.width / signerDpr, cssH = canvas.height / signerDpr;
+          const padX = 14, padY = 12;
+          const availW = Math.max(1, cssW - padX * 2), availH = Math.max(1, cssH - padY * 2);
+          const scale = Math.min(availW / img.width, availH / img.height, 1.4);
+          const dw = img.width * scale, dh = img.height * scale;
+          const dy = (cssH - dh) / 2;
+          ctx.drawImage(img, padX, dy, dw, dh);
+          signerBBox = { minX: padX, minY: dy, maxX: padX + dw, maxY: dy + dh };
+          signerHasInk = true;
+          pad.classList.add('signed');
+        } catch (e) {}
+      };
+      img.onerror = function () { clearSignature(); };
+      img.src = dataUrl;
+    }
+
+    function signerInit() {
+      const canvas = document.getElementById('signerCanvas');
+      if (!canvas || canvas.dataset.sigReady) return;
+      canvas.dataset.sigReady = '1';
+      const opts = { passive: false };
+      canvas.addEventListener('pointerdown', signerStart);
+      canvas.addEventListener('pointermove', signerMove, opts);
+      canvas.addEventListener('pointerup', signerEnd);
+      canvas.addEventListener('pointercancel', signerEnd);
+      canvas.addEventListener('lostpointercapture', signerEnd);
+      canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      signerEnsureCanvas();
+      const pad = document.getElementById('signerPad');
+      if (window.ResizeObserver && pad) {
+        try { new ResizeObserver(function () { signerEnsureCanvas(); }).observe(pad); } catch (e) {}
+      }
+      window.addEventListener('resize', function () { signerEnsureCanvas(); });
+      window.addEventListener('orientationchange', function () { setTimeout(signerEnsureCanvas, 250); });
     }
 
     // ============================================================
@@ -4385,15 +4893,16 @@
       setEditNotice(null);
       refreshAllDiveDetailBadges();
       calculateAll();
+      signerInit();
       nxInit();
     };
   </script>
 
-  <!-- 서비스워커 등록 (v2.11): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
+  <!-- 서비스워커 등록 (v2.12): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=2.11', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
+        navigator.serviceWorker.register('./sw.js?v=2.12', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
       });
     }
   </script>
