@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>스쿠버홀릭 다이빙 로그북</title>
-  <link rel="manifest" href="manifest.json?v=2.8">
+  <link rel="manifest" href="manifest.json?v=2.9">
   <meta name="theme-color" content="#0d3b66">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="다이빙로그">
-  <link rel="apple-touch-icon" href="icon.png?v=2.8">
+  <link rel="apple-touch-icon" href="icon.png?v=2.9">
   
   <style>
     *, *:before, *:after { box-sizing: border-box; }
@@ -1095,6 +1095,37 @@
     .nbl-error b { color: #b91c1c; }
     .nbl-fx { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.66rem; font-weight: 600; color: #334155; line-height: 1.55; overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
     .nbl-note { font-size: 0.68rem; font-weight: 600; color: #557a95; line-height: 1.5; margin-top: 8px; word-break: keep-all; }
+    /* ===== 📐 테크니컬 기체 공식 (v2.9) ===== */
+    .tf-card .nx-details.tf-item { margin-top: 8px; }
+    .tf-sum-name { font-weight: 800; color: #0d3b66; white-space: nowrap; }
+    .tf-sum-val { margin-left: auto; font-weight: 800; color: #0077b6; font-size: 0.72rem; white-space: nowrap; }
+    .tf-body { padding: 8px 10px 10px 10px; border-top: 1px solid #d6ebfa; background: #f8fbfe; }
+    .tf-sub { margin-top: 8px; font-size: 0.68rem; font-weight: 800; color: #0d3b66; }
+    .tf-sub:first-child { margin-top: 0; }
+    .tf-row { display: grid; gap: 6px; margin-top: 6px; }
+    .tf-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tf-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tf-field { min-width: 0; display: flex; flex-direction: column; }
+    .tf-field label { font-size: clamp(0.64rem, 2.5vw, 0.7rem); font-weight: 800; color: #0d3b66; margin-bottom: 3px; white-space: nowrap; overflow: visible; text-overflow: clip; letter-spacing: -0.4px; }
+    .tf-unit { display: flex; align-items: center; gap: 3px; min-width: 0; }
+    .tf-unit input { flex: 1; min-width: 0; width: auto !important; height: 42px !important; padding: 0 4px !important; text-align: center; font-size: 1rem !important; font-weight: 800; color: #0d3b66; }
+    .tf-unit span { font-size: 0.68rem; font-weight: 800; color: #557a95; flex-shrink: 0; }
+    .tf-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .tf-out-1 { grid-template-columns: 1fr; }
+    .tf-out-item { background: #fff; border: 1px solid #cfe5f3; border-radius: 9px; padding: 6px 6px; text-align: center; min-width: 0; }
+    .tf-out-item.main { background: linear-gradient(135deg, #0d3b66, #0077b6); border: none; color: #fff; box-shadow: 0 2px 8px rgba(13,59,102,0.18); }
+    .tf-out-item.main.warn { background: linear-gradient(135deg, #92400e, #d97706); box-shadow: 0 2px 8px rgba(180,83,9,0.22); }
+    .tf-out-item.main.danger { background: linear-gradient(135deg, #7f1d1d, #dc2626); box-shadow: 0 2px 8px rgba(185,28,28,0.22); }
+    .tf-out-k { display: block; font-size: 0.64rem; font-weight: 800; color: #557a95; margin-bottom: 1px; white-space: nowrap; }
+    .tf-out-item.main .tf-out-k { color: #cfe5f3; }
+    .tf-out-v { display: block; font-size: clamp(1.05rem, 4.6vw, 1.35rem); font-weight: 800; color: #0d3b66; line-height: 1.15; white-space: nowrap; }
+    .tf-out-item.main .tf-out-v { color: #fff; }
+    .tf-out-v small { font-size: 0.64rem; font-weight: 700; margin-left: 3px; }
+    .tf-err { display: none; margin-top: 6px; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 8px; padding: 5px 8px; font-size: 0.68rem; font-weight: 700; word-break: keep-all; }
+    .tf-fx { margin-top: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.62rem; font-weight: 600; color: #557a95; line-height: 1.5; overflow-wrap: anywhere; }
+    .tf-note { margin-top: 4px; font-size: 0.66rem; font-weight: 800; color: #557a95; word-break: keep-all; }
+    .tf-note.warn { color: #b45309; }
+    .tf-note.danger { color: #b91c1c; }
     .nx-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0 8px 10px 8px; }
     .nx-table-cap { font-size: 0.66rem; color: #557a95; padding: 4px 10px 0 10px; line-height: 1.4; word-break: keep-all; }
     table.nx-table { border-collapse: collapse; font-size: 0.6rem; white-space: nowrap; width: auto; }
@@ -1639,38 +1670,37 @@
 
     <!-- 🧪 나이트록스 부분압 충전 계산기 (v2.8) -->
     <div class="card" id="cardBlend">
-      <div class="card-title"><span>🧪 나이트록스 충전 계산기 · 부분압법</span></div>
+      <div class="card-title"><span>🧪 ② 나이트록스 충전 계산기 · 부분압법</span></div>
 
       <div class="nbl-caution" role="note">
         <span class="nbl-caution-t">⚠️ 교육·참고용 — 자격을 갖춘 블렌더만</span>
-        100% 산소 충전은 <b>O₂ Clean(산소 청결)</b> 실린더·밸브·장비와 블렌딩 자격이 필수입니다.
-        충전·혼합 후 반드시 <b>산소 애널라이저로 실측</b>하고, 실린더에 <b>O₂% · MOD · 날짜</b>를 라벨링하세요.
+        100% 산소는 <b>O₂ Clean</b> 실린더·장비와 블렌더 자격 필수. 충전 후 <b>산소 분석기로 실측</b> → <b>O₂% · MOD · 날짜</b> 라벨링.
       </div>
 
       <div class="nbl-grid">
         <div class="nbl-field">
-          <label for="nblP1">현재 실린더 잔압 (P1)</label>
+          <label for="nblP1">현재 잔압 (P1)</label>
           <div class="nbl-unit">
             <input type="number" id="nblP1" min="0" max="300" step="10" inputmode="numeric" value="50" oninput="nblCalc()" aria-label="현재 실린더 잔압 P1 (bar)">
             <span>bar</span>
           </div>
         </div>
         <div class="nbl-field">
-          <label for="nblF1">현재 산소 비율 (f1)</label>
+          <label for="nblF1">현재 산소 (f1)</label>
           <div class="nbl-unit">
             <input type="number" id="nblF1" min="21" max="100" step="1" inputmode="numeric" value="32" oninput="nblCalc()" onchange="nblClampF1(this)" aria-label="현재 산소 비율 f1 (%)">
             <span>%</span>
           </div>
         </div>
         <div class="nbl-field">
-          <label for="nblP2">목표 충전 압력 (P2)</label>
+          <label for="nblP2">목표 압력 (P2)</label>
           <div class="nbl-unit">
             <input type="number" id="nblP2" min="0" max="300" step="10" inputmode="numeric" value="210" oninput="nblCalc()" aria-label="목표 충전 압력 P2 (bar)">
             <span>bar</span>
           </div>
         </div>
         <div class="nbl-field">
-          <label for="nblF2">목표 산소 비율 (f2)</label>
+          <label for="nblF2">목표 산소 (f2)</label>
           <div class="nbl-unit">
             <input type="number" id="nblF2" min="21" max="40" step="1" inputmode="numeric" value="36" oninput="nblCalc()" onchange="nblClampF2(this)" aria-label="목표 산소 비율 f2 (%)">
             <span>%</span>
@@ -1678,14 +1708,14 @@
         </div>
       </div>
 
-      <div class="nx-sub-label" style="margin-top:10px;">목표 비율 빠른 선택 (f2)</div>
+      <div class="nx-sub-label" style="margin-top:10px;">목표 산소 빠른 선택 (f2)</div>
       <div class="nbl-chips" id="nblChips">
         <button type="button" class="nbl-chip" data-f2="32" onclick="nblSetF2(32)">EANx 32%</button>
         <button type="button" class="nbl-chip active" data-f2="36" onclick="nblSetF2(36)">EANx 36%</button>
         <button type="button" class="nbl-chip" data-f2="40" onclick="nblSetF2(40)">EANx 40%</button>
       </div>
 
-      <div class="nbl-airline">탑오프 기체 = 공기(Air) · 산소 21% 고정</div>
+      <div class="nbl-airline">탑오프 공기 · O₂ 21% 고정 (건조 공기 20.9~21%)</div>
 
       <div class="nbl-result" id="nblResult">
         <div class="nbl-step nbl-step-o2">
@@ -1705,13 +1735,134 @@
       <div class="nbl-error" id="nblError" role="alert"></div>
 
       <div class="nx-memo" id="nblFormula"></div>
-
-      <div class="nbl-note">ℹ️ 건조 공기 산소 비율은 약 20.9~21%이며 계산은 21% 기준입니다. 산소 추가량(ΔP_O₂)만큼 100% 산소를 먼저 넣고 공기로 목표 압력까지 탑오프하는 부분압법(Partial Pressure) 결과입니다.</div>
     </div>
 
-    <!-- ② EANx 32 다이브 플래너 -->
+    <!-- 📐 테크니컬 기체 공식 (v2.9) -->
+    <div class="card tf-card" id="cardTechGas">
+      <div class="card-title"><span>📏 ③ 테크니컬 기체 공식</span></div>
+
+      <!-- 수심 ↔ 압력 -->
+      <details class="nx-details tf-item" id="tfDepthDetails">
+        <summary><span class="tf-sum-name">🌊 수심 ↔ 압력</span><span class="tf-sum-val" id="tfDepthSum">30 m ⇄ 4 bar</span></summary>
+        <div class="tf-body">
+          <div class="tf-row tf-row-2">
+            <div class="tf-field">
+              <label for="tfDepth">수심</label>
+              <div class="tf-unit"><input type="number" id="tfDepth" min="0" max="200" step="1" inputmode="decimal" value="30" oninput="tfDepthInput()" aria-label="수심 (m)"><span>m</span></div>
+            </div>
+            <div class="tf-field">
+              <label for="tfBar">절대압</label>
+              <div class="tf-unit"><input type="number" id="tfBar" min="1" max="21" step="0.1" inputmode="decimal" value="4" oninput="tfBarInput()" aria-label="절대압 (bar)"><span>bar</span></div>
+            </div>
+          </div>
+          <div class="tf-err" id="tfDepthErr"></div>
+          <div class="tf-fx">bar = (m ÷ 10) + 1 · m = (bar − 1) × 10</div>
+        </div>
+      </details>
+
+      <!-- pO2 -->
+      <details class="nx-details tf-item" id="tfPo2Details">
+        <summary><span class="tf-sum-name">🫁 산소 부분압 pO₂</span><span class="tf-sum-val" id="tfPo2Sum">1.12 bar</span></summary>
+        <div class="tf-body">
+          <div class="tf-row tf-row-2">
+            <div class="tf-field">
+              <label for="tfPo2Depth">수심</label>
+              <div class="tf-unit"><input type="number" id="tfPo2Depth" min="0" max="200" step="1" inputmode="decimal" value="25" oninput="tfPo2Calc()" aria-label="수심 (m)"><span>m</span></div>
+            </div>
+            <div class="tf-field">
+              <label for="tfPo2O2">O₂</label>
+              <div class="tf-unit"><input type="number" id="tfPo2O2" min="1" max="100" step="1" inputmode="decimal" value="32" oninput="tfPo2Calc()" aria-label="산소 비율 (%)"><span>%</span></div>
+            </div>
+          </div>
+          <div class="tf-err" id="tfPo2Err"></div>
+          <div class="tf-out tf-out-1">
+            <div class="tf-out-item main" id="tfPo2Box"><span class="tf-out-k">pO₂ · 산소 부분압</span><span class="tf-out-v"><span id="tfPo2Val">1.12</span><small>bar</small></span></div>
+          </div>
+          <div class="tf-fx" id="tfPo2Fx">pO₂ = 0.32 × (25 ÷ 10 + 1) = 1.12 bar</div>
+          <div class="tf-note" id="tfPo2Note">권장 1.4 · 최대 1.6 bar</div>
+        </div>
+      </details>
+
+      <!-- EAD · END -->
+      <details class="nx-details tf-item" id="tfEadDetails">
+        <summary><span class="tf-sum-name">🫧 EAD · END</span><span class="tf-sum-val" id="tfEadSum">EAD 12.3 m · END 16 m</span></summary>
+        <div class="tf-body">
+          <div class="tf-row tf-row-3">
+            <div class="tf-field">
+              <label for="tfEadDepth">수심</label>
+              <div class="tf-unit"><input type="number" id="tfEadDepth" min="0" max="200" step="1" inputmode="decimal" value="30" oninput="tfEadCalc()" aria-label="수심 (m)"><span>m</span></div>
+            </div>
+            <div class="tf-field">
+              <label for="tfEadO2">O₂</label>
+              <div class="tf-unit"><input type="number" id="tfEadO2" min="1" max="100" step="1" inputmode="decimal" value="21" oninput="tfEadCalc()" aria-label="산소 비율 (%)"><span>%</span></div>
+            </div>
+            <div class="tf-field">
+              <label for="tfEadHe">He</label>
+              <div class="tf-unit"><input type="number" id="tfEadHe" min="0" max="99" step="1" inputmode="decimal" value="35" oninput="tfEadCalc()" aria-label="헬륨 비율 (%)"><span>%</span></div>
+            </div>
+          </div>
+          <div class="tf-err" id="tfEadErr"></div>
+          <div class="tf-out">
+            <div class="tf-out-item main"><span class="tf-out-k">EAD (동일 공기 수심)</span><span class="tf-out-v"><span id="tfEadVal">12.3</span><small>m</small></span></div>
+            <div class="tf-out-item main"><span class="tf-out-k">END (동일 마취 수심)</span><span class="tf-out-v"><span id="tfEndVal">16</span><small>m</small></span></div>
+          </div>
+          <div class="tf-fx" id="tfEadFx"></div>
+        </div>
+      </details>
+
+      <!-- SAC · RMV · 필요 기체량 -->
+      <details class="nx-details tf-item" id="tfSacDetails">
+        <summary><span class="tf-sum-name">💨 SAC · RMV · 기체량</span><span class="tf-sum-val" id="tfSacSum">RMV 12 L/min · 540 L</span></summary>
+        <div class="tf-body">
+          <div class="tf-sub">SAC · RMV</div>
+          <div class="tf-row tf-row-2">
+            <div class="tf-field">
+              <label for="tfSacDepth">평균수심</label>
+              <div class="tf-unit"><input type="number" id="tfSacDepth" min="0" max="200" step="1" inputmode="decimal" value="10" oninput="tfSacCalc()" aria-label="평균수심 (m)"><span>m</span></div>
+            </div>
+            <div class="tf-field">
+              <label for="tfSacTime">시간</label>
+              <div class="tf-unit"><input type="number" id="tfSacTime" min="0" step="1" inputmode="decimal" value="10" oninput="tfSacCalc()" aria-label="시간 (분)"><span>분</span></div>
+            </div>
+            <div class="tf-field">
+              <label for="tfSacUsed">사용 압력</label>
+              <div class="tf-unit"><input type="number" id="tfSacUsed" min="0" step="10" inputmode="decimal" value="40" oninput="tfSacCalc()" aria-label="사용 압력 (bar)"><span>bar</span></div>
+            </div>
+            <div class="tf-field">
+              <label for="tfSacCyl">실린더 용량</label>
+              <div class="tf-unit"><input type="number" id="tfSacCyl" min="0" step="1" inputmode="decimal" value="6" oninput="tfSacCalc()" aria-label="실린더 용량 (L)"><span>L</span></div>
+            </div>
+          </div>
+          <div class="tf-err" id="tfSacErr"></div>
+          <div class="tf-out">
+            <div class="tf-out-item main"><span class="tf-out-k">SAC</span><span class="tf-out-v"><span id="tfSacVal">2.0</span><small>bar/min</small></span></div>
+            <div class="tf-out-item main"><span class="tf-out-k">RMV</span><span class="tf-out-v"><span id="tfRmvVal">12</span><small>L/min</small></span></div>
+          </div>
+          <div class="tf-fx" id="tfSacFx"></div>
+
+          <div class="tf-sub">필요 기체량</div>
+          <div class="tf-row tf-row-2">
+            <div class="tf-field">
+              <label for="tfGasDepth">목표 수심</label>
+              <div class="tf-unit"><input type="number" id="tfGasDepth" min="0" max="200" step="1" inputmode="decimal" value="35" oninput="tfGasCalc()" aria-label="목표 수심 (m)"><span>m</span></div>
+            </div>
+            <div class="tf-field">
+              <label for="tfGasTime">시간</label>
+              <div class="tf-unit"><input type="number" id="tfGasTime" min="0" step="1" inputmode="decimal" value="10" oninput="tfGasCalc()" aria-label="시간 (분)"><span>분</span></div>
+            </div>
+          </div>
+          <div class="tf-err" id="tfGasErr"></div>
+          <div class="tf-out tf-out-1">
+            <div class="tf-out-item main"><span class="tf-out-k">필요 기체량</span><span class="tf-out-v"><span id="tfGasVal">540</span><small>L</small></span></div>
+          </div>
+          <div class="tf-fx" id="tfGasFx"></div>
+        </div>
+      </details>
+    </div>
+
+    <!-- ④ EANx 32 다이브 플래너 -->
     <div class="card" id="cardPlanner">
-      <div class="card-title"><span>🤿 ② EANx 32 다이브 플래너</span></div>
+      <div class="card-title"><span>🤿 ④ EANx 32 다이브 플래너</span></div>
       <div class="nx-note-line" style="margin-top:0;">PADI EANx 32 RDP 슬레이트 테이블 1 → 2 → 3 순서로 계산합니다. 표에 없는 수심·시간은 항상 다음 값으로 올림합니다.</div>
 
       <!-- STEP 1 -->
@@ -1881,7 +2032,9 @@
     </div>
 
     <div class="nx-footnote">
-      v2.8 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD 공식: MOD = (PO₂ × 10 ÷ O₂비율) − 10 · 부분압 충전 공식: ΔP_O₂ = (f2·P2 − f1·P1 − 0.21·(P2 − P1)) ÷ 0.79<br>
+      v2.9 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD = (PO₂ × 10 ÷ O₂%) − 10<br>
+      부분압 충전 ΔP_O₂ = (f2·P2 − f1·P1 − 0.21·(P2 − P1)) ÷ 0.79 · bar = (m ÷ 10) + 1 · pO₂ = O₂% × (m ÷ 10 + 1)<br>
+      EAD = ((m + 10) × (N₂% ÷ 79)) − 10 · END = ((m + 10) × (1 − He%)) − 10 · SAC = bar ÷ ((평균수심 ÷ 10 + 1) × 분) · RMV = SAC × L<br>
       교육·참고용이며 실제 다이빙 계획은 반드시 산소 분석기 측정값과 다이브 컴퓨터를 기준으로 하세요.
     </div>
   </div>
@@ -3282,13 +3435,13 @@
     function nblCalc() {
       const P1 = nblNum('nblP1'), f1p = nblNum('nblF1'), P2 = nblNum('nblP2'), f2p = nblNum('nblF2');
       if (isNaN(P1) || isNaN(f1p) || isNaN(P2) || isNaN(f2p)) {
-        nblFail('잔압 · 산소 비율 · 목표 압력 · 목표 비율을 모두 숫자로 입력하세요.');
+        nblFail('잔압 · 산소 · 목표 압력을 모두 입력하세요.');
         return;
       }
-      if (P1 < 0 || P2 < 0) { nblFail('압력은 0 bar 이상이어야 합니다.', f2p); return; }
-      if (f1p < 21 || f1p > 100) { nblFail('현재 산소 비율(f1)은 <b>21 ~ 100%</b> 범위에서 입력하세요.', f2p); return; }
-      if (f2p < 21 || f2p > 40) { nblFail('목표 산소 비율(f2)은 <b>21 ~ 40%</b> 범위에서 입력하세요.', f2p); return; }
-      if (P2 <= P1) { nblFail('⚠️ <b>목표 압력이 현재 잔압보다 커야 합니다.</b><br>목표 충전 압력(P2)을 현재 잔압(P1)보다 크게 입력하세요.', f2p); return; }
+      if (P1 < 0 || P2 < 0) { nblFail('압력은 0 bar 이상', f2p); return; }
+      if (f1p < 21 || f1p > 100) { nblFail('현재 산소(f1) <b>21 ~ 100%</b>', f2p); return; }
+      if (f2p < 21 || f2p > 40) { nblFail('목표 산소(f2) <b>21 ~ 40%</b>', f2p); return; }
+      if (P2 <= P1) { nblFail('⚠️ <b>목표 압력이 현재 잔압보다 커야 합니다.</b>', f2p); return; }
 
       const f1 = f1p / 100, f2 = f2p / 100, air = NBL_AIR_O2 / 100;
       const span = P2 - P1;
@@ -3298,19 +3451,18 @@
 
       // 예외 1) 이미 산소가 너무 많아 공기만으로 희석 불가 → 잔압 일부 배출(블리드) 안내
       if (dPO2 < -1e-9) {
-        let msg = '⚠️ <b>공기만으로 희석 불가 — 잔압 일부 배출 필요</b><br>현재 잔압 ' + nblFmt(P1) + ' bar의 ' + nblFmt(f1p) + '% 기체는 목표 ' + nblFmt(f2p) + '%보다 산소가 많습니다.';
+        let msg = '⚠️ <b>공기만으로 희석 불가 — 잔압 일부 배출 필요</b>';
         if (f1 > air) {
           const bleedTo = P2 * (f2 - air) / (f1 - air);
           if (bleedTo > 0.05) {
-            msg += '<br>• 잔압을 <b>' + nblFmt(bleedTo) + ' bar까지 배출(블리드)</b>한 뒤 공기(Air)로 ' + nblFmt(P2) + ' bar까지 채우면 목표 ' + nblFmt(f2p) + '%에 도달합니다.';
+            msg += '<br>• 잔압을 <b>' + nblFmt(bleedTo) + ' bar까지 배출</b> → 공기로 ' + nblFmt(P2) + ' bar';
           } else {
-            msg += '<br>• 잔압을 <b>모두 배출(0 bar)</b>한 뒤 공기(Air)로 ' + nblFmt(P2) + ' bar까지 채우면 목표 ' + nblFmt(f2p) + '%에 도달합니다.';
+            msg += '<br>• 잔압을 <b>모두 배출(0 bar)</b> → 공기로 ' + nblFmt(P2) + ' bar';
           }
           const emptyO2 = (f2 - air) / 0.79 * P2;
           if (emptyO2 > 0.05) {
-            msg += '<br>• 완전히 비우고 새로 채우면: 100% 산소 <b>' + nblFmt(emptyO2) + ' bar</b> → 공기로 ' + nblFmt(P2) + ' bar까지.';
+            msg += '<br>• 완전 배출 후: 100% 산소 <b>' + nblFmt(emptyO2) + ' bar</b> → 공기 ' + nblFmt(P2) + ' bar';
           }
-          msg += '<br>• 잔압을 조금 더 낮게 배출하면 그만큼 100% 산소를 추가할 수 있습니다.';
         }
         nblFail(msg, f2p);
         return;
@@ -3318,7 +3470,7 @@
 
       // 예외 2) 필요한 산소 추가량이 전체 충전량(P2 − P1)을 초과 → 도달 불가
       if (dPO2 > span + 1e-9) {
-        nblFail('⛔ <b>목표 산소 비율에 도달할 수 없습니다.</b><br>100% 산소로 ' + nblFmt(o2End) + ' bar까지 채워야 하지만, 목표 압력 ' + nblFmt(P2) + ' bar까지 넣을 수 있는 양은 ' + nblFmt(span) + ' bar뿐입니다. 잔압을 더 배출하거나 목표 비율을 낮춰 다시 계산하세요.', f2p);
+        nblFail('⛔ <b>목표 산소 비율에 도달할 수 없습니다.</b><br>100% 산소 ' + nblFmt(o2End) + ' bar 필요 · 충전 여유 ' + nblFmt(span) + ' bar', f2p);
         return;
       }
 
@@ -3347,10 +3499,124 @@
       if (fx) {
         fx.style.display = 'block';
         fx.innerHTML =
-          '<b>계산식</b> <span class="nbl-fx">ΔP_O₂ = (f2×P2 − f1×P1 − 0.21×(P2−P1)) ÷ 0.79</span><br>' +
-          '<span class="nbl-fx">= (' + f2.toFixed(2) + '×' + nblRaw(P2) + ' − ' + f1.toFixed(2) + '×' + nblRaw(P1) + ' − 0.21×' + nblRaw(span) + ') ÷ 0.79 = ' + nblFmt(dPO2) + ' bar</span><br>' +
-          '<span class="nbl-fx">산소 목표 압력 = P1 + ΔP_O₂ = ' + nblRaw(P1) + ' + ' + nblFmt(dPO2) + ' = ' + nblFmt(o2End) + ' bar · 공기 탑오프 = P2 − 산소 목표 압력 = ' + nblFmt(airAdd) + ' bar</span>';
+          '<span class="nbl-fx">ΔP_O₂ = (' + f2.toFixed(2) + '×' + nblRaw(P2) + ' − ' + f1.toFixed(2) + '×' + nblRaw(P1) + ' − 0.21×' + nblRaw(span) + ') ÷ 0.79 = ' + nblFmt(dPO2) + ' bar</span><br>' +
+          '<span class="nbl-fx">O₂ 목표 압력 = ' + nblRaw(P1) + ' + ' + nblFmt(dPO2) + ' = ' + nblFmt(o2End) + ' bar · 공기 탑오프 = ' + nblFmt(airAdd) + ' bar</span>';
       }
+    }
+
+    // ---------- 📐 테크니컬 기체 공식 (v2.9) ----------
+    let tfRmv = NaN;
+    function tfTrim(n, d) {
+      const s = Number(n).toFixed(d == null ? 1 : d);
+      return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s;
+    }
+    function tfShowErr(id, msg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (msg) { el.textContent = msg; el.style.display = 'block'; }
+      else { el.textContent = ''; el.style.display = 'none'; }
+    }
+    // 1) 수심 ↔ 압력 : bar = (m ÷ 10) + 1 · m = (bar − 1) × 10
+    function tfDepthInput() {
+      const d = nblNum('tfDepth');
+      const barEl = document.getElementById('tfBar');
+      if (isNaN(d) || d < 0) { tfShowErr('tfDepthErr', '수심은 0 m 이상'); setTxt('tfDepthSum', '—'); return; }
+      tfShowErr('tfDepthErr', '');
+      const bar = d / 10 + 1;
+      if (document.activeElement !== barEl) barEl.value = tfTrim(bar, 2);
+      setTxt('tfDepthSum', tfTrim(d, 2) + ' m ⇄ ' + tfTrim(bar, 2) + ' bar');
+    }
+    function tfBarInput() {
+      const b = nblNum('tfBar');
+      const dEl = document.getElementById('tfDepth');
+      if (isNaN(b) || b < 1) { tfShowErr('tfDepthErr', '절대압은 1 bar 이상'); setTxt('tfDepthSum', '—'); return; }
+      tfShowErr('tfDepthErr', '');
+      const d = (b - 1) * 10;
+      if (document.activeElement !== dEl) dEl.value = tfTrim(d, 2);
+      setTxt('tfDepthSum', tfTrim(d, 2) + ' m ⇄ ' + tfTrim(b, 2) + ' bar');
+    }
+    // 2) 산소 부분압 pO₂ = O₂% × ((m ÷ 10) + 1)
+    function tfPo2Calc() {
+      const d = nblNum('tfPo2Depth'), o2 = nblNum('tfPo2O2');
+      const box = document.getElementById('tfPo2Box');
+      const note = document.getElementById('tfPo2Note');
+      if (isNaN(d) || isNaN(o2) || d < 0 || o2 <= 0 || o2 > 100) {
+        tfShowErr('tfPo2Err', '수심 0 m 이상 · O₂ 1~100%');
+        setTxt('tfPo2Val', '—'); setTxt('tfPo2Sum', '—'); setTxt('tfPo2Fx', '');
+        box.classList.remove('warn', 'danger'); note.className = 'tf-note'; note.textContent = '권장 1.4 · 최대 1.6 bar';
+        return;
+      }
+      tfShowErr('tfPo2Err', '');
+      const po2 = (o2 / 100) * (d / 10 + 1);
+      const txt = po2.toFixed(2);
+      setTxt('tfPo2Val', txt);
+      setTxt('tfPo2Sum', txt + ' bar');
+      setTxt('tfPo2Fx', 'pO₂ = ' + (o2 / 100).toFixed(2) + ' × (' + tfTrim(d, 1) + ' ÷ 10 + 1) = ' + txt + ' bar');
+      box.classList.remove('warn', 'danger'); note.className = 'tf-note';
+      if (po2 > 1.6) { box.classList.add('danger'); note.classList.add('danger'); note.textContent = '⛔ 1.6 bar 초과 — 사용 금지'; }
+      else if (po2 > 1.4) { box.classList.add('warn'); note.classList.add('warn'); note.textContent = '⚠️ 1.4 bar 초과 — 최대 1.6 bar'; }
+      else { note.textContent = '권장 1.4 · 최대 1.6 bar'; }
+    }
+    // 3) EAD = ((m + 10) × (N₂% ÷ 79)) − 10 · END = ((m + 10) × (1 − He%)) − 10 · N₂% = 100 − O₂ − He
+    function tfEadCalc() {
+      const d = nblNum('tfEadDepth'), o2 = nblNum('tfEadO2'), he = nblNum('tfEadHe');
+      if (isNaN(d) || isNaN(o2) || isNaN(he) || d < 0 || o2 <= 0 || he < 0 || o2 > 100 || he > 100 || o2 + he > 100) {
+        tfShowErr('tfEadErr', '수심 0 m 이상 · O₂ + He ≤ 100%');
+        setTxt('tfEadVal', '—'); setTxt('tfEndVal', '—'); setTxt('tfEadSum', '—'); setTxt('tfEadFx', '');
+        return;
+      }
+      tfShowErr('tfEadErr', '');
+      const n2 = 100 - o2 - he;
+      const ead = n2 > 0 ? Math.max(0, (d + 10) * (n2 / 79) - 10) : null;
+      const end = Math.max(0, (d + 10) * (1 - he / 100) - 10);
+      const eadTxt = ead === null ? '—' : tfTrim(ead, 1);
+      const endTxt = tfTrim(end, 1);
+      setTxt('tfEadVal', eadTxt);
+      setTxt('tfEndVal', endTxt);
+      setTxt('tfEadSum', 'EAD ' + eadTxt + ' m · END ' + endTxt + ' m');
+      let fxTxt = 'N₂ = 100 − ' + tfTrim(o2, 1) + ' − ' + tfTrim(he, 1) + ' = ' + tfTrim(n2, 1) + '%';
+      if (ead !== null) fxTxt += ' · EAD = ((' + tfTrim(d, 1) + ' + 10) × (' + tfTrim(n2, 1) + ' ÷ 79)) − 10 = ' + eadTxt + ' m';
+      fxTxt += ' · END = ((' + tfTrim(d, 1) + ' + 10) × (1 − ' + (he / 100).toFixed(2) + ')) − 10 = ' + endTxt + ' m';
+      setTxt('tfEadFx', fxTxt);
+    }
+    // 4) SAC = 사용 bar ÷ ((평균수심 ÷ 10 + 1) × 분) · RMV = SAC × L · 필요 기체량 = (수심 ÷ 10 + 1) × RMV × 분
+    function tfSacCalc() {
+      const d = nblNum('tfSacDepth'), t = nblNum('tfSacTime'), used = nblNum('tfSacUsed'), cyl = nblNum('tfSacCyl');
+      if (isNaN(d) || isNaN(t) || isNaN(used) || isNaN(cyl) || d < 0 || t <= 0 || used < 0 || cyl <= 0) {
+        tfShowErr('tfSacErr', '평균수심·시간(>0)·사용압·용량(>0)');
+        setTxt('tfSacVal', '—'); setTxt('tfRmvVal', '—'); setTxt('tfSacFx', '');
+        tfRmv = NaN;
+        tfGasCalc();
+        return;
+      }
+      tfShowErr('tfSacErr', '');
+      const sac = used / ((d / 10 + 1) * t);
+      const rmv = sac * cyl;
+      tfRmv = rmv;
+      setTxt('tfSacVal', sac.toFixed(1));
+      setTxt('tfRmvVal', tfTrim(rmv, 1));
+      setTxt('tfSacFx', 'SAC = ' + tfTrim(used, 1) + ' ÷ ((' + tfTrim(d, 1) + ' ÷ 10 + 1) × ' + tfTrim(t, 1) + ') = ' + sac.toFixed(1) + ' bar/min · RMV = ' + sac.toFixed(1) + ' × ' + tfTrim(cyl, 1) + ' = ' + tfTrim(rmv, 1) + ' L/min');
+      tfGasCalc();
+    }
+    function tfGasCalc() {
+      const gd = nblNum('tfGasDepth'), gt = nblNum('tfGasTime');
+      if (!isFinite(tfRmv) || isNaN(gd) || isNaN(gt) || gd < 0 || gt < 0) {
+        tfShowErr('tfGasErr', '목표 수심·시간을 입력하세요');
+        setTxt('tfGasVal', '—'); setTxt('tfGasFx', '');
+        setTxt('tfSacSum', isFinite(tfRmv) ? 'RMV ' + tfTrim(tfRmv, 1) + ' L/min' : '—');
+        return;
+      }
+      tfShowErr('tfGasErr', '');
+      const need = (gd / 10 + 1) * tfRmv * gt;
+      setTxt('tfGasVal', tfTrim(need, 0));
+      setTxt('tfGasFx', '필요 기체량 = (' + tfTrim(gd, 1) + ' ÷ 10 + 1) × ' + tfTrim(tfRmv, 1) + ' × ' + tfTrim(gt, 1) + ' = ' + tfTrim(need, 0) + ' L');
+      setTxt('tfSacSum', 'RMV ' + tfTrim(tfRmv, 1) + ' L/min · ' + tfTrim(need, 0) + ' L');
+    }
+    function tfInit() {
+      tfDepthInput();
+      tfPo2Calc();
+      tfEadCalc();
+      tfSacCalc();
     }
 
     // ---------- 플래너 ----------
@@ -3940,6 +4206,7 @@
       if (inputEl) inputEl.addEventListener('change', function () { nxOnO2Blur(this.value); });
       nxRenderAll();
       nblCalc();
+      tfInit();
     }
 
     window.onload = function() {
@@ -3952,11 +4219,11 @@
     };
   </script>
 
-  <!-- 서비스워커 등록 (v2.8): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
+  <!-- 서비스워커 등록 (v2.9): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=2.8', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
+        navigator.serviceWorker.register('./sw.js?v=2.9', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
       });
     }
   </script>
