@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>스쿠버홀릭 다이빙 로그북</title>
-  <link rel="manifest" href="manifest.json?v=2.9">
+  <link rel="manifest" href="manifest.json?v=2.10">
   <meta name="theme-color" content="#0d3b66">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="다이빙로그">
-  <link rel="apple-touch-icon" href="icon.png?v=2.9">
+  <link rel="apple-touch-icon" href="icon.png?v=2.10">
   
   <style>
     *, *:before, *:after { box-sizing: border-box; }
@@ -1139,6 +1139,28 @@
     .nx-t3-rnt { color: #0d3b66; font-weight: 800; line-height: 1.1; }
     .nx-t3-andl { color: #166534; font-weight: 800; line-height: 1.1; border-top: 1px dotted #cbd5e1; margin-top: 1px; padding-top: 1px; }
     .nx-footnote { text-align: center; font-size: 0.62rem; color: #94a3b8; margin: 14px 0 4px 0; line-height: 1.5; word-break: keep-all; }
+    /* ===== 🛢️ 탱크 충전 구분 라벨 (v2.10) ===== */
+    .nx-section-sep {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 4px 10px 4px;
+      font-size: clamp(0.68rem, 2.6vw, 0.74rem);
+      font-weight: 800;
+      color: #557a95;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .nx-section-sep::before,
+    .nx-section-sep::after {
+      content: "";
+      flex: 1 1 0;
+      height: 1px;
+      background: #c9dcea;
+    }
+    .nx-section-sep span { flex-shrink: 0; }
+
     /* ===== 회차별 상세 정보 접기/펼치기 토글 (v2.4) ===== */
     /* 상세 정보가 접힌 상태에서 1·2회차가 한 화면에 들어오도록 작성 화면 여백만 살짝 압축 */
     #viewForm .card { padding: 12px; margin-bottom: 10px; }
@@ -1668,78 +1690,9 @@
       <div class="nx-memo" id="nxMemo"></div>
     </div>
 
-    <!-- 🧪 나이트록스 부분압 충전 계산기 (v2.8) -->
-    <div class="card" id="cardBlend">
-      <div class="card-title"><span>🧪 ② 나이트록스 충전 계산기 · 부분압법</span></div>
-
-      <div class="nbl-caution" role="note">
-        <span class="nbl-caution-t">⚠️ 교육·참고용 — 자격을 갖춘 블렌더만</span>
-        100% 산소는 <b>O₂ Clean</b> 실린더·장비와 블렌더 자격 필수. 충전 후 <b>산소 분석기로 실측</b> → <b>O₂% · MOD · 날짜</b> 라벨링.
-      </div>
-
-      <div class="nbl-grid">
-        <div class="nbl-field">
-          <label for="nblP1">현재 잔압 (P1)</label>
-          <div class="nbl-unit">
-            <input type="number" id="nblP1" min="0" max="300" step="10" inputmode="numeric" value="50" oninput="nblCalc()" aria-label="현재 실린더 잔압 P1 (bar)">
-            <span>bar</span>
-          </div>
-        </div>
-        <div class="nbl-field">
-          <label for="nblF1">현재 산소 (f1)</label>
-          <div class="nbl-unit">
-            <input type="number" id="nblF1" min="21" max="100" step="1" inputmode="numeric" value="32" oninput="nblCalc()" onchange="nblClampF1(this)" aria-label="현재 산소 비율 f1 (%)">
-            <span>%</span>
-          </div>
-        </div>
-        <div class="nbl-field">
-          <label for="nblP2">목표 압력 (P2)</label>
-          <div class="nbl-unit">
-            <input type="number" id="nblP2" min="0" max="300" step="10" inputmode="numeric" value="210" oninput="nblCalc()" aria-label="목표 충전 압력 P2 (bar)">
-            <span>bar</span>
-          </div>
-        </div>
-        <div class="nbl-field">
-          <label for="nblF2">목표 산소 (f2)</label>
-          <div class="nbl-unit">
-            <input type="number" id="nblF2" min="21" max="40" step="1" inputmode="numeric" value="36" oninput="nblCalc()" onchange="nblClampF2(this)" aria-label="목표 산소 비율 f2 (%)">
-            <span>%</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="nx-sub-label" style="margin-top:10px;">목표 산소 빠른 선택 (f2)</div>
-      <div class="nbl-chips" id="nblChips">
-        <button type="button" class="nbl-chip" data-f2="32" onclick="nblSetF2(32)">EANx 32%</button>
-        <button type="button" class="nbl-chip active" data-f2="36" onclick="nblSetF2(36)">EANx 36%</button>
-        <button type="button" class="nbl-chip" data-f2="40" onclick="nblSetF2(40)">EANx 40%</button>
-      </div>
-
-      <div class="nbl-airline">탑오프 공기 · O₂ 21% 고정 (건조 공기 20.9~21%)</div>
-
-      <div class="nbl-result" id="nblResult">
-        <div class="nbl-step nbl-step-o2">
-          <div class="nbl-step-k">① 100% 산소(O₂) 충전</div>
-          <div class="nbl-step-v"><span id="nblO2End">82.9</span><small>bar까지</small></div>
-          <div class="nbl-step-sub">현재 <span id="nblP1Show">50</span> bar에서 100% 산소 <b id="nblO2Add">+32.9 bar</b> 추가</div>
-        </div>
-        <div class="nbl-down">↓ 공기(Air)로 채움</div>
-        <div class="nbl-step nbl-step-air">
-          <div class="nbl-step-k">② 공기(Air · 21%) 탑오프</div>
-          <div class="nbl-step-v"><span id="nblP2Show">210</span><small>bar까지</small></div>
-          <div class="nbl-step-sub">공기 <b id="nblAirAdd">+127.1 bar</b> 추가</div>
-        </div>
-        <div class="nbl-sentence" id="nblSentence">100% 산소 82.9 bar까지 충전 → 공기(Air) 210 bar까지 탑오프</div>
-      </div>
-
-      <div class="nbl-error" id="nblError" role="alert"></div>
-
-      <div class="nx-memo" id="nblFormula"></div>
-    </div>
-
-    <!-- 📐 테크니컬 기체 공식 (v2.9) -->
+    <!-- 📐 테크니컬 기체 공식 (v2.9 · v2.10 순서 ②) -->
     <div class="card tf-card" id="cardTechGas">
-      <div class="card-title"><span>📏 ③ 테크니컬 기체 공식</span></div>
+      <div class="card-title"><span>📏 ② 테크니컬 기체 공식</span></div>
 
       <!-- 수심 ↔ 압력 -->
       <details class="nx-details tf-item" id="tfDepthDetails">
@@ -1860,9 +1813,9 @@
       </details>
     </div>
 
-    <!-- ④ EANx 32 다이브 플래너 -->
+    <!-- ③ EANx 32 다이브 플래너 (v2.10 순서 ③) -->
     <div class="card" id="cardPlanner">
-      <div class="card-title"><span>🤿 ④ EANx 32 다이브 플래너</span></div>
+      <div class="card-title"><span>🤿 ③ EANx 32 다이브 플래너</span></div>
       <div class="nx-note-line" style="margin-top:0;">PADI EANx 32 RDP 슬레이트 테이블 1 → 2 → 3 순서로 계산합니다. 표에 없는 수심·시간은 항상 다음 값으로 올림합니다.</div>
 
       <!-- STEP 1 -->
@@ -1983,6 +1936,78 @@
       </details>
     </div>
 
+    <!-- 🛢️ 탱크 충전 (블렌더용) 구분 라벨 (v2.10) -->
+    <div class="nx-section-sep" role="heading" aria-level="2"><span>🛢️ 탱크 충전 (블렌더용)</span></div>
+
+    <!-- 🧪 나이트록스 부분압 충전 계산기 (v2.8 · v2.10 순서 ④, 탱크 충전 섹션) -->
+    <div class="card" id="cardBlend">
+      <div class="card-title"><span>🧪 ④ 나이트록스 충전 계산기 · 부분압법</span></div>
+
+      <div class="nbl-caution" role="note">
+        <span class="nbl-caution-t">⚠️ 교육·참고용 — 자격을 갖춘 블렌더만</span>
+        100% 산소는 <b>O₂ Clean</b> 실린더·장비와 블렌더 자격 필수. 충전 후 <b>산소 분석기로 실측</b> → <b>O₂% · MOD · 날짜</b> 라벨링.
+      </div>
+
+      <div class="nbl-grid">
+        <div class="nbl-field">
+          <label for="nblP1">현재 잔압 (P1)</label>
+          <div class="nbl-unit">
+            <input type="number" id="nblP1" min="0" max="300" step="10" inputmode="numeric" value="50" oninput="nblCalc()" aria-label="현재 실린더 잔압 P1 (bar)">
+            <span>bar</span>
+          </div>
+        </div>
+        <div class="nbl-field">
+          <label for="nblF1">현재 산소 (f1)</label>
+          <div class="nbl-unit">
+            <input type="number" id="nblF1" min="21" max="100" step="1" inputmode="numeric" value="32" oninput="nblCalc()" onchange="nblClampF1(this)" aria-label="현재 산소 비율 f1 (%)">
+            <span>%</span>
+          </div>
+        </div>
+        <div class="nbl-field">
+          <label for="nblP2">목표 압력 (P2)</label>
+          <div class="nbl-unit">
+            <input type="number" id="nblP2" min="0" max="300" step="10" inputmode="numeric" value="210" oninput="nblCalc()" aria-label="목표 충전 압력 P2 (bar)">
+            <span>bar</span>
+          </div>
+        </div>
+        <div class="nbl-field">
+          <label for="nblF2">목표 산소 (f2)</label>
+          <div class="nbl-unit">
+            <input type="number" id="nblF2" min="21" max="40" step="1" inputmode="numeric" value="36" oninput="nblCalc()" onchange="nblClampF2(this)" aria-label="목표 산소 비율 f2 (%)">
+            <span>%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nx-sub-label" style="margin-top:10px;">목표 산소 빠른 선택 (f2)</div>
+      <div class="nbl-chips" id="nblChips">
+        <button type="button" class="nbl-chip" data-f2="32" onclick="nblSetF2(32)">EANx 32%</button>
+        <button type="button" class="nbl-chip active" data-f2="36" onclick="nblSetF2(36)">EANx 36%</button>
+        <button type="button" class="nbl-chip" data-f2="40" onclick="nblSetF2(40)">EANx 40%</button>
+      </div>
+
+      <div class="nbl-airline">탑오프 공기 · O₂ 21% 고정 (건조 공기 20.9~21%)</div>
+
+      <div class="nbl-result" id="nblResult">
+        <div class="nbl-step nbl-step-o2">
+          <div class="nbl-step-k">① 100% 산소(O₂) 충전</div>
+          <div class="nbl-step-v"><span id="nblO2End">82.9</span><small>bar까지</small></div>
+          <div class="nbl-step-sub">현재 <span id="nblP1Show">50</span> bar에서 100% 산소 <b id="nblO2Add">+32.9 bar</b> 추가</div>
+        </div>
+        <div class="nbl-down">↓ 공기(Air)로 채움</div>
+        <div class="nbl-step nbl-step-air">
+          <div class="nbl-step-k">② 공기(Air · 21%) 탑오프</div>
+          <div class="nbl-step-v"><span id="nblP2Show">210</span><small>bar까지</small></div>
+          <div class="nbl-step-sub">공기 <b id="nblAirAdd">+127.1 bar</b> 추가</div>
+        </div>
+        <div class="nbl-sentence" id="nblSentence">100% 산소 82.9 bar까지 충전 → 공기(Air) 210 bar까지 탑오프</div>
+      </div>
+
+      <div class="nbl-error" id="nblError" role="alert"></div>
+
+      <div class="nx-memo" id="nblFormula"></div>
+    </div>
+
     <!-- 안전 규칙 · 비행 금지 시간 -->
     <div class="card" id="cardNxRules">
       <div class="card-title"><span>✈️ 비행 금지 시간 · 안전 규칙</span></div>
@@ -2032,7 +2057,7 @@
     </div>
 
     <div class="nx-footnote">
-      v2.9 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD = (PO₂ × 10 ÷ O₂%) − 10<br>
+      v2.10 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD = (PO₂ × 10 ÷ O₂%) − 10<br>
       부분압 충전 ΔP_O₂ = (f2·P2 − f1·P1 − 0.21·(P2 − P1)) ÷ 0.79 · bar = (m ÷ 10) + 1 · pO₂ = O₂% × (m ÷ 10 + 1)<br>
       EAD = ((m + 10) × (N₂% ÷ 79)) − 10 · END = ((m + 10) × (1 − He%)) − 10 · SAC = bar ÷ ((평균수심 ÷ 10 + 1) × 분) · RMV = SAC × L<br>
       교육·참고용이며 실제 다이빙 계획은 반드시 산소 분석기 측정값과 다이브 컴퓨터를 기준으로 하세요.
@@ -4219,11 +4244,11 @@
     };
   </script>
 
-  <!-- 서비스워커 등록 (v2.9): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
+  <!-- 서비스워커 등록 (v2.10): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=2.9', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
+        navigator.serviceWorker.register('./sw.js?v=2.10', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
       });
     }
   </script>
