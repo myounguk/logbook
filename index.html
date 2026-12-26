@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>스쿠버홀릭 다이빙 로그북</title>
-  <link rel="manifest" href="manifest.json?v=2.10">
+  <link rel="manifest" href="manifest.json?v=2.11">
   <meta name="theme-color" content="#0d3b66">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="다이빙로그">
-  <link rel="apple-touch-icon" href="icon.png?v=2.10">
+  <link rel="apple-touch-icon" href="icon.png?v=2.11">
   
   <style>
     *, *:before, *:after { box-sizing: border-box; }
@@ -1161,6 +1161,79 @@
     }
     .nx-section-sep span { flex-shrink: 0; }
 
+    /* ===== 🗂️ 나이트록스 카드 접기/펼치기 아코디언 (v2.11) ===== */
+    details.card.nx-acc { padding: 0; }
+    details.nx-acc > summary.card-title {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "title caret" "sum caret";
+      align-items: center;
+      column-gap: 8px;
+      row-gap: 5px;
+      margin: 0;
+      padding: 11px 13px;
+      border-bottom: 0;
+      white-space: normal;
+      cursor: pointer;
+      list-style: none;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    details.nx-acc > summary.card-title::-webkit-details-marker { display: none; }
+    details.nx-acc > summary.card-title::marker { content: ""; }
+    details.nx-acc[open] > summary.card-title { border-bottom: 1.5px solid #e6eef4; }
+    details.nx-acc > summary.card-title:active { background: #f2f9ff; }
+    .nx-acc-title {
+      grid-area: title;
+      min-width: 0;
+      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+      font-weight: 700;
+      color: #0d3b66;
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+      white-space: normal;
+      word-break: keep-all;
+    }
+    .nx-acc-sum {
+      grid-area: sum;
+      justify-self: start;
+      display: block;
+      max-width: 100%;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #e6f7ff;
+      border: 1px solid #91d5ff;
+      color: #0050b3;
+      font-size: clamp(0.68rem, 2.8vw, 0.76rem);
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    details.nx-acc[open] .nx-acc-sum { background: #f1f9ff; border-color: #cbe7fa; color: #0077b6; }
+    .nx-acc-caret {
+      grid-area: caret;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e6f4fb;
+      border: 1px solid #cbe7fa;
+      color: #0077b6;
+      font-size: 0.82rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .nx-acc-caret::after { content: "▾"; }
+    details.nx-acc[open] .nx-acc-caret::after { content: "▴"; }
+    .nx-acc-body { padding: 12px 14px 14px; }
+    .nx-acc-body > :first-child { margin-top: 0 !important; }
+
     /* ===== 회차별 상세 정보 접기/펼치기 토글 (v2.4) ===== */
     /* 상세 정보가 접힌 상태에서 1·2회차가 한 화면에 들어오도록 작성 화면 여백만 살짝 압축 */
     #viewForm .card { padding: 12px; margin-bottom: 10px; }
@@ -1658,9 +1731,14 @@
       </div>
     </details>
 
-    <!-- ① MOD (최대 운영 수심) 계산기 -->
-    <div class="card" id="cardMod">
-      <div class="card-title"><span>🧮 ① MOD (최대 운영 수심) 계산기</span></div>
+    <!-- ① MOD (최대 운영 수심) 계산기 (v2.11 접기/펼치기 · 기본 펼침) -->
+    <details class="card nx-acc" id="cardMod" open>
+      <summary class="card-title">
+        <span class="nx-acc-title">🧮 ① MOD (최대 운영 수심) 계산기</span>
+        <span class="nx-acc-sum" id="nxModSum">EANx 32% · 33.75m</span>
+        <span class="nx-acc-caret" aria-hidden="true"></span>
+      </summary>
+      <div class="nx-acc-body">
 
       <div class="nx-presets" id="nxPresets">
         <button type="button" class="nx-preset" data-o2="21" onclick="nxSetO2(21)">Air 21%</button>
@@ -1688,11 +1766,17 @@
       </div>
 
       <div class="nx-memo" id="nxMemo"></div>
-    </div>
+      </div>
+    </details>
 
-    <!-- 📐 테크니컬 기체 공식 (v2.9 · v2.10 순서 ②) -->
-    <div class="card tf-card" id="cardTechGas">
-      <div class="card-title"><span>📏 ② 테크니컬 기체 공식</span></div>
+    <!-- 📐 테크니컬 기체 공식 (v2.9 · v2.10 순서 ② · v2.11 접기/펼치기 · 기본 접힘) -->
+    <details class="card tf-card nx-acc" id="cardTechGas">
+      <summary class="card-title">
+        <span class="nx-acc-title">📏 ② 테크니컬 기체 공식</span>
+        <span class="nx-acc-sum" id="tfCardSum">4종 계산기</span>
+        <span class="nx-acc-caret" aria-hidden="true"></span>
+      </summary>
+      <div class="nx-acc-body">
 
       <!-- 수심 ↔ 압력 -->
       <details class="nx-details tf-item" id="tfDepthDetails">
@@ -1811,11 +1895,17 @@
           <div class="tf-fx" id="tfGasFx"></div>
         </div>
       </details>
-    </div>
+      </div>
+    </details>
 
-    <!-- ③ EANx 32 다이브 플래너 (v2.10 순서 ③) -->
-    <div class="card" id="cardPlanner">
-      <div class="card-title"><span>🤿 ③ EANx 32 다이브 플래너</span></div>
+    <!-- ③ EANx 32 다이브 플래너 (v2.10 순서 ③ · v2.11 접기/펼치기 · 기본 접힘) -->
+    <details class="card nx-acc" id="cardPlanner">
+      <summary class="card-title">
+        <span class="nx-acc-title">🤿 ③ EANx 32 다이브 플래너</span>
+        <span class="nx-acc-sum" id="nxPlannerSum">24m/30분 → PG M</span>
+        <span class="nx-acc-caret" aria-hidden="true"></span>
+      </summary>
+      <div class="nx-acc-body">
       <div class="nx-note-line" style="margin-top:0;">PADI EANx 32 RDP 슬레이트 테이블 1 → 2 → 3 순서로 계산합니다. 표에 없는 수심·시간은 항상 다음 값으로 올림합니다.</div>
 
       <!-- STEP 1 -->
@@ -1934,14 +2024,20 @@
 
         </div>
       </details>
-    </div>
+      </div>
+    </details>
 
     <!-- 🛢️ 탱크 충전 (블렌더용) 구분 라벨 (v2.10) -->
     <div class="nx-section-sep" role="heading" aria-level="2"><span>🛢️ 탱크 충전 (블렌더용)</span></div>
 
-    <!-- 🧪 나이트록스 부분압 충전 계산기 (v2.8 · v2.10 순서 ④, 탱크 충전 섹션) -->
-    <div class="card" id="cardBlend">
-      <div class="card-title"><span>🧪 ④ 나이트록스 충전 계산기 · 부분압법</span></div>
+    <!-- 🧪 나이트록스 부분압 충전 계산기 (v2.8 · v2.10 순서 ④, 탱크 충전 섹션 · v2.11 접기/펼치기 · 기본 접힘) -->
+    <details class="card nx-acc" id="cardBlend">
+      <summary class="card-title">
+        <span class="nx-acc-title">🧪 ④ 나이트록스 충전 계산기 · 부분압법</span>
+        <span class="nx-acc-sum" id="nblBlendSum">82.9 → 210 bar</span>
+        <span class="nx-acc-caret" aria-hidden="true"></span>
+      </summary>
+      <div class="nx-acc-body">
 
       <div class="nbl-caution" role="note">
         <span class="nbl-caution-t">⚠️ 교육·참고용 — 자격을 갖춘 블렌더만</span>
@@ -2006,7 +2102,8 @@
       <div class="nbl-error" id="nblError" role="alert"></div>
 
       <div class="nx-memo" id="nblFormula"></div>
-    </div>
+      </div>
+    </details>
 
     <!-- 안전 규칙 · 비행 금지 시간 -->
     <div class="card" id="cardNxRules">
@@ -2057,7 +2154,7 @@
     </div>
 
     <div class="nx-footnote">
-      v2.10 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD = (PO₂ × 10 ÷ O₂%) − 10<br>
+      v2.11 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD = (PO₂ × 10 ÷ O₂%) − 10<br>
       부분압 충전 ΔP_O₂ = (f2·P2 − f1·P1 − 0.21·(P2 − P1)) ÷ 0.79 · bar = (m ÷ 10) + 1 · pO₂ = O₂% × (m ÷ 10 + 1)<br>
       EAD = ((m + 10) × (N₂% ÷ 79)) − 10 · END = ((m + 10) × (1 − He%)) − 10 · SAC = bar ÷ ((평균수심 ÷ 10 + 1) × 분) · RMV = SAC × L<br>
       교육·참고용이며 실제 다이빙 계획은 반드시 산소 분석기 측정값과 다이브 컴퓨터를 기준으로 하세요.
@@ -3386,6 +3483,7 @@
       const fStr = f.toFixed(2);
       setTxt('nxMod14', mod14.toFixed(2));
       setTxt('nxMod16', mod16.toFixed(2));
+      setTxt('nxModSum', (o2 === 21 ? 'Air 21%' : 'EANx ' + (Math.round(o2 * 10) / 10) + '%') + ' · ' + mod14.toFixed(2) + 'm');
       setTxt('nxFormula14', `(1.4 × 10 ÷ ${fStr}) − 10 = ${mod14.toFixed(2)}m`);
       setTxt('nxFormula16', `(1.6 × 10 ÷ ${fStr}) − 10 = ${mod16.toFixed(2)}m`);
       document.querySelectorAll('#nxPresets .nx-preset').forEach(b => {
@@ -3455,6 +3553,7 @@
       if (res) res.style.display = 'none';
       if (fx) { fx.innerHTML = ''; fx.style.display = 'none'; }
       if (err) { err.innerHTML = html; err.style.display = 'block'; }
+      setTxt('nblBlendSum', '⚠️ 입력 확인');
       nblSyncChips(isFinite(f2pct) ? f2pct : NaN);
     }
     function nblCalc() {
@@ -3508,6 +3607,7 @@
       const justAir = dPO2 <= 0.05;
       setTxt('nblP1Show', nblFmt(P1));
       setTxt('nblP2Show', nblFmt(P2));
+      setTxt('nblBlendSum', nblFmt(justAir ? P1 : o2End) + ' → ' + nblFmt(P2) + ' bar');
       if (justAir) {
         setTxt('nblO2End', nblFmt(P1));
         setTxt('nblO2Add', '0.0 bar');
@@ -3752,6 +3852,7 @@
 
       if (!s1.ok && !s1.over) {
         setTxt('nxD1Pg', '-'); setTxt('nxD1Ndl', ndl + '분'); setTxt('nxD1Remain', '-'); setTxt('nxD1Stop', '-');
+        setTxt('nxPlannerSum', d + 'm · 시간 입력');
         stopEl.style.color = '#0d3b66';
         if (d >= 36) badges.innerHTML += `<span class="nx-badge nx-badge-warn">⚠️ ${d}m · PO₂ ${NX_PO2_BY_DEPTH[d].toFixed(2)} ata · 비상계획 전용</span>`;
         note.innerText = '다이빙 시간을 입력하면 압력군이 계산됩니다.';
@@ -3759,6 +3860,7 @@
       }
       if (s1.over) {
         setTxt('nxD1Pg', '초과'); setTxt('nxD1Ndl', ndl + '분'); setTxt('nxD1Remain', '0분'); setTxt('nxD1Stop', '-');
+        setTxt('nxPlannerSum', d + 'm/' + s1.t + '분 → NDL 초과');
         const over = Math.round((s1.t - ndl) * 10) / 10;
         alertBox.className = 'alert-box alert-danger';
         alertBox.innerHTML = (over <= 5
@@ -3773,6 +3875,7 @@
       }
 
       setTxt('nxD1Pg', s1.pg);
+      setTxt('nxPlannerSum', d + 'm/' + s1.t + '분 → PG ' + s1.pg);
       setTxt('nxD1Ndl', ndl + '분');
       setTxt('nxD1Remain', (s1.remain % 1 === 0 ? s1.remain : s1.remain.toFixed(1)) + '분');
       setTxt('nxD1Stop', s1.stop ? '필수' : '권장');
@@ -4225,10 +4328,52 @@
       document.getElementById('nxTable3Wrap').innerHTML = `<table class="nx-table"><thead>${th3}</thead><tbody>${r3}</tbody></table>`;
     }
 
+    // ---------- 🗂️ 나이트록스 카드 접기/펼치기 아코디언 애니메이션 (v2.11) ----------
+    // <details class="card nx-acc">의 summary를 누르면 높이를 부드럽게 늘렸다 줄이며 펼치고 접는다.
+    // (스크립트가 없어도 네이티브 details로 동작하고, prefers-reduced-motion이면 애니메이션 없이 바로 전환)
+    function nxAccordionInit() {
+      document.querySelectorAll('details.nx-acc').forEach(function (det) {
+        const sum = det.querySelector(':scope > summary');
+        const body = det.querySelector(':scope > .nx-acc-body');
+        if (!sum || !body || sum.dataset.accReady) return;
+        sum.dataset.accReady = '1';
+        let anim = null;
+        sum.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (anim) return;
+          const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (det.open) {
+            if (reduce || typeof body.animate !== 'function') { det.open = false; return; }
+            const h = body.offsetHeight;
+            body.style.overflow = 'hidden';
+            anim = body.animate(
+              [{ height: h + 'px' }, { height: '0px' }],
+              { duration: 200, easing: 'ease-in' }
+            );
+            anim.onfinish = function () { det.open = false; body.style.overflow = ''; anim = null; };
+            anim.oncancel = function () { body.style.overflow = ''; anim = null; };
+          } else {
+            det.open = true;
+            if (reduce || typeof body.animate !== 'function') return;
+            const h = body.offsetHeight;
+            if (!h) return;
+            body.style.overflow = 'hidden';
+            anim = body.animate(
+              [{ height: '0px' }, { height: h + 'px' }],
+              { duration: 230, easing: 'ease-out' }
+            );
+            anim.onfinish = function () { body.style.overflow = ''; anim = null; };
+            anim.oncancel = function () { body.style.overflow = ''; anim = null; };
+          }
+        });
+      });
+    }
+
     function nxInit() {
       nxBuildTables();
       const inputEl = document.getElementById('nxO2Input');
       if (inputEl) inputEl.addEventListener('change', function () { nxOnO2Blur(this.value); });
+      nxAccordionInit();
       nxRenderAll();
       nblCalc();
       tfInit();
@@ -4244,11 +4389,11 @@
     };
   </script>
 
-  <!-- 서비스워커 등록 (v2.10): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
+  <!-- 서비스워커 등록 (v2.11): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=2.10', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
+        navigator.serviceWorker.register('./sw.js?v=2.11', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
       });
     }
   </script>
