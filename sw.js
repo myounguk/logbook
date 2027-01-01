@@ -1,4 +1,4 @@
-/* 스쿠버홀릭 다이빙 로그북 — 서비스 워커 (v2.12)
+/* 스쿠버홀릭 다이빙 로그북 — 서비스 워커 (v2.13)
    - 앱 셸(index.html)과 같은 출처 HTML/JS는 네트워크 우선(network-first):
      온라인이면 HTTP 캐시를 건너뛰고(no-cache) 항상 최신판을 받아 캐시를 갱신한 뒤 반환한다.
      오프라인이거나 네트워크가 실패하면 사전 캐시된 index.html로 폴백한다.
@@ -6,7 +6,7 @@
    - activate에서는 같은 도메인(myounguk.github.io)의 다른 앱(flight-tracker-*, dhctop-* 등) 캐시를
      절대 건드리지 않고, 'logbook-' 접두사 캐시 중 지금 버전이 아닌 것만 지운다.
    - skipWaiting + clients.claim 으로 새 버전이 즉시 적용된다. */
-const CACHE = 'logbook-v2.12';
+const CACHE = 'logbook-v2.13';
 const ASSETS = [
   './',
   './index.html',

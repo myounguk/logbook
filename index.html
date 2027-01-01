@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>스쿠버홀릭 다이빙 로그북</title>
-  <link rel="manifest" href="manifest.json?v=2.12">
+  <link rel="manifest" href="manifest.json?v=2.13">
   <meta name="theme-color" content="#0d3b66">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="다이빙로그">
-  <link rel="apple-touch-icon" href="icon.png?v=2.12">
+  <link rel="apple-touch-icon" href="icon.png?v=2.13">
   
   <style>
     *, *:before, *:after { box-sizing: border-box; }
@@ -1383,6 +1383,87 @@
     .nx-acc-body { padding: 12px 14px 14px; }
     .nx-acc-body > :first-child { margin-top: 0 !important; }
 
+    /* ===== 🧬 IANTD EANx 부분압 충전 계산기 (v2.13) ===== */
+    .ibl-orgbar { display: flex; align-items: center; gap: 8px; background: #0d3b66; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+    .ibl-orgname { flex-shrink: 0; background: #ffd23f; color: #0d3b66; font-weight: 900; font-size: 0.86rem; letter-spacing: 0.6px; border-radius: 6px; padding: 3px 8px; line-height: 1.15; }
+    .ibl-orgdesc { min-width: 0; color: #dbeafe; font-size: clamp(0.6rem, 2.4vw, 0.68rem); font-weight: 700; line-height: 1.4; word-break: keep-all; }
+    .ibl-orgdesc b { color: #fff; font-weight: 800; }
+    .ibl-modewrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 7px; }
+    .ibl-mode { padding: 9px 4px; border-radius: 10px; border: 2px solid #91d5ff; background: #f0f9ff; color: #0d3b66; font-weight: 800; font-size: clamp(0.72rem, 2.9vw, 0.8rem); cursor: pointer; line-height: 1.25; white-space: normal; -webkit-tap-highlight-color: transparent; }
+    .ibl-mode small { display: block; font-size: clamp(0.58rem, 2.3vw, 0.64rem); font-weight: 700; color: #557a95; margin-top: 1px; }
+    .ibl-mode.active { background: #0077b6; border-color: #0077b6; color: #fff; }
+    .ibl-mode.active small { color: #cfe5f3; }
+    .ibl-modehint { font-size: clamp(0.62rem, 2.5vw, 0.68rem); font-weight: 700; color: #557a95; line-height: 1.5; word-break: keep-all; margin: 0 0 8px 0; }
+    .ibl-dbl-steps { display: flex; flex-direction: column; gap: 6px; }
+    .ibl-dbl-step { display: flex; gap: 8px; align-items: flex-start; background: #f8fafc; border: 1.5px solid #dbe7f0; border-radius: 10px; padding: 8px 10px; text-align: left; }
+    .ibl-dbl-step.ibl-dbl-o2 { background: linear-gradient(135deg, #0d3b66, #0077b6); border: none; color: #fff; box-shadow: 0 3px 10px rgba(13,59,102,0.22); }
+    .ibl-dbl-n { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #0077b6; color: #fff; font-size: 0.72rem; font-weight: 800; margin-top: 1px; }
+    .ibl-dbl-o2 .ibl-dbl-n { background: #ffd23f; color: #0d3b66; }
+    .ibl-dbl-t { min-width: 0; flex: 1 1 auto; font-size: 0.72rem; font-weight: 700; line-height: 1.45; color: #334155; word-break: keep-all; }
+    .ibl-dbl-t b { display: block; font-size: clamp(0.74rem, 3vw, 0.82rem); font-weight: 800; color: #0d3b66; }
+    .ibl-dbl-o2 .ibl-dbl-t { color: #e3f2fd; }
+    .ibl-dbl-o2 .ibl-dbl-t b { color: #fff; }
+    .ibl-dbl-v { font-size: 2rem; font-weight: 900; line-height: 1.1; margin: 2px 0; white-space: nowrap; color: #fff; }
+    .ibl-dbl-v small { font-size: 0.85rem; font-weight: 800; margin-left: 2px; }
+    .ibl-dbl-sub { display: block; font-size: clamp(0.6rem, 2.4vw, 0.66rem); font-weight: 700; color: #cfe5f3; line-height: 1.4; word-break: keep-all; }
+    .ibl-dbl-mid { font-size: 0.74rem; font-weight: 800; color: #0d3b66; margin-top: 2px; word-break: keep-all; }
+    .ibl-dbl-mid b { display: inline; font-size: 1.05rem; color: #b45309; }
+    .ibl-step-lbl { display: flex; align-items: center; gap: 6px; margin: 10px 0 6px 0; font-size: clamp(0.72rem, 2.8vw, 0.8rem); font-weight: 800; color: #0d3b66; }
+    .ibl-step-lbl:first-of-type { margin-top: 2px; }
+    .ibl-step-num { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #0077b6; color: #fff; font-size: 0.7rem; font-weight: 800; flex-shrink: 0; }
+    .ibl-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 5px; }
+    .ibl-chips-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ibl-chip {
+      padding: 7px 2px;
+      border-radius: 8px;
+      border: 1.5px solid #91d5ff;
+      background: #e6f7ff;
+      color: #0050b3;
+      font-weight: 800;
+      font-size: clamp(0.68rem, 2.6vw, 0.76rem);
+      cursor: pointer;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ibl-chip.active { background: #0077b6; border-color: #0077b6; color: #fff; }
+    .ibl-result { display: none; margin-top: 12px; }
+    .ibl-hero { border-radius: 12px; padding: 11px 12px; text-align: center; background: linear-gradient(135deg, #0d3b66, #0077b6); color: #fff; box-shadow: 0 3px 10px rgba(13,59,102,0.22); }
+    .ibl-hero-k { font-size: clamp(0.7rem, 2.8vw, 0.78rem); font-weight: 800; color: #cfe5f3; white-space: nowrap; }
+    .ibl-hero-v { font-size: 2.3rem; font-weight: 900; line-height: 1.1; letter-spacing: -0.5px; margin: 3px 0 2px 0; white-space: nowrap; }
+    .ibl-hero-v small { font-size: 0.95rem; font-weight: 800; margin-left: 3px; }
+    .ibl-hero-sub { font-size: clamp(0.6rem, 2.4vw, 0.68rem); font-weight: 700; color: #e3f2fd; line-height: 1.45; word-break: keep-all; }
+    .ibl-midgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 7px; }
+    .ibl-midcell { background: #eef7fc; border: 1.5px solid #91d5ff; border-radius: 11px; padding: 8px 5px; text-align: center; min-width: 0; }
+    .ibl-mid-k { font-size: clamp(0.6rem, 2.4vw, 0.68rem); font-weight: 800; color: #0d3b66; white-space: nowrap; letter-spacing: -0.3px; }
+    .ibl-mid-v { font-size: clamp(1.35rem, 5.6vw, 1.65rem); font-weight: 900; color: #0d3b66; line-height: 1.15; margin-top: 2px; white-space: nowrap; }
+    .ibl-mid-v small { font-size: 0.72rem; font-weight: 800; margin-left: 2px; color: #557a95; }
+    .ibl-final { margin-top: 7px; text-align: center; background: #fff7e0; border: 1px solid #fcd34d; border-radius: 9px; padding: 7px 8px; font-size: clamp(0.74rem, 3vw, 0.84rem); font-weight: 800; color: #0d3b66; word-break: keep-all; }
+    .ibl-final b { color: #b45309; }
+    .ibl-check { margin-top: 6px; text-align: center; font-size: clamp(0.64rem, 2.6vw, 0.72rem); font-weight: 800; color: #166534; background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 6px 8px; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+    .ibl-extra { display: none; margin-top: 7px; background: #fff7ed; border: 1.5px solid #fdba74; color: #9a3412; border-radius: 9px; padding: 8px 10px; font-size: 0.72rem; font-weight: 800; line-height: 1.5; word-break: keep-all; }
+    .ibl-safety { margin-top: 9px; text-align: center; background: #fff1f2; border: 1px dashed #fda4af; color: #b91c1c; border-radius: 8px; padding: 6px 8px; font-size: clamp(0.62rem, 2.5vw, 0.7rem); font-weight: 800; line-height: 1.45; word-break: keep-all; }
+    .ibl-tbl-details { margin-top: 12px; }
+    .ibl-tbl-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; padding: 8px 10px 0 10px; font-size: 0.68rem; font-weight: 800; color: #334155; }
+    .ibl-leg { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .ibl-leg-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+    .ibl-leg-target { background: #0077b6; }
+    .ibl-leg-start { background: #f59e0b; }
+    .ibl-leg-note { flex-basis: 100%; font-size: 0.62rem; font-weight: 600; color: #557a95; line-height: 1.45; word-break: keep-all; }
+    .ibl-tbl-wrap { margin: 6px 8px 0 8px; max-height: 62vh; overflow: auto; -webkit-overflow-scrolling: touch; border: 1px solid #d7e3ec; border-radius: 10px; background: #fff; }
+    table.ibl-table { border-collapse: separate; border-spacing: 0; font-size: 0.6rem; white-space: nowrap; width: auto; }
+    .ibl-table th, .ibl-table td { border-right: 1px solid #d7e3ec; border-bottom: 1px solid #d7e3ec; padding: 3px 4px; text-align: center; font-weight: 700; color: #1e293b; min-width: 26px; }
+    .ibl-table thead th { position: sticky; top: 0; z-index: 2; background: #8c1d1d; color: #fff; font-weight: 800; box-shadow: 0 1px 0 #d7e3ec; }
+    .ibl-table thead th.ibl-corner { left: 0; z-index: 3; background: #0d3b66; }
+    .ibl-table thead th.ibl-ext { background: #64748b; }
+    .ibl-table tbody th { position: sticky; left: 0; z-index: 1; background: #0d3b66; color: #fff; font-weight: 800; }
+    .ibl-table tbody tr:nth-child(even) td { background: #f1f7fc; }
+    .ibl-table td.ibl-td-tgt { background: #0077b6 !important; color: #fff !important; font-weight: 900; box-shadow: inset 0 0 0 2px #0d3b66; }
+    .ibl-table td.ibl-td-st { background: #f59e0b !important; color: #3b1d00 !important; font-weight: 900; box-shadow: inset 0 0 0 2px #b45309; }
+    .ibl-table td.ibl-td-both { background: #0077b6 !important; color: #fff !important; font-weight: 900; box-shadow: inset 0 0 0 2px #f59e0b; }
+    .ibl-morebtn { display: block; width: calc(100% - 16px); margin: 8px 8px 0 8px; padding: 9px 6px; border-radius: 9px; border: 1.5px solid #91d5ff; background: #e6f7ff; color: #0050b3; font-weight: 800; font-size: clamp(0.7rem, 2.7vw, 0.78rem); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .ibl-tbl-how { padding: 8px 10px 10px 10px; font-size: 0.66rem; font-weight: 700; color: #334155; line-height: 1.55; word-break: keep-all; }
+    .ibl-tbl-how b { color: #0d3b66; }
+
     /* ===== 회차별 상세 정보 접기/펼치기 토글 (v2.4) ===== */
     /* 상세 정보가 접힌 상태에서 1·2회차가 한 화면에 들어오도록 작성 화면 여백만 살짝 압축 */
     #viewForm .card { padding: 12px; margin-bottom: 10px; }
@@ -2286,6 +2367,158 @@
       </div>
     </details>
 
+    <!-- 🧬 IANTD EANx 부분압 충전 계산기 (v2.13 · IANTD EANx 부분압 충전표 기준 · 기본 펼침) -->
+    <details class="card nx-acc ibl-card" id="cardIantd" open>
+      <summary class="card-title">
+        <span class="nx-acc-title">🧬 ⑤ IANTD EANx 부분압 충전 계산기</span>
+        <span class="nx-acc-sum" id="iblSum">O₂ 27.8 · 공기 172.2 bar</span>
+        <span class="nx-acc-caret" aria-hidden="true"></span>
+      </summary>
+      <div class="nx-acc-body">
+
+      <div class="ibl-orgbar" role="note">
+        <span class="ibl-orgname">IANTD</span>
+        <span class="ibl-orgdesc"><b>International Association of Nitrox &amp; Technical Divers</b> · EANx 부분압 충전표 기준</span>
+      </div>
+
+      <div class="nbl-caution" role="note">
+        <span class="nbl-caution-t">⚠️ 교육·참고용 — 자격을 갖춘 블렌더만</span>
+        ※ 산소 청정 장비·전용 밸브 확인 필수 · 충전 후 반드시 <b>산소 분석기로 실측 확인</b>하세요.
+      </div>
+
+      <!-- 🔀 싱글 / 더블(한쪽 배출) 모드 전환 -->
+      <div class="ibl-modewrap" role="tablist" aria-label="충전 방식 선택">
+        <button type="button" class="ibl-mode active" id="iblModeSingle" role="tab" aria-selected="true" onclick="iblSetMode('single')">🛢️ 싱글 (1병)<small>한 병 부분압 충전</small></button>
+        <button type="button" class="ibl-mode" id="iblModeDouble" role="tab" aria-selected="false" onclick="iblSetMode('double')">🛢️🛢️ 더블 (한쪽 배출)<small>2병 · 한쪽 비워 산소 → 평형</small></button>
+      </div>
+      <div class="ibl-modehint" id="iblModeHint">한 병에 남은 기체가 있을 때: ① 순수 산소 먼저 → ② 공기(21%)로 목표 압력까지 탑오프.</div>
+
+      <div class="ibl-step-lbl"><span class="ibl-step-num">1</span>남은(현재) 탱크</div>
+      <div class="nbl-grid">
+        <div class="nbl-field">
+          <label for="iblP1">현재(남은) 압력</label>
+          <div class="nbl-unit">
+            <input type="number" id="iblP1" min="0" max="300" step="10" inputmode="numeric" value="0" oninput="iblCalc()" onchange="iblClampP(this)" aria-label="현재(남은) 탱크 압력 (bar)">
+            <span>bar</span>
+          </div>
+          <div class="ibl-chips" id="iblP1Chips">
+            <button type="button" class="ibl-chip" data-p1="0" onclick="iblSet('iblP1', 0)">0</button>
+            <button type="button" class="ibl-chip" data-p1="50" onclick="iblSet('iblP1', 50)">50</button>
+            <button type="button" class="ibl-chip" data-p1="100" onclick="iblSet('iblP1', 100)">100</button>
+          </div>
+        </div>
+        <div class="nbl-field">
+          <label for="iblF1">현재(남은) 산소 농도</label>
+          <div class="nbl-unit">
+            <input type="number" id="iblF1" min="21" max="100" step="1" inputmode="numeric" value="21" oninput="iblCalc()" onchange="iblClampF(this, 21)" aria-label="현재(남은) 기체 산소 농도 (%)">
+            <span>%</span>
+          </div>
+          <div class="ibl-chips" id="iblF1Chips">
+            <button type="button" class="ibl-chip" data-f1="21" onclick="iblSet('iblF1', 21)">21%</button>
+            <button type="button" class="ibl-chip" data-f1="32" onclick="iblSet('iblF1', 32)">32%</button>
+            <button type="button" class="ibl-chip" data-f1="36" onclick="iblSet('iblF1', 36)">36%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ibl-step-lbl"><span class="ibl-step-num">2</span>목표 충전 탱크</div>
+      <div class="nbl-grid">
+        <div class="nbl-field">
+          <label for="iblP2">목표 최종 압력</label>
+          <div class="nbl-unit">
+            <input type="number" id="iblP2" min="0" max="300" step="10" inputmode="numeric" value="200" oninput="iblCalc()" onchange="iblClampP(this)" aria-label="목표 최종 압력 (bar)">
+            <span>bar</span>
+          </div>
+          <div class="ibl-chips" id="iblP2Chips">
+            <button type="button" class="ibl-chip" data-p2="180" onclick="iblSet('iblP2', 180)">180</button>
+            <button type="button" class="ibl-chip" data-p2="200" onclick="iblSet('iblP2', 200)">200</button>
+            <button type="button" class="ibl-chip" data-p2="220" onclick="iblSet('iblP2', 220)">220</button>
+          </div>
+        </div>
+        <div class="nbl-field">
+          <label for="iblF2">목표 산소 농도 (EANx)</label>
+          <div class="nbl-unit">
+            <input type="number" id="iblF2" min="21" max="100" step="1" inputmode="numeric" value="32" oninput="iblCalc()" onchange="iblClampF(this, 32)" aria-label="목표 산소 농도 EANx (%)">
+            <span>%</span>
+          </div>
+          <div class="ibl-chips ibl-chips-4" id="iblF2Chips">
+            <button type="button" class="ibl-chip" data-f2="28" onclick="iblSet('iblF2', 28)">28%</button>
+            <button type="button" class="ibl-chip" data-f2="32" onclick="iblSet('iblF2', 32)">32%</button>
+            <button type="button" class="ibl-chip" data-f2="36" onclick="iblSet('iblF2', 36)">36%</button>
+            <button type="button" class="ibl-chip" data-f2="40" onclick="iblSet('iblF2', 40)">40%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ibl-result" id="iblResult">
+        <div class="ibl-hero">
+          <div class="ibl-hero-k">① 먼저 넣을 순수 산소(O₂)</div>
+          <div class="ibl-hero-v"><span id="iblO2">27.8</span><small>bar</small></div>
+          <div class="ibl-hero-sub" id="iblO2Sub">IANTD 표 대조: [32%, 200 bar] 28 − [21%, 0 bar] 0 = 28 bar</div>
+        </div>
+        <div class="ibl-midgrid">
+          <div class="ibl-midcell">
+            <div class="ibl-mid-k">② 산소 충전 후 게이지</div>
+            <div class="ibl-mid-v"><span id="iblO2End">27.8</span><small>bar</small></div>
+          </div>
+          <div class="ibl-midcell">
+            <div class="ibl-mid-k">③ 추가로 채울 공기(21%)</div>
+            <div class="ibl-mid-v"><span id="iblAir">172.2</span><small>bar</small></div>
+          </div>
+        </div>
+        <div class="ibl-final">→ 최종 <b id="iblFinalP">200</b> bar · <b id="iblFinalF">EANx 32%</b></div>
+        <div class="ibl-check" id="iblCheck">검산: (0×0.21 + 27.8×1.00 + 172.2×0.21) ÷ 200 = 32.0%</div>
+      </div>
+
+      <!-- 더블(한쪽 배출) 결과 카드 -->
+      <div class="ibl-result" id="iblResult2">
+        <div class="ibl-dbl-steps">
+          <div class="ibl-dbl-step">
+            <span class="ibl-dbl-n">1</span>
+            <div class="ibl-dbl-t"><b>중간밸브 잠금 → 한쪽 탱크 0 bar까지 배출</b><span>다른 한쪽은 <span id="ibl2Keep">70</span> bar · EANx <span id="ibl2KeepF">32</span>% 그대로 유지</span></div>
+          </div>
+          <div class="ibl-dbl-step ibl-dbl-o2">
+            <span class="ibl-dbl-n">2</span>
+            <div class="ibl-dbl-t"><b>비운 쪽에 순수 산소(O₂) 충전</b>
+              <div class="ibl-dbl-v"><span id="ibl2O2">45.9</span><small>bar</small></div>
+              <span class="ibl-dbl-sub" id="ibl2O2Sub">IANTD 표 참고: 46 bar ([32%, 200] 28×2 − [32%, 70] 10)</span>
+            </div>
+          </div>
+          <div class="ibl-dbl-step">
+            <span class="ibl-dbl-n">3</span>
+            <div class="ibl-dbl-t"><b>중간밸브 개방 → 양쪽 압력 평형</b><div class="ibl-dbl-mid">양쪽 약 <b id="ibl2Eq">58.0</b> bar</div></div>
+          </div>
+          <div class="ibl-dbl-step">
+            <span class="ibl-dbl-n">4</span>
+            <div class="ibl-dbl-t"><b>양쪽 모두 공기(21%)로 <span id="ibl2P2">200</span> bar까지 충전</b><div class="ibl-dbl-mid">각 병 약 <b id="ibl2AirEach">142.0</b> bar 추가 · 총 <b id="ibl2AirTotal">284.1</b> bar</div></div>
+          </div>
+        </div>
+        <div class="ibl-final" style="margin-top:8px;">→ 최종 양쪽 <b id="ibl2FinalP">200</b> bar · <b id="ibl2FinalF">EANx 32%</b></div>
+        <div class="ibl-check" id="ibl2Check">검산: (70×0.32 + 45.95×1.00 + 284.05×0.21) ÷ 400 = 32.0%</div>
+      </div>
+
+      <div class="ibl-extra" id="iblExtra"></div>
+      <div class="nbl-error" id="iblError" role="alert"></div>
+      <div class="nx-memo" id="iblFormula"></div>
+
+      <div class="ibl-safety" role="note">※ 산소 청정 장비·전용 밸브 확인 필수 · 충전 후 반드시 산소 분석기로 실측 확인하세요.</div>
+
+      <!-- 📋 IANTD EANx 부분압 충전표 (접기/펼치기 · 목표·남은 칸 하이라이트) -->
+      <details class="nx-details ibl-tbl-details" id="iblTableDetails">
+        <summary><span>📋 IANTD EANx 부분압 충전표 보기</span></summary>
+        <div class="ibl-tbl-legend">
+          <span class="ibl-leg"><i class="ibl-leg-sw ibl-leg-target"></i>목표 칸</span>
+          <span class="ibl-leg"><i class="ibl-leg-sw ibl-leg-start"></i>남은 칸</span>
+          <span class="ibl-leg-note">표 값 = 빈 탱크(0 bar)에서 그 EANx · 희망 압력을 만들 때 넣는 순수 O₂ bar · (EANx − 21) ÷ 79 × 희망 압력, 반올림 정수</span>
+        </div>
+        <div class="ibl-tbl-wrap" id="iblTableWrap"></div>
+        <button type="button" class="ibl-morebtn" id="iblMoreBtn" onclick="iblToggleAll()">전체 보기 (EANx 21~100%)</button>
+        <div class="ibl-tbl-how" id="iblTblHow"></div>
+      </details>
+
+      </div>
+    </details>
+
     <!-- 안전 규칙 · 비행 금지 시간 -->
     <div class="card" id="cardNxRules">
       <div class="card-title"><span>✈️ 비행 금지 시간 · 안전 규칙</span></div>
@@ -2335,8 +2568,10 @@
     </div>
 
     <div class="nx-footnote">
-      v2.11 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD = (PO₂ × 10 ÷ O₂%) − 10<br>
+      v2.13 · EANx 32 데이터: PADI EANx 32 Recreational Dive Planner™ (Metric) 슬레이트 테이블 1·2·3 직접 옮김 · MOD = (PO₂ × 10 ÷ O₂%) − 10<br>
       부분압 충전 ΔP_O₂ = (f2·P2 − f1·P1 − 0.21·(P2 − P1)) ÷ 0.79 · bar = (m ÷ 10) + 1 · pO₂ = O₂% × (m ÷ 10 + 1)<br>
+      IANTD EANx 부분압 충전표(빈 탱크 기준) = (EANx − 21) ÷ 79 × 희망 압력 반올림 · 싱글 P_O₂ = ((F2 − 0.21)·P2 − (F1 − 0.21)·P1) ÷ 0.79<br>
+      IANTD 더블(한쪽 배출) P_O₂ = (2·(F2 − 0.21)·P2 − (F1 − 0.21)·P1) ÷ 0.79 · 평형 압력 = (P1 + P_O₂) ÷ 2 · 공기 총량 = 2·P2 − P1 − P_O₂<br>
       EAD = ((m + 10) × (N₂% ÷ 79)) − 10 · END = ((m + 10) × (1 − He%)) − 10 · SAC = bar ÷ ((평균수심 ÷ 10 + 1) × 분) · RMV = SAC × L<br>
       교육·참고용이며 실제 다이빙 계획은 반드시 산소 분석기 측정값과 다이브 컴퓨터를 기준으로 하세요.
     </div>
@@ -4137,6 +4372,373 @@
       }
     }
 
+    // ---------- 🧬 IANTD EANx 부분압 충전 계산기 (v2.13) ----------
+    // IANTD EANx 부분압 충전표(빈 탱크 기준): 표 값 = (EANx − 21) ÷ 79 × 희망 압력 (반올림 정수)
+    // 싱글(1병): P_O₂ = ((F2 − 0.21)·P2 − (F1 − 0.21)·P1) ÷ 0.79 · P_air = (P2 − P1) − P_O₂
+    // 더블(2병 · 한쪽 배출): P_O₂ = (2·(F2 − 0.21)·P2 − (F1 − 0.21)·P1) ÷ 0.79
+    //   평형 압력 = (P1 + P_O₂) ÷ 2 · 공기 총량 = 2·P2 − P1 − P_O₂ (각 병 = P2 − 평형 압력)
+    // 표 대조 참고값: 싱글 표[F2, P2] − 표[F1, P1] · 더블 표[F2, P2]×2 − 표[F1, P1]
+    let iblShowAll = false;
+    let iblTblKey = '';
+    let iblMode = 'single';
+    function iblTableVal(eanx, bar) { return Math.round((eanx - 21) * bar / 79); }
+    function iblRound1(n) { return Math.round(n * 10) / 10; }
+    function iblRound2(n) { return Math.round(n * 100) / 100; }
+    function iblDec1(n) { return iblRound1(n).toFixed(1); }
+    function iblDec2(n) { return iblRound2(n).toFixed(2); }
+    function iblSetMode(m) {
+      iblMode = (m === 'double') ? 'double' : 'single';
+      const bS = document.getElementById('iblModeSingle'), bD = document.getElementById('iblModeDouble');
+      if (bS) { bS.classList.toggle('active', iblMode === 'single'); bS.setAttribute('aria-selected', iblMode === 'single' ? 'true' : 'false'); }
+      if (bD) { bD.classList.toggle('active', iblMode === 'double'); bD.setAttribute('aria-selected', iblMode === 'double' ? 'true' : 'false'); }
+      setTxt('iblModeHint', iblMode === 'double'
+        ? '양쪽 탱크에 같은 잔압·같은 농도가 남은 상태에서: ① 한쪽 0 bar 배출 → ② 비운 쪽에 순수 산소 → ③ 중간밸브 열어 평형 → ④ 양쪽 공기로 목표 압력까지.'
+        : '한 병에 남은 기체가 있을 때: ① 순수 산소 먼저 → ② 공기(21%)로 목표 압력까지 탑오프.');
+      iblCalc();
+    }
+    function iblSyncChips(id, attr, val) {
+      document.querySelectorAll('#' + id + ' .ibl-chip').forEach(function (b) {
+        const on = isFinite(val) && Math.abs(parseFloat(b.getAttribute(attr)) - val) < 0.01;
+        b.classList.toggle('active', on);
+      });
+    }
+    function iblSet(id, v) {
+      const el = document.getElementById(id);
+      if (el) el.value = v;
+      iblCalc();
+    }
+    function iblClampF(el, dflt) {
+      let n = parseFloat(el.value);
+      if (!isFinite(n)) n = dflt;
+      n = Math.min(100, Math.max(21, Math.round(n)));
+      el.value = n;
+      iblCalc();
+    }
+    function iblClampP(el) {
+      let n = parseFloat(el.value);
+      if (!isFinite(n)) n = 0;
+      n = Math.min(300, Math.max(0, Math.round(n)));
+      el.value = n;
+      iblCalc();
+    }
+    function iblFail(html) {
+      const res = document.getElementById('iblResult');
+      const res2 = document.getElementById('iblResult2');
+      const err = document.getElementById('iblError');
+      const fx = document.getElementById('iblFormula');
+      const extra = document.getElementById('iblExtra');
+      if (res) res.style.display = 'none';
+      if (res2) res2.style.display = 'none';
+      if (fx) { fx.innerHTML = ''; fx.style.display = 'none'; }
+      if (extra) { extra.style.display = 'none'; extra.innerHTML = ''; }
+      if (err) { err.style.display = 'block'; err.innerHTML = html; }
+      setTxt('iblSum', iblMode === 'double' ? '더블 · ⚠️ 확인 필요' : '⚠️ 입력 확인');
+      iblRenderTable(false);
+    }
+    function iblToggleAll() {
+      iblShowAll = !iblShowAll;
+      iblRenderTable(true);
+    }
+    function iblCalc() {
+      const P1 = nblNum('iblP1'), F1 = nblNum('iblF1'), P2 = nblNum('iblP2'), F2 = nblNum('iblF2');
+      iblSyncChips('iblP1Chips', 'data-p1', P1);
+      iblSyncChips('iblF1Chips', 'data-f1', F1);
+      iblSyncChips('iblP2Chips', 'data-p2', P2);
+      iblSyncChips('iblF2Chips', 'data-f2', F2);
+
+      if (isNaN(P1) || isNaN(F1) || isNaN(P2) || isNaN(F2)) { iblFail('남은 압력 · 남은 산소 · 목표 압력 · 목표 산소를 모두 입력하세요.'); return; }
+      if (P1 < 0 || P2 < 0) { iblFail('압력은 <b>0 bar 이상</b>으로 입력하세요.'); return; }
+      if (P1 > 300 || P2 > 300) { iblFail('압력은 <b>300 bar 이하</b>로 입력하세요.'); return; }
+      if (F1 < 21 || F1 > 100) { iblFail('현재(남은) 산소 농도는 <b>21 ~ 100%</b>로 입력하세요.'); return; }
+      if (F2 < 21 || F2 > 100) { iblFail('목표 산소 농도(EANx)는 <b>21 ~ 100%</b>로 입력하세요.'); return; }
+
+      const f1 = F1 / 100, f2 = F2 / 100;
+
+      if (iblMode === 'double') {
+        // ---- 더블(2병 · 한쪽 배출) ----
+        if (2 * P2 <= P1 + 1e-9) {
+          iblFail('⚠️ <b>목표 압력을 다시 확인하세요.</b><br>목표 최종 압력 ' + nblFmt(P2) + ' bar가 남은 압력의 절반(' + iblDec1(P1 / 2) + ' bar) 이하입니다. 한쪽을 비우고 평형하면 이미 ' + iblDec1(P1 / 2) + ' bar가 되어 공기를 더 넣을 수 없습니다.<br>남은 압력 ' + nblFmt(P1) + ' bar → 목표 ' + nblFmt(P2) + ' bar');
+          return;
+        }
+        const dPO2 = (2 * (f2 - 0.21) * P2 - (f1 - 0.21) * P1) / 0.79;
+        const airTotal = 2 * P2 - P1 - dPO2;
+
+        // 예외 1) P_O₂ < 0 — 양쪽 남은 기체의 산소가 목표보다 많아 희석 필요
+        if (dPO2 < -1e-9) {
+          const p1b = f1 > 0.21 ? 2 * P2 * (f2 - 0.21) / (f1 - 0.21) : NaN;
+          if (isFinite(p1b) && (P1 - p1b) <= 0.2) {
+            iblShowFill2(P1, F1, P2, F2, 0, true);
+            return;
+          }
+          let msg = '⚠️ <b>희석 필요 — 산소(O₂)를 넣지 마세요.</b><br>' +
+            '양쪽 탱크(EANx ' + nblFmt(F1) + '% · ' + nblFmt(P1) + ' bar)가 목표(EANx ' + nblFmt(F2) + '%)보다 이미 산소가 많습니다.';
+          if (isFinite(p1b)) {
+            msg += '<br>• <b>공기(21%)만으로 희석:</b> 양쪽 탱크를 모두 약 <b>' + iblDec1(p1b) + ' bar까지 배출</b>(약 ' + iblDec1(P1 - p1b) + ' bar 빼기) → 한쪽을 0 bar까지 완전 배출 → 중간밸브 열어 평형(<b>' + iblDec1(p1b / 2) + ' bar</b>) → 양쪽 공기로 <b>' + nblFmt(P2) + ' bar</b>까지 충전 → EANx ' + nblFmt(F2) + '%';
+          }
+          const emptyO2 = 2 * (f2 - 0.21) * P2 / 0.79;
+          msg += '<br>• <b>양쪽 모두 비운 뒤</b>(0 bar): 한쪽에 100% 산소 <b>' + iblDec1(emptyO2) + ' bar</b>(IANTD 표 참고 ' + (iblTableVal(Math.round(F2), P2) * 2) + ' bar) → 평형 → 양쪽 공기 <b>' + iblDec1(P2 - emptyO2 / 2) + ' bar</b>씩';
+          iblFail(msg);
+          return;
+        }
+
+        // 예외 2) 비운 1병의 목표/허용 압력 초과 — 위험 경고
+        if (dPO2 > P2 + 1e-9 || dPO2 > 200 + 1e-9) {
+          const why = [];
+          if (dPO2 > P2 + 1e-9) why.push('목표 최종 압력 ' + nblFmt(P2) + ' bar 초과');
+          if (dPO2 > 200 + 1e-9) why.push('1병 허용 200 bar 초과');
+          iblFail('⛔ <b>위험 — 비운 1병에 순수 산소 ' + iblDec1(dPO2) + ' bar가 필요합니다.</b><br>' +
+            '(' + why.join(' · ') + ')<br>' +
+            '• 이 방법(한쪽 배출)으로는 EANx ' + nblFmt(F2) + '% · ' + nblFmt(P2) + ' bar를 만들 수 없습니다. 1병 단독으로는 해당 O₂ 압력 충전이 불가하거나 과압 위험이 있습니다.<br>' +
+            '• 목표 산소 농도를 낮추거나, <b>싱글 모드</b>로 양쪽 탱크를 각각 충전하세요.');
+          return;
+        }
+
+        // 예외 3) P_air < 0 — 평형 압력이 목표 압력보다 높아 공기를 넣을 여유가 없음
+        if (airTotal < -1e-9) {
+          const eqNow = (P1 + dPO2) / 2;
+          iblFail('⛔ <b>목표 압력 안에 다 넣을 수 없습니다.</b><br>' +
+            '필요한 순수 산소 <b>' + iblDec1(dPO2) + ' bar</b>를 넣으면 평형 압력이 <b>' + iblDec1(eqNow) + ' bar</b>가 되어 목표 ' + nblFmt(P2) + ' bar보다 높습니다. 공기를 넣을 여유가 없습니다.<br>' +
+            '• 남은 잔압을 먼저 비우거나 목표 압력을 높이세요.');
+          return;
+        }
+
+        iblShowFill2(P1, F1, P2, F2, dPO2, Math.abs(dPO2) <= 0.05);
+        return;
+      }
+
+      // ---- 싱글(1병) ----
+      if (P2 <= P1) {
+        iblFail('⚠️ <b>목표 최종 압력이 남은 압력보다 커야 합니다.</b><br>남은 ' + nblFmt(P1) + ' bar → 목표 ' + nblFmt(P2) + ' bar');
+        return;
+      }
+      const span = P2 - P1;
+      const sPO2 = ((f2 - 0.21) * P2 - (f1 - 0.21) * P1) / 0.79;
+      const airAdd = span - sPO2;
+
+      // 예외 1) P_O₂ < 0 — 남은 기체의 산소가 목표보다 많아 희석 필요
+      if (sPO2 < -1e-9) {
+        const bleedTo = f1 > 0.21 ? P2 * (f2 - 0.21) / (f1 - 0.21) : NaN;
+        if (isFinite(bleedTo) && (P1 - bleedTo) <= 0.2) {
+          // 배출이 거의 필요 없을 만큼 미세한 초과 → 산소 없이 공기만 충전
+          iblShowFill(P1, F1, P2, F2, 0, span, true);
+          return;
+        }
+        let msg = '⚠️ <b>희석 필요 — 산소(O₂)를 넣지 마세요.</b><br>' +
+          '남은 기체(EANx ' + nblFmt(F1) + '% · ' + nblFmt(P1) + ' bar)가 목표(EANx ' + nblFmt(F2) + '%)보다 이미 산소가 많습니다.';
+        if (isFinite(bleedTo)) {
+          msg += '<br>• <b>공기(21%)만으로 희석:</b> 잔압을 <b>' + iblDec1(bleedTo) + ' bar까지 배출</b>(약 ' + iblDec1(P1 - bleedTo) + ' bar 빼기) → 공기로 <b>' + nblFmt(P2) + ' bar</b>까지 +' + iblDec1(P2 - bleedTo) + ' bar 충전 → EANx ' + nblFmt(F2) + '%';
+        }
+        const emptyO2 = (f2 - 0.21) * P2 / 0.79;
+        msg += '<br>• <b>완전히 비운 뒤</b>(0 bar): 100% 산소 <b>' + iblDec1(emptyO2) + ' bar</b>(IANTD 표 ' + iblTableVal(Math.round(F2), P2) + ' bar) → 공기 <b>' + iblDec1(P2 - emptyO2) + ' bar</b>';
+        iblFail(msg);
+        return;
+      }
+
+      // 예외 2) P_air < 0 — 목표 압력 안에 필요한 산소가 다 들어가지 않음
+      if (sPO2 > span + 1e-9) {
+        const maxF = (P1 * f1 + span * 1.0) / P2 * 100;
+        iblFail('⛔ <b>목표 압력 안에 다 넣을 수 없습니다.</b><br>' +
+          'EANx ' + nblFmt(F2) + '% · ' + nblFmt(P2) + ' bar에 필요한 순수 산소는 <b>' + iblDec1(sPO2) + ' bar</b>인데, 남은 ' + nblFmt(P1) + ' bar 위에 더 넣을 수 있는 양은 <b>' + nblFmt(span) + ' bar</b>뿐입니다.<br>' +
+          '• 현재 잔압에서 산소만 가득 채울 때 최대 <b>EANx ' + maxF.toFixed(1) + '%</b><br>' +
+          '• 더 진한 기체가 필요하면 남은 잔압을 먼저 비우세요.');
+        return;
+      }
+
+      iblShowFill(P1, F1, P2, F2, sPO2, airAdd, Math.abs(sPO2) <= 0.05);
+    }
+    function iblExtraHtml(F2, justAir) {
+      let extraHtml = '';
+      if (F2 > 40) extraHtml += '⚠️ EANx ' + nblFmt(F2) + '% — O₂ 40% 초과: 산소 청정(O₂ Clean) 장비·기술 다이빙 자격 필수.<br>';
+      if (justAir) extraHtml += 'ℹ️ 남은 기체의 산소가 목표와 같거나 아주 약간 많아 산소 추가 없이 공기만 충전합니다.';
+      return extraHtml.replace(/<br>$/, '');
+    }
+    function iblSetExtra(F2, justAir) {
+      const extra = document.getElementById('iblExtra');
+      if (!extra) return;
+      const h = iblExtraHtml(F2, justAir);
+      if (h) { extra.innerHTML = h; extra.style.display = 'block'; }
+      else { extra.innerHTML = ''; extra.style.display = 'none'; }
+    }
+    function iblShowFill(P1, F1, P2, F2, o2Raw, airRaw, justAir) {
+      const err = document.getElementById('iblError');
+      const res = document.getElementById('iblResult');
+      const res2 = document.getElementById('iblResult2');
+      const fx = document.getElementById('iblFormula');
+      if (err) { err.style.display = 'none'; err.innerHTML = ''; }
+      if (res2) res2.style.display = 'none';
+      if (res) res.style.display = 'block';
+
+      const o2D = iblRound1(justAir ? 0 : o2Raw);
+      const airD = iblRound1(justAir ? (P2 - P1) : airRaw);
+      const o2EndD = iblRound1(P1 + o2D);
+
+      setTxt('iblO2', o2D.toFixed(1));
+      setTxt('iblO2End', o2EndD.toFixed(1));
+      setTxt('iblAir', airD.toFixed(1));
+      setTxt('iblFinalP', nblFmt(P2));
+      setTxt('iblFinalF', 'EANx ' + nblFmt(F2) + '%');
+      setTxt('iblSum', 'O₂ ' + o2D.toFixed(1) + ' · 공기 ' + airD.toFixed(1) + ' bar');
+
+      const fr1 = Math.round(F1), fr2 = Math.round(F2);
+      const t2 = iblTableVal(fr2, P2), t1 = iblTableVal(fr1, P1);
+      setTxt('iblO2Sub', justAir
+        ? '산소 추가 없음 — 공기(21%)만으로 ' + nblFmt(P2) + ' bar까지 충전'
+        : 'IANTD 표 대조: [' + fr2 + '%, ' + nblFmt(P2) + ' bar] ' + t2 + ' − [' + fr1 + '%, ' + nblFmt(P1) + ' bar] ' + t1 + ' = ' + (t2 - t1) + ' bar');
+
+      const comp = (P1 * (F1 / 100) + o2D * 1.0 + airD * 0.21) / P2 * 100;
+      setTxt('iblCheck', '검산: (' + nblFmt(P1) + '×' + (F1 / 100).toFixed(2) + ' + ' + o2D.toFixed(1) + '×1.00 + ' + airD.toFixed(1) + '×0.21) ÷ ' + nblFmt(P2) + ' = ' + comp.toFixed(1) + '%');
+
+      iblSetExtra(F2, justAir);
+
+      if (fx) {
+        fx.style.display = 'block';
+        fx.innerHTML =
+          '<span class="nbl-fx">P_O₂ = ((' + (F2 / 100).toFixed(2) + ' − 0.21)×' + nblFmt(P2) + ' − (' + (F1 / 100).toFixed(2) + ' − 0.21)×' + nblFmt(P1) + ') ÷ 0.79 = ' + iblDec1(justAir ? 0 : o2Raw) + ' bar</span><br>' +
+          '<span class="nbl-fx">P_air = ' + nblFmt(P2) + ' − ' + nblFmt(P1) + ' − ' + o2D.toFixed(1) + ' = ' + airD.toFixed(1) + ' bar</span><br>' +
+          '<span class="nbl-fx">게이지 ' + nblFmt(P1) + ' + ' + o2D.toFixed(1) + ' = ' + o2EndD.toFixed(1) + ' bar → 공기 ' + airD.toFixed(1) + ' bar 탑오프 → 최종 ' + nblFmt(P2) + ' bar · EANx ' + nblFmt(F2) + '%</span>';
+      }
+      iblRenderTable(false);
+    }
+    // 더블(2병 · 한쪽 배출) 결과 표시
+    function iblShowFill2(P1, F1, P2, F2, o2Raw, justAir) {
+      const err = document.getElementById('iblError');
+      const res = document.getElementById('iblResult');
+      const res2 = document.getElementById('iblResult2');
+      const fx = document.getElementById('iblFormula');
+      if (err) { err.style.display = 'none'; err.innerHTML = ''; }
+      if (res) res.style.display = 'none';
+      if (res2) res2.style.display = 'block';
+
+      const o2Val = justAir ? 0 : o2Raw;
+      const o2D = iblRound1(o2Val);
+      const o2D2 = iblRound2(o2Val);
+      const airTotalRaw = 2 * P2 - P1 - o2Val;
+      const airTotD2 = iblRound2(airTotalRaw);
+      const eqRaw = (P1 + o2Val) / 2;
+      const airEachRaw = P2 - eqRaw;
+
+      setTxt('ibl2Keep', nblFmt(P1));
+      setTxt('ibl2KeepF', nblFmt(F1));
+      setTxt('ibl2O2', o2D.toFixed(1));
+      const fr1 = Math.round(F1), fr2 = Math.round(F2);
+      const t2 = iblTableVal(fr2, P2), t1 = iblTableVal(fr1, P1);
+      setTxt('ibl2O2Sub', justAir
+        ? '산소 추가 없음 — 공기(21%)만으로 충전'
+        : 'IANTD 표 참고: ' + (t2 * 2 - t1) + ' bar ([' + fr2 + '%, ' + nblFmt(P2) + '] ' + t2 + '×2 − [' + fr1 + '%, ' + nblFmt(P1) + '] ' + t1 + ')');
+      setTxt('ibl2Eq', iblRound1(eqRaw).toFixed(1));
+      setTxt('ibl2P2', nblFmt(P2));
+      setTxt('ibl2AirEach', iblRound1(airEachRaw).toFixed(1));
+      setTxt('ibl2AirTotal', iblRound1(airTotalRaw).toFixed(1));
+      setTxt('ibl2FinalP', nblFmt(P2));
+      setTxt('ibl2FinalF', 'EANx ' + nblFmt(F2) + '%');
+      setTxt('iblSum', '더블 · O₂ ' + o2D.toFixed(1) + ' · 공기 ' + iblRound1(airTotalRaw).toFixed(1) + ' bar');
+
+      const comp = (P1 * (F1 / 100) + o2D2 * 1.0 + airTotD2 * 0.21) / (2 * P2) * 100;
+      setTxt('ibl2Check', '검산: (' + nblFmt(P1) + '×' + (F1 / 100).toFixed(2) + ' + ' + o2D2.toFixed(2) + '×1.00 + ' + airTotD2.toFixed(2) + '×0.21) ÷ ' + nblFmt(2 * P2) + ' = ' + comp.toFixed(1) + '%');
+
+      iblSetExtra(F2, justAir);
+
+      if (fx) {
+        fx.style.display = 'block';
+        fx.innerHTML =
+          '<span class="nbl-fx">P_O₂ = (2×(' + (F2 / 100).toFixed(2) + ' − 0.21)×' + nblFmt(P2) + ' − (' + (F1 / 100).toFixed(2) + ' − 0.21)×' + nblFmt(P1) + ') ÷ 0.79 = ' + iblDec1(o2Val) + ' bar</span><br>' +
+          '<span class="nbl-fx">평형 압력 = (' + nblFmt(P1) + ' + ' + o2D.toFixed(1) + ') ÷ 2 = ' + iblRound1(eqRaw).toFixed(1) + ' bar · P_air(총) = 2×' + nblFmt(P2) + ' − ' + nblFmt(P1) + ' − ' + o2D.toFixed(1) + ' = ' + iblRound1(airTotalRaw).toFixed(1) + ' bar</span><br>' +
+          '<span class="nbl-fx">각 병 공기 = ' + nblFmt(P2) + ' − ' + iblRound1(eqRaw).toFixed(1) + ' = ' + iblRound1(airEachRaw).toFixed(1) + ' bar → 최종 양쪽 ' + nblFmt(P2) + ' bar · EANx ' + nblFmt(F2) + '%</span>';
+      }
+      iblRenderTable(false);
+    }
+    function iblTblCols(pr1, pr2) {
+      let maxP = 200;
+      [pr1, pr2].forEach(function (p) { if (isFinite(p) && p > maxP) maxP = p; });
+      const limit = Math.min(300, Math.ceil(maxP / 5) * 5);
+      const cols = [];
+      for (let p = 0; p <= limit; p += 5) cols.push(p);
+      [pr1, pr2].forEach(function (p) {
+        if (isFinite(p) && p > 0 && p <= 300 && cols.indexOf(p) < 0) cols.push(p);
+      });
+      cols.sort(function (a, b) { return a - b; });
+      return cols;
+    }
+    function iblNumCell(p) {
+      const r = Math.round(p * 10) / 10;
+      return Math.abs(r - Math.round(r)) < 0.05 ? String(Math.round(r)) : r.toFixed(1);
+    }
+    function iblRenderTable(forceScroll) {
+      const det = document.getElementById('iblTableDetails');
+      const wrap = document.getElementById('iblTableWrap');
+      const btn = document.getElementById('iblMoreBtn');
+      const how = document.getElementById('iblTblHow');
+      if (!wrap) return;
+      if (!det || !det.open) { iblTblKey = ''; return; }
+
+      const F2n = nblNum('iblF2'), F1n = nblNum('iblF1'), P2n = nblNum('iblP2'), P1n = nblNum('iblP1');
+      const fr2 = isFinite(F2n) ? Math.min(100, Math.max(21, Math.round(F2n))) : 32;
+      const fr1 = isFinite(F1n) ? Math.min(100, Math.max(21, Math.round(F1n))) : 21;
+      const pr2 = isFinite(P2n) ? Math.min(300, Math.max(0, P2n)) : 200;
+      const pr1 = isFinite(P1n) ? Math.min(300, Math.max(0, P1n)) : 0;
+
+      const maxRow = iblShowAll ? 100 : Math.min(100, Math.max(40, fr2, fr1));
+      const cols = iblTblCols(pr1, pr2);
+      const key = iblMode + '|' + fr2 + '|' + pr2 + '|' + fr1 + '|' + pr1 + '|' + (iblShowAll ? 1 : 0);
+      const changed = key !== iblTblKey;
+      iblTblKey = key;
+
+      let thead = '<tr><th class="ibl-corner">EANx</th>';
+      cols.forEach(function (p) {
+        thead += '<th' + (p % 5 !== 0 ? ' class="ibl-ext"' : '') + '>' + iblNumCell(p) + '</th>';
+      });
+      thead += '</tr>';
+
+      let tbody = '';
+      for (let r = 21; r <= maxRow; r++) {
+        tbody += '<tr><th scope="row">' + r + '</th>';
+        cols.forEach(function (p) {
+          const isT = (r === fr2 && Math.abs(p - pr2) < 1e-6);
+          const isS = (r === fr1 && Math.abs(p - pr1) < 1e-6);
+          let cls = '';
+          if (isT && isS) cls = ' class="ibl-td-both"';
+          else if (isT) cls = ' class="ibl-td-tgt"';
+          else if (isS) cls = ' class="ibl-td-st"';
+          tbody += '<td' + cls + '>' + iblTableVal(r, p) + '</td>';
+        });
+        tbody += '</tr>';
+      }
+
+      const prevL = wrap.scrollLeft, prevT = wrap.scrollTop;
+      wrap.innerHTML = '<table class="ibl-table"><thead>' + thead + '</thead><tbody>' + tbody + '</tbody></table>';
+
+      if (btn) btn.textContent = iblShowAll ? '기본 보기 (EANx 21~40%)' : '전체 보기 (EANx 21~100%)';
+
+      if (how) {
+        const t2 = iblTableVal(fr2, pr2), t1 = iblTableVal(fr1, pr1);
+        let h = (iblMode === 'double'
+          ? '더블(한쪽 배출): <b>[목표 EANx, 목표 압력] 표 값 × 2 − [남은 EANx, 남은 압력] 표 값</b> = 넣을 순수 O₂ bar.<br>'
+          : '싱글: <b>[목표 EANx, 목표 압력] 표 값 − [남은 EANx, 남은 압력] 표 값</b> = 넣을 순수 O₂ bar.<br>');
+        h += '지금 선택: [' + fr2 + '%, ' + iblNumCell(pr2) + ' bar] <b>' + t2 + '</b>' + (iblMode === 'double' ? ' × 2' : '') + ' − [' + fr1 + '%, ' + iblNumCell(pr1) + ' bar] <b>' + t1 + '</b> = <b>' + (iblMode === 'double' ? (t2 * 2 - t1) : (t2 - t1)) + ' bar</b>';
+        if (pr2 > 200 || pr1 > 200) h += '<br>※ IANTD 원 표는 0~200 bar까지이며, 200 bar 초과 칸은 같은 공식으로 확장한 값입니다.';
+        how.innerHTML = h;
+      }
+
+      if (changed || forceScroll) {
+        const tgt = wrap.querySelector('.ibl-td-tgt') || wrap.querySelector('.ibl-td-st');
+        if (tgt) {
+          const wr = wrap.getBoundingClientRect(), tr = tgt.getBoundingClientRect();
+          const rowHead = wrap.querySelector('tbody th');
+          const stickW = rowHead ? rowHead.getBoundingClientRect().width : 0;
+          wrap.scrollLeft += (tr.left - wr.left) - (wrap.clientWidth - stickW - tr.width) / 2;
+          wrap.scrollTop += (tr.top - wr.top) - (wrap.clientHeight - tr.height) / 2;
+          return;
+        }
+      }
+      wrap.scrollLeft = prevL;
+      wrap.scrollTop = prevT;
+    }
+    function iblInit() {
+      const det = document.getElementById('iblTableDetails');
+      if (det) det.addEventListener('toggle', function () { iblRenderTable(true); });
+      iblCalc();
+    }
+
     // ---------- 📐 테크니컬 기체 공식 (v2.9) ----------
     let tfRmv = NaN;
     function tfTrim(n, d) {
@@ -4884,6 +5486,7 @@
       nxAccordionInit();
       nxRenderAll();
       nblCalc();
+      iblInit();
       tfInit();
     }
 
@@ -4898,11 +5501,11 @@
     };
   </script>
 
-  <!-- 서비스워커 등록 (v2.12): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
+  <!-- 서비스워커 등록 (v2.13): 네트워크 우선 sw.js로 홈 화면 앱에서도 항상 최신판을 받고 오프라인에서도 열린다 -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=2.12', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
+        navigator.serviceWorker.register('./sw.js?v=2.13', { updateViaCache: 'none' }).catch(function () { /* file:// 등 미지원 환경 무시 */ });
       });
     }
   </script>
